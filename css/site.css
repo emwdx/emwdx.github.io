@@ -1,0 +1,42 @@
+/* Shared styles for the 2026 redesign (index, work_with_me, alongside). Bootstrap does most of the work. */
+
+.eyebrow {
+  font-size: .8125rem;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: .5rem;
+}
+
+.lead-muted { font-size: 1.25rem; line-height: 1.55; color: #495057; }
+
+.hero-video { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; }
+
+.dot { width: 32px; height: 32px; border-radius: 50%; background: #0d6efd; }
+
+.step-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #0d6efd; color: #fff; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.offer-card { border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; background: #fff; height: 100%; display: flex; flex-direction: column; gap: .6rem; }
+.offer-card .offer-link { margin-top: auto; }
+
+.build-thumb { aspect-ratio: 4 / 3; border: 1px solid #dee2e6; border-radius: 6px; overflow: hidden; background: #f8f9fa; }
+.build-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+a.build-link { color: inherit; text-decoration: none; }
+a.build-link:hover .build-name { text-decoration: underline; }
+
+.offer-row { border-top: 1px solid #dee2e6; padding: 2rem 0; scroll-margin-top: 1rem; }
+
+.who-col { border-top: 2px solid #212529; padding-top: 1rem; }
+
+.placeholder-box {
+  border: 1px dashed #adb5bd; border-radius: 8px; padding: 1.5rem;
+  color: #6c757d; font-size: .95rem; line-height: 1.55;
+}
+
+.cta-band { background: #0d6efd; color: #fff; }
+
+.hiddenSVG { display: none; }
