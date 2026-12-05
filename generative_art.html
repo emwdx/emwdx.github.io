@@ -15,7 +15,8 @@
 
     <style>
         .art-section {
-            padding: 2rem 0;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
         }
 
         .art-thumbnail {
@@ -30,7 +31,12 @@
         }
 
         .art-card {
-            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .art-thumbnail {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
         }
         .hiddenSVG{
             display: none
@@ -81,75 +87,81 @@
 
     <main>
         <section class="container art-section">
-            <h2 class="text-center pb-4">Generative Art Projects</h2>
-            <div class = "row">
-                <div class = "col-md-6">
-                    <p> <a href = "https://www.fxhash.xyz/article/generative-art-and-me%3A-a-teacher's-journey-with-fxhash"> This article tells the full story</a> of my journey into generative art.</p>
+            <h1 class="h2 mb-3">Generative Art</h1>
+            <div class="row mb-4">
+                <div class="col-lg-8">
+                    <p>In 2021 while we were in lockdown in Vietnam, I learned to use p5js to write randomized patterns by hand. <a href="https://objkt.com/tokens/KT1GtbuswcNMGhHF2TSuH1Yfaqn16do8Qtva/979" target="_blank" rel="noopener">This article tells the full story</a> of my journey into generative art.</p>
+                    <p>The platforms where I first released these projects have shut down, but the works themselves live on the Tezos blockchain. <a href="https://objkt.com/@emwdx.tez/created" target="_blank" rel="noopener">See everything I've made on objkt</a>.</p>
                 </div>
-
             </div>
-            <h3>Projects on <a href = "https://www.editart.xyz/">Editart.xyz</a:</h3>
-            <div class="row">
-                <div class="col-md-4 art-card">
-                    <a href="https://www.editart.xyz/series/KT1Bb6PiQ64euxKvKsNZw1v9BrFnSzJSXJXh" class="text-decoration-none" target="_blank">
-                        <img src="https://editart.fra1.cdn.digitaloceanspaces.com/png/QmYdzgB34PjQUNeF5ZbebmRj3uLEHhp9d9griWnMpgbuyd.png" alt="Communal Tesseract" class="art-thumbnail">
-                        <h5 class="text-center mt-2">Communal Tesseract</h5>
 
+            <h2 class="h4 mb-3">Originally released on editart.xyz</h2>
+            <div class="row g-4 mb-5">
+                <div class="col-sm-6 col-lg-4">
+                    <a href="https://objkt.com/collections/KT1J4ncpj9YVVn91Mjv3WHNP2d9ihHkSY9AQ" class="art-card text-decoration-none text-reset" target="_blank" rel="noopener">
+                        <img src="/images/art/together-separate.jpg" alt="together, separate" class="art-thumbnail" loading="lazy">
+                        <h3 class="h5 mt-3 mb-1">together, separate</h3>
+                        <div class="small text-muted">2025 · View on objkt</div>
                     </a>
                 </div>
-                <div class="col-md-4 art-card">
-                    <a href="https://www.editart.xyz/series/KT1HZZaFv4CViSZqDVKM2JvNDassJXiyYmqf" class="text-decoration-none" target="_blank">
-                        <img src="https://editart.fra1.cdn.digitaloceanspaces.com/png/QmbwZ71hWrTyP1YDJwqoYyWEaBj5otYwmEo76gscnihshT.png" alt="Black and White Only, No Gray - Genuary 2025" class="art-thumbnail">
-                        <h5 class="text-center mt-2">Genuary 2025, Day 14: Pure Black and White Only, No Gray </h5>
-
+                <div class="col-sm-6 col-lg-4">
+                    <a href="https://objkt.com/collections/KT1HZZaFv4CViSZqDVKM2JvNDassJXiyYmqf" class="art-card text-decoration-none text-reset" target="_blank" rel="noopener">
+                        <img src="/images/art/pure-black-and-white-no-gray.jpg" alt="Pure black and white. No gray." class="art-thumbnail" loading="lazy">
+                        <h3 class="h5 mt-3 mb-1">Pure black and white. No gray. (Genuary 2025, Day 14)</h3>
+                        <div class="small text-muted">2025 · View on objkt</div>
                     </a>
                 </div>
-               
-            </div>
-            <div class="row">
-                <h3>Projects on <a href = "https://www.fxhash.xyz/u/emwdx">fx(hash)</a>:</h3>
-                <div class="col-md-4 art-card">
-                    <a href="https://www.fxhash.xyz/generative/29821" class="text-decoration-none" target="_blank">
-                        <img src="https://media.fxhash.xyz/w_1024/QmbfiiGhwY61c3FDhRstpw5KAuzadSWPsm2MkCCtZzvFnd" alt="Rio de Mouro" class="art-thumbnail">
-                        <h5 class="text-center mt-2">Rio de Mouro</h5>
-                
-                    </a>
-                </div>
-                <div class="col-md-4 art-card">
-                    <a href="https://www.fxhash.xyz/generative/26834" class="text-decoration-none" target="_blank">
-                        <img src="https://media.fxhash.xyz/w_768/QmdnFnWZhe4etyuULNcwmJDJdnkJu9krhKgcmbTMYnZiGL" alt="Escadinhas" class="art-thumbnail">
-                        <h5 class="text-center mt-2">Escadinhas</h5>
-
-                    </a>
-                </div>
-                <div class="col-md-4 art-card">
-                    <a href="https://www.fxhash.xyz/generative/25952" class="text-decoration-none" target="_blank">
-                        <img src="https://media.fxhash.xyz/w_768/QmekiopGgKzFxfAmtZeXFFoqiZX1C26TP24ivirqjCnoVb" alt="Self Reference" class="art-thumbnail">
-                        <h5 class="text-center mt-2">Self Reference</h5>
-
+                <div class="col-sm-6 col-lg-4">
+                    <a href="https://objkt.com/collections/KT1Bb6PiQ64euxKvKsNZw1v9BrFnSzJSXJXh" class="art-card text-decoration-none text-reset" target="_blank" rel="noopener">
+                        <img src="/images/art/communal-tesseract.jpg" alt="Communal Tesseract" class="art-thumbnail" loading="lazy">
+                        <h3 class="h5 mt-3 mb-1">Communal Tesseract</h3>
+                        <div class="small text-muted">2023 · View on objkt</div>
                     </a>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-4 art-card">
-                    <a href="https://www.fxhash.xyz/generative/25056" class="text-decoration-none" target="_blank">
-                        <img src="https://media.fxhash.xyz/w_768/QmeVfdjM8WiVjFubbKoq1UP1ZvU8WLhDUGbD4hSUuX6yQX" alt="Bayeux Tiles" class="art-thumbnail">
-                        <h5 class="text-center mt-2">Vagafilium</h5>
 
+            <h2 class="h4 mb-3">Originally released on fx(hash)</h2>
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-4">
+                    <a href="https://objkt.com/tokens/KT1EfsNuqwLAWDd3o4pvfUx1CAh5GMdTrRvr/159978" class="art-card text-decoration-none text-reset" target="_blank" rel="noopener">
+                        <img src="/images/art/rio-de-mouro.jpg" alt="Rio de Mouro" class="art-thumbnail" loading="lazy">
+                        <h3 class="h5 mt-3 mb-1">Rio de Mouro</h3>
+                        <div class="small text-muted">2023 · View on objkt</div>
                     </a>
                 </div>
-                <div class="col-md-4 art-card">
-                    <a href="https://www.fxhash.xyz/generative/24602" class="text-decoration-none" target="_blank">
-                        <img src="https://media.fxhash.xyz/w_768/QmXBSdEANWGiaM4weASQUpw4YMQgdvTF2prkBp9f9CFnzS" alt="Semaphore" class="art-thumbnail">
-                        <h5 class="text-center mt-2">Semaphore</h5>
-
+                <div class="col-sm-6 col-lg-4">
+                    <a href="https://objkt.com/tokens/KT1EfsNuqwLAWDd3o4pvfUx1CAh5GMdTrRvr/29382" class="art-card text-decoration-none text-reset" target="_blank" rel="noopener">
+                        <img src="/images/art/escadinhas.jpg" alt="Escadinhas" class="art-thumbnail" loading="lazy">
+                        <h3 class="h5 mt-3 mb-1">Escadinhas</h3>
+                        <div class="small text-muted">2023 · View on objkt</div>
                     </a>
                 </div>
-                <div class="col-md-4 art-card">
-                    <a href="https://www.fxhash.xyz/generative/24449" class="text-decoration-none" target="_blank">
-                        <img src="https://media.fxhash.xyz/w_768/QmTMSJdDuyB5oTqsGx1DQWPNJpX7DraARzJ9nw35kvpt2p" alt="Bayeux Tiles" class="art-thumbnail">
-                        <h5 class="text-center mt-2">Bayeux Tiles</h5>
-
+                <div class="col-sm-6 col-lg-4">
+                    <a href="https://objkt.com/tokens/KT1U6EHmNxJTkvaWJ4ThczG4FSDaHC21ssvi/1589306" class="art-card text-decoration-none text-reset" target="_blank" rel="noopener">
+                        <img src="/images/art/self-reference.jpg" alt="Self Reference" class="art-thumbnail" loading="lazy">
+                        <h3 class="h5 mt-3 mb-1">Self Reference</h3>
+                        <div class="small text-muted">2023 · View on objkt</div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                    <a href="https://objkt.com/tokens/KT1U6EHmNxJTkvaWJ4ThczG4FSDaHC21ssvi/1549387" class="art-card text-decoration-none text-reset" target="_blank" rel="noopener">
+                        <img src="/images/art/vagafilium.jpg" alt="Vagafilium" class="art-thumbnail" loading="lazy">
+                        <h3 class="h5 mt-3 mb-1">Vagafilium</h3>
+                        <div class="small text-muted">2023 · View on objkt</div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                    <a href="https://objkt.com/tokens/KT1U6EHmNxJTkvaWJ4ThczG4FSDaHC21ssvi/1528114" class="art-card text-decoration-none text-reset" target="_blank" rel="noopener">
+                        <img src="/images/art/semaphore.jpg" alt="Semaphore" class="art-thumbnail" loading="lazy">
+                        <h3 class="h5 mt-3 mb-1">Semaphore</h3>
+                        <div class="small text-muted">2023 · View on objkt</div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                    <a href="https://objkt.com/tokens/KT1U6EHmNxJTkvaWJ4ThczG4FSDaHC21ssvi/1521588" class="art-card text-decoration-none text-reset" target="_blank" rel="noopener">
+                        <img src="/images/art/bayeux-tiles.jpg" alt="Bayeux Tiles" class="art-thumbnail" loading="lazy">
+                        <h3 class="h5 mt-3 mb-1">Bayeux Tiles</h3>
+                        <div class="small text-muted">2023 · View on objkt</div>
                     </a>
                 </div>
             </div>
