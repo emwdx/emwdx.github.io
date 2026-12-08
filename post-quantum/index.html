@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pEbb4n+39x21p80Ssi7dEei1hGhWWgvGl6LbIhtVSiQ='; style-src 'sha256-UFKKDaAEK3kQcYJ6wKDra3VIPY0Ldngxr8v6TEOw/5c='; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eMGelyFLU/tC25Xu9xdfekM8IUfW5PwaAl8XqHyL+M8='; style-src 'sha256-UFKKDaAEK3kQcYJ6wKDra3VIPY0Ldngxr8v6TEOw/5c='; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Sealed Note</title>
 <style>
 /*
@@ -106,7 +106,7 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
       <h1>Sealed Note</h1>
     </div>
     <p class="intro">Encrypt a formatted message in your browser, then copy the encrypted text into an email.</p>
-    <p class="local-copy hint"><a id="download-app" download="sealed-note.html" hidden>Download this HTML file</a><span id="download-app-separator" hidden> and </span><span id="local-copy-instruction">Open a saved copy to work offline.</span> Check the file against the release 4 SHA-256 from a source you trust.</p>
+    <p class="local-copy hint"><a id="download-app" download="sealed-note.html" hidden>Download this HTML file</a><span id="download-app-separator" hidden> and </span><span id="local-copy-instruction">Open a saved copy to work offline.</span> Check the file against the release 5 SHA-256 from a source you trust.</p>
   </header>
 
   <nav class="mode-picker" aria-label="Message action">
@@ -148,10 +148,10 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
         <section class="panel" aria-labelledby="secret-title">
           <h2 id="secret-title">Encryption method</h2>
           <fieldset class="secret-choice">
-            <legend>Choose which key to use.</legend>
+            <legend>Choose how the message will be opened.</legend>
+            <label class="form-check mb-0"><input class="form-check-input" type="radio" name="credential" id="mode-recipient"> Recipient key pair</label>
             <label class="form-check mb-0"><input class="form-check-input" type="radio" name="credential" id="mode-passphrase" checked> Passphrase</label>
             <label class="form-check mb-0"><input class="form-check-input" type="radio" name="credential" id="mode-key"> Shared key file</label>
-            <label class="form-check mb-0"><input class="form-check-input" type="radio" name="credential" id="mode-recipient"> Recipient key pair</label>
           </fieldset>
 
           <div id="passphrase-fields">
@@ -179,6 +179,14 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
           <div id="recipient-fields" hidden>
             <p class="hint mb-2" id="recipient-support" hidden></p>
             <div id="recipient-encrypt">
+              <div id="passkey-first" class="mb-3" hidden>
+                <p class="hint mb-2">Your passkey protects your private key for receiving replies. To send a note, open the other person’s public key.</p>
+                <button class="btn btn-paper btn-sm" type="button" id="skip-passkey-setup">Send without setting up my passkey</button>
+              </div>
+              <div id="own-public-key" class="mb-3" hidden>
+                <button class="btn btn-paper btn-sm" type="button" id="download-own-public-key">Download my public key</button>
+                <p class="hint mt-2 mb-0">Share your public key with anyone who wants to send you an encrypted note.</p>
+              </div>
               <input type="file" id="public-key-file" hidden accept=".txt,text/plain">
               <button class="btn btn-paper btn-sm" type="button" id="open-public-key">Open recipient’s public key</button>
               <p class="hint mt-2 mb-0 text-break" id="public-key-label">No public key loaded.</p>
@@ -191,6 +199,7 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
             <div id="recipient-decrypt" hidden>
               <input type="file" id="private-key-file" hidden accept=".txt,text/plain">
               <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-paper btn-sm" type="button" id="setup-receive-passkey" hidden>Set up passkey</button>
                 <button class="btn btn-paper btn-sm" type="button" id="generate-recipient">Generate key pair</button>
                 <button class="btn btn-paper btn-sm" type="button" id="open-private-key">Open my private key</button>
               </div>
@@ -224,10 +233,10 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
                 <button type="button" class="btn btn-paper btn-sm" id="remove-vault-key" disabled>Remove saved copy</button>
               </div>
               <p class="hint mt-2 mb-0" id="vault-help">Saved keys stay in this browser profile. Clearing site data removes them. Keep a protected backup.</p>
-              <button class="btn btn-paper btn-sm mt-2" type="button" id="reset-preferred-passkey" hidden>Use another passkey for future saves</button>
               <p class="hint mt-2 mb-0" role="status" id="vault-detail"></p>
             </div>
           </details>
+          <button class="btn btn-paper btn-sm mt-2" type="button" id="reset-preferred-passkey" hidden>Use another passkey for future saves</button>
           <p class="hint mt-2 mb-0" id="shared-secret-hint">Share the passphrase or shared key file separately over a trusted channel.</p>
           <button type="button" id="run" class="btn btn-action w-100 mt-3">Encrypt message</button>
           <p id="status" role="status" aria-live="polite"></p>
@@ -346,6 +355,10 @@ const vaultVersion = 1;
 const vaultInfo = encoder.encode("Sealed Note browser vault v1 AES-256-GCM");
 let vaultDatabase;
 let vaultRecords = [];
+let vaultStorageReady = false;
+let methodChosen = false;
+let skippedPasskeySetup = false;
+let setupPublicKey;
 
 let decrypting = false;
 let sharedKey;
@@ -499,7 +512,7 @@ async function sealMessage(html, auth) {
   return armor(messageArmor, packet);
 }
 
-async function openMessage(input, auth) {
+function readMessage(input) {
   if (input.length > maxPackageText) throw new Error("The encrypted message exceeds this page’s size limit.");
   const packet = unarmor(messageArmor, input);
   const [packetVersion, mode] = packet;
@@ -521,15 +534,21 @@ async function openMessage(input, auth) {
       packet.length > ciphertextStart + maxMessageBytes + tagLength) {
     throw new Error("The encrypted message has an invalid size.");
   }
+  return { packet, mode, suite, ciphertextStart };
+}
+
+async function openMessage(input, auth, unlockRecipient) {
+  const { packet, mode, suite, ciphertextStart } = readMessage(input);
   if (mode !== auth.mode) {
     const methods = ["a passphrase", "a shared key file", "a recipient private key"];
     throw new Error(`This message needs ${methods[mode]}.`);
   }
+  if (suite && auth.suite !== suite && unlockRecipient) auth = await unlockRecipient(suite);
   requireCredential(auth, true, suite);
   const header = packet.subarray(0, ciphertextStart);
   try {
     let keyInput = auth;
-    if (isRecipient) {
+    if (suite) {
       const secret = await subtle.decapsulateBits(suite.name, auth.key, header.subarray(headerLength));
       keyInput = { mode: recipientMode, secret };
     }
@@ -537,7 +556,7 @@ async function openMessage(input, auth) {
     const plaintext = await crypto.subtle.decrypt(cipherParams(header), key, packet.subarray(ciphertextStart));
     return decoder.decode(plaintext);
   } catch {
-    if (isRecipient) throw new Error("The private key does not match or the encrypted message was changed.");
+    if (suite) throw new Error("The private key does not match or the encrypted message was changed.");
     throw new Error("The secret is incorrect or the encrypted message was changed.");
   }
 }
@@ -683,12 +702,29 @@ function setMode(opening) {
   syncCredentialFields();
   passphrase.type = "password";
   byId("toggle-passphrase").textContent = "Show";
-  runButton.textContent = opening ? "Decrypt message" : "Encrypt message";
   clearDecryptedOutput();
   status();
 }
 
+function passkeyModeAvailable() {
+  return vaultStorageReady && supportedKems.has(hybridKem.name) && typeof subtle.getPublicKey === "function";
+}
+
+function savedRecipientKeys(suite) {
+  return vaultRecords.filter((record) => record.version === vaultVersion &&
+    record.kind === recipientMode && record.suite === suite.name);
+}
+
+function needsPasskeySetup() {
+  return !decrypting && byId("mode-recipient").checked && passkeyModeAvailable() &&
+    !skippedPasskeySetup && savedRecipientKeys(hybridKem).length === 0;
+}
+
 function syncCredentialFields() {
+  if (!methodChosen && passkeyModeAvailable()) {
+    byId("mode-passphrase").checked = false;
+    byId("mode-recipient").checked = true;
+  }
   const keyMode = byId("mode-key").checked;
   const recipientSelected = byId("mode-recipient").checked;
   byId("key-fields").hidden = !keyMode;
@@ -706,11 +742,23 @@ function syncCredentialFields() {
   byId("recipient-encrypt").hidden = decrypting || !canUseRecipientMode;
   byId("recipient-decrypt").hidden = !decrypting || !canUseRecipientMode;
   byId("generate-recipient").hidden = !hybridSupported;
+  syncPasskeyWorkflow();
   runButton.disabled = busy || !subtle || (recipientSelected && !canUseRecipientMode);
   syncVaultControls();
 }
 
+function syncPasskeyWorkflow() {
+  const hasIdentity = savedRecipientKeys(hybridKem).length > 0;
+  const needsSetup = needsPasskeySetup();
+  byId("passkey-first").hidden = !needsSetup;
+  byId("own-public-key").hidden = !passkeyModeAvailable() || !hasIdentity;
+  byId("make-own-keys").hidden = Boolean(recipientPublicKey) || needsSetup || hasIdentity;
+  byId("setup-receive-passkey").hidden = !passkeyModeAvailable() || hasIdentity;
+  runButton.textContent = needsSetup ? "Set up passkey" : decrypting ? "Decrypt message" : "Encrypt message";
+}
+
 function setCredentialMode() {
+  methodChosen = true;
   syncCredentialFields();
   passphrase.type = "password";
   byId("toggle-passphrase").textContent = "Show";
@@ -816,10 +864,10 @@ function showRecipientKey(kind, name, fingerprint) {
   byId(`${kind}-key-label`).textContent = name;
   byId(`${kind}-fingerprint`).textContent = fingerprint;
   byId(`${kind}-key-check`).hidden = !fingerprint;
-  if (kind === "public") byId("make-own-keys").hidden = Boolean(fingerprint);
+  if (kind === "public") syncPasskeyWorkflow();
 }
 
-async function generateRecipientPair() {
+async function createRecipientPair() {
   const pair = await subtle.generateKey(hybridKem.name, true, ["encapsulateBits", "decapsulateBits"]);
   const [publicBytes, privateBytes] = await Promise.all([
     subtle.exportKey("raw-public", pair.publicKey),
@@ -830,7 +878,12 @@ async function generateRecipientPair() {
   }
   const fingerprint = await publicKeyFingerprint(publicBytes);
   const name = `sealed-note-${fingerprint.slice(0, 8)}`;
-  usePrivateKey(pair.privateKey, hybridKem, privateBytes, publicBytes, name, fingerprint);
+  return { key: pair.privateKey, publicBytes, privateBytes, name, fingerprint };
+}
+
+async function generateRecipientPair() {
+  const pair = await createRecipientPair();
+  usePrivateKey(pair.key, hybridKem, pair.privateBytes, pair.publicBytes, pair.name, pair.fingerprint);
   status("X-Wing key pair generated. Save the private key first.");
 }
 
@@ -843,7 +896,8 @@ function usePrivateKey(key, suite, seed, publicBytes, name, fingerprint, savedId
   generatedPair = suite === hybridKem && publicBytes ? { name, publicBytes, privateBytes: keyBytes } : undefined;
   showRecipientKey("private", `Loaded ${name}`, fingerprint);
   byId("recipient-downloads").hidden = !generatedPair;
-  credentialChanged();
+  clearDecryptedOutput();
+  status();
   syncVaultControls();
 }
 
@@ -991,7 +1045,8 @@ function updateVaultSelection() {
 
 async function refreshVaultRecords(selectId) {
   vaultRecords = await vaultRequest("keys", "readonly", (store) => store.getAll());
-  syncVaultControls();
+  vaultStorageReady = true;
+  syncCredentialFields();
   if (selectId) {
     byId("vault-list").value = selectId;
     updateVaultSelection();
@@ -1144,10 +1199,9 @@ async function saveLoadedVaultKey() {
   status("Key saved in this browser.");
 }
 
-async function openSavedVaultKey() {
-  const id = byId("vault-list").value;
+async function readSavedVaultKey(id, kind) {
   const record = await vaultRequest("keys", "readonly", (store) => store.get(id));
-  if (!record || record.version !== vaultVersion || record.kind !== vaultKind()) {
+  if (!record || record.version !== vaultVersion || record.kind !== kind) {
     throw new Error("This saved key is unavailable. Reopen the list and choose a key.");
   }
   let suite;
@@ -1159,6 +1213,11 @@ async function openSavedVaultKey() {
   }
   const bytes = await unwrapVaultKey(record, await requestPasskeySecret(record.credentialId, record.salt));
   if (bytes.length !== (suite?.privateLength ?? keyFileBytes)) throw new Error("The saved key has an invalid length.");
+  return { record, suite, bytes };
+}
+
+async function openSavedVaultKey(id = byId("vault-list").value, kind = vaultKind()) {
+  const { record, suite, bytes } = await readSavedVaultKey(id, kind);
   if (suite) {
     const key = await subtle.importKey("raw-seed", bytes, suite.name, false, ["decapsulateBits"]);
     await importPrivateKey(key, bytes, suite, record.name, record.id);
@@ -1166,6 +1225,59 @@ async function openSavedVaultKey() {
     useSharedKey(bytes, record.name, record.id);
   }
   status("Saved key opened with your passkey.");
+}
+
+async function setupRecipientPasskey() {
+  await refreshVaultRecords();
+  if (savedRecipientKeys(hybridKem).length) return;
+  const pair = generatedPair && recipientPrivateKey?.suite === hybridKem
+    ? { ...generatedPair, key: recipientPrivateKey.key, fingerprint: byId("private-fingerprint").textContent }
+    : await createRecipientPair();
+  const record = await saveVaultKey(pair.privateBytes, recipientMode, hybridKem, pair.name);
+  setupPublicKey = { id: record.id, name: pair.name, bytes: pair.publicBytes };
+  if (decrypting) {
+    usePrivateKey(pair.key, hybridKem, pair.privateBytes, pair.publicBytes, pair.name, pair.fingerprint, record.id);
+  } else if (recipientPrivateKey?.key === pair.key) {
+    privateKeySavedId = record.id;
+  }
+  await refreshVaultRecords(record.id);
+}
+
+async function downloadOwnPublicKey() {
+  const keys = savedRecipientKeys(hybridKem);
+  if (setupPublicKey && keys.some((record) => record.id === setupPublicKey.id)) {
+    const { name, bytes } = setupPublicKey;
+    saveText(armor(hybridPublicArmor, new Uint8Array(bytes)), `${name}-public.txt`);
+    return;
+  }
+  if (generatedPair && keys.some((record) => record.id === privateKeySavedId)) {
+    await downloadRecipientKey(false);
+    return;
+  }
+  if (keys.length !== 1) throw new Error("Choose a saved recipient key under Decrypt to download its public key.");
+  const { record, suite, bytes } = await readSavedVaultKey(keys[0].id, recipientMode);
+  try {
+    const key = await subtle.importKey("raw-seed", bytes, suite.name, false, ["decapsulateBits"]);
+    const publicKey = await subtle.getPublicKey(key, ["encapsulateBits"]);
+    const publicBytes = new Uint8Array(await subtle.exportKey("raw-public", publicKey));
+    setupPublicKey = { id: record.id, name: record.name, bytes: publicBytes };
+    saveText(armor(hybridPublicArmor, publicBytes), `${record.name}-public.txt`);
+  } finally {
+    bytes.fill(0);
+  }
+}
+
+async function unlockRecipientForMessage(suite) {
+  if (!vaultStorageReady || !supportedKems.has(suite.name)) return credential();
+  const keys = savedRecipientKeys(suite);
+  if (!keys.length) return credential();
+  const selected = keys.find((record) => record.id === byId("vault-list").value);
+  if (keys.length > 1 && !selected) {
+    byId("browser-keys").open = true;
+    throw new Error("Choose the recipient key under Keys in this browser.");
+  }
+  await openSavedVaultKey((selected ?? keys[0]).id, recipientMode);
+  return credential();
 }
 
 async function removeSavedVaultKey() {
@@ -1295,13 +1407,26 @@ async function withBusy(trigger, action) {
 async function run() {
   await withBusy(runButton, async () => {
     clearResult();
-    status(decrypting ? "Decrypting…" : "Encrypting…");
     if (decrypting) {
+      status("Decrypting…");
       if (!packageInput.value.trim()) throw new Error("Paste or open an encrypted message first.");
-      const html = await openMessage(packageInput.value, credential());
+      const html = await openMessage(packageInput.value, credential(), unlockRecipientForMessage);
       rendered.replaceChildren(cleanHtml(html));
       status("Message decrypted.");
     } else {
+      if (needsPasskeySetup()) {
+        status("Setting up passkey…");
+        await setupRecipientPasskey();
+        if (!recipientPublicKey) {
+          status("Passkey is ready. Open the recipient’s public key to send a note.");
+          return;
+        }
+        if (!hasContent(editor)) {
+          status("Passkey is ready. Write a message or add an image.");
+          return;
+        }
+      }
+      status("Encrypting…");
       if (editor.innerHTML.length > maxMessageBytes) {
         throw new Error("The formatted message exceeds 2 MiB. Try smaller images or less text.");
       }
@@ -1348,6 +1473,21 @@ editor.addEventListener("drop", (event) => {
 
 byId("mode-encrypt").addEventListener("click", () => setMode(false));
 byId("mode-decrypt").addEventListener("click", () => setMode(true));
+byId("skip-passkey-setup").addEventListener("click", () => {
+  skippedPasskeySetup = true;
+  syncPasskeyWorkflow();
+  status();
+  byId("open-public-key").focus();
+});
+byId("setup-receive-passkey").addEventListener("click", (event) => {
+  void withBusy(event.currentTarget, async () => {
+    await setupRecipientPasskey();
+    status("Passkey is ready. Download your public key to share it.");
+  });
+});
+byId("download-own-public-key").addEventListener("click", (event) => {
+  void withBusy(event.currentTarget, downloadOwnPublicKey);
+});
 document.querySelectorAll("[name=credential]").forEach((radio) => {
   radio.addEventListener("change", setCredentialMode);
 });
