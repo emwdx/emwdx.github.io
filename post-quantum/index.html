@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eMGelyFLU/tC25Xu9xdfekM8IUfW5PwaAl8XqHyL+M8='; style-src 'sha256-UFKKDaAEK3kQcYJ6wKDra3VIPY0Ldngxr8v6TEOw/5c='; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qyhIolZektcvEfxFf39yUsJfOaejuDrXMTwary3ve9g='; style-src 'sha256-/ZtdwGJZQ6sqBgVW6x0JYFpm0o7fYuVy6qvKoE0VU2o='; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Sealed Note</title>
 <style>
 /*
@@ -50,8 +50,8 @@ body { background: var(--page); color: var(--ink); }
 .mark svg { width: 1.45rem; height: 1.45rem; }
 h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); font-weight: 720; letter-spacing: -.055em; line-height: 1.08; }
 .intro { max-width: 42rem; color: var(--muted); margin: .8rem 0 1.45rem; }
-.mode-picker { display: inline-flex; gap: .2rem; padding: .22rem; margin-bottom: 1.2rem; border: 1px solid var(--line); border-radius: .65rem; background: #e7ece6; }
-.mode-picker .btn { min-width: 6.2rem; }
+.mode-picker { display: flex; flex-wrap: wrap; width: fit-content; gap: .2rem; padding: .22rem; margin-bottom: 1.2rem; border: 1px solid var(--line); border-radius: .65rem; background: #e7ece6; }
+.mode-picker .btn { min-width: 5.3rem; }
 .btn { font-weight: 600; }
 .btn-action { color: white; background: var(--green); border-color: var(--green); }
 .btn-action:hover, .btn-action:active { color: white; background: #0d4432; border-color: #0d4432; }
@@ -73,6 +73,7 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); font-weight: 720; letter-spac
 .form-control { border-color: var(--border); color: var(--ink); }
 .form-control:focus { border-color: #52846b; box-shadow: 0 0 0 .2rem #15564025; }
 .form-control::placeholder { color: var(--muted); opacity: 1; }
+.passphrase-words { min-width: 0; resize: vertical; overflow-wrap: anywhere; }
 .form-check-input { border-color: var(--border); }
 .form-check-input:checked { background-color: var(--green); border-color: var(--green); }
 .secret-choice { display: flex; flex-wrap: wrap; gap: .45rem 1rem; padding: 0; margin-bottom: .8rem; }
@@ -92,6 +93,12 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); font-weight: 720; letter-spac
 #status { color: var(--green); font-size: .875rem; margin: .65rem 0 0; }
 #status:empty { display: none; }
 #status[data-error="true"] { color: #9a2f31; }
+.workspace-status { color: var(--green); font-size: .875rem; margin: .65rem 0 0; }
+.workspace-status:empty { display: none; }
+.workspace-status[data-error="true"] { color: #9a2f31; }
+#my-keys-availability:empty, #write-contact-status:empty { display: none; }
+.key-summary { border: 1px solid var(--line); border-radius: .65rem; padding: .75rem; overflow-wrap: anywhere; }
+#contact-key-text { min-height: 6.25rem; }
 footer { color: var(--muted); font-size: .875rem; }
 footer summary { width: fit-content; cursor: pointer; color: var(--green); font-weight: 600; }
 </style>
@@ -106,17 +113,25 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
       <h1>Sealed Note</h1>
     </div>
     <p class="intro">Encrypt a formatted message in your browser, then copy the encrypted text into an email.</p>
-    <p class="local-copy hint"><a id="download-app" download="sealed-note.html" hidden>Download this HTML file</a><span id="download-app-separator" hidden> and </span><span id="local-copy-instruction">Open a saved copy to work offline.</span> Check the file against the release 5 SHA-256 from a source you trust.</p>
+    <p class="local-copy hint"><a id="download-app" download="sealed-note.html" hidden>Download this HTML file</a><span id="download-app-separator" hidden> and </span><span id="local-copy-instruction">Open a saved copy to work offline.</span> Check the file against the release 8 SHA-256 from a source you trust. <a id="download-checksum" href="SHA256SUMS">Release checksum</a></p>
   </header>
 
-  <nav class="mode-picker" aria-label="Message action">
-    <button type="button" class="btn btn-mode" id="mode-encrypt" aria-pressed="true">Encrypt</button>
-    <button type="button" class="btn btn-mode" id="mode-decrypt" aria-pressed="false">Decrypt</button>
+  <noscript><p class="alert alert-warning">Enable JavaScript to use this page.</p></noscript>
+  <section class="panel" id="embedded-message" hidden>
+    <h2>Open Sealed Note in its own tab</h2>
+    <p class="hint">Encryption and passkey controls are available in the top-level page.</p>
+    <a id="open-top-level" class="btn btn-paper" target="_blank" rel="noopener noreferrer">Open Sealed Note</a>
+  </section>
+
+  <nav class="mode-picker" aria-label="Sealed Note workspace" hidden>
+    <button type="button" class="btn btn-mode" id="mode-encrypt" aria-pressed="true">Write</button>
+    <button type="button" class="btn btn-mode" id="mode-decrypt" aria-pressed="false">Open</button>
+    <button type="button" class="btn btn-mode" id="show-my-keys" aria-pressed="false">My keys</button>
+    <button type="button" class="btn btn-mode" id="show-contacts" aria-pressed="false">Contacts</button>
   </nav>
 
-  <main>
-    <noscript><p class="alert alert-warning">Enable JavaScript to use this page.</p></noscript>
-    <div class="row g-3">
+  <main hidden>
+    <div class="row g-3" id="message-workspace">
       <div class="col-lg-7">
         <section class="panel" id="compose" aria-labelledby="compose-title">
           <h2 id="compose-title">Message</h2>
@@ -147,8 +162,9 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
       <div class="col-lg-5 d-flex flex-column gap-3">
         <section class="panel" aria-labelledby="secret-title">
           <h2 id="secret-title">Encryption method</h2>
+          <p class="hint mb-2" id="passkey-availability" role="status">For passkey setup, open Sealed Note at localhost or a trusted HTTPS address in a compatible browser.</p>
           <fieldset class="secret-choice">
-            <legend>Choose how the message will be opened.</legend>
+            <legend id="secret-legend">Choose how the message will be opened.</legend>
             <label class="form-check mb-0"><input class="form-check-input" type="radio" name="credential" id="mode-recipient"> Recipient key pair</label>
             <label class="form-check mb-0"><input class="form-check-input" type="radio" name="credential" id="mode-passphrase" checked> Passphrase</label>
             <label class="form-check mb-0"><input class="form-check-input" type="radio" name="credential" id="mode-key"> Shared key file</label>
@@ -158,12 +174,14 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
             <label class="form-label mb-1" for="passphrase">Passphrase</label>
             <div class="input-group">
               <input id="passphrase" type="password" class="form-control" placeholder="Enter a passphrase" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1024" aria-describedby="passphrase-hint">
-              <button class="btn btn-paper" type="button" id="toggle-passphrase" aria-controls="passphrase">Show</button>
+              <textarea id="passphrase-words" class="form-control passphrase-words" aria-label="Generated passphrase" rows="3" readonly hidden></textarea>
+              <button class="btn btn-paper" type="button" id="toggle-passphrase" aria-controls="passphrase passphrase-words">Show</button>
             </div>
             <button class="btn btn-paper btn-sm mt-2" type="button" id="generate-passphrase">Generate six random words</button>
             <p class="hint mt-2 mb-0" id="passphrase-hint">Use a long passphrase made of randomly chosen words.</p>
           </div>
 
+          <div id="shared-key-slot">
           <div id="key-fields" hidden>
             <input type="file" id="key-file" hidden accept=".key,.txt,text/plain">
             <div class="d-flex gap-2 flex-wrap">
@@ -175,27 +193,39 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
             <p class="hint mt-2 mb-0 text-break" id="key-label">No key file loaded.</p>
             <p class="hint mt-2 mb-0">Anyone who obtains a usable copy of this key can read past and future messages that use it.</p>
           </div>
+          </div>
 
           <div id="recipient-fields" hidden>
             <p class="hint mb-2" id="recipient-support" hidden></p>
             <div id="recipient-encrypt">
               <div id="passkey-first" class="mb-3" hidden>
-                <p class="hint mb-2">Your passkey protects your private key for receiving replies. To send a note, open the other person’s public key.</p>
+                <p class="hint mb-2">Your passkey protects your private key for receiving replies. To send a note, choose a contact or open their public key.</p>
                 <button class="btn btn-paper btn-sm" type="button" id="skip-passkey-setup">Send without setting up my passkey</button>
               </div>
               <div id="own-public-key" class="mb-3" hidden>
                 <button class="btn btn-paper btn-sm" type="button" id="download-own-public-key">Download my public key</button>
-                <p class="hint mt-2 mb-0">Share your public key with anyone who wants to send you an encrypted note.</p>
+                <p class="hint mt-2 mb-0">Your private key is saved with a passkey in this browser. Share your public key with anyone who wants to send you an encrypted note.</p>
               </div>
-              <input type="file" id="public-key-file" hidden accept=".txt,text/plain">
-              <button class="btn btn-paper btn-sm" type="button" id="open-public-key">Open recipient’s public key</button>
-              <p class="hint mt-2 mb-0 text-break" id="public-key-label">No public key loaded.</p>
-              <p class="hint mt-2 mb-0" id="make-own-keys">To make your own key pair, switch to Decrypt.</p>
-              <div class="hint mt-2" id="public-key-check" hidden>
-                Confirm this fingerprint with the recipient over a trusted channel.
-                <code class="fingerprint" id="public-fingerprint"></code>
+              <label class="form-label mb-1" for="recipient-contact">To</label>
+              <select id="recipient-contact" class="form-select form-select-sm"><option value="">Choose a contact</option></select>
+              <div class="d-flex gap-2 flex-wrap mt-2">
+                <button class="btn btn-paper btn-sm" type="button" id="add-write-contact">Add contact</button>
+                <button class="btn btn-paper btn-sm" type="button" id="review-write-contact" hidden>View contact</button>
               </div>
+              <p class="hint mt-2 mb-0" id="write-contact-status" role="status"></p>
+              <details class="mt-2" id="direct-recipient">
+                <summary>Use a public key once</summary>
+                <input type="file" id="public-key-file" hidden accept=".txt,text/plain">
+                <button class="btn btn-paper btn-sm mt-2" type="button" id="open-public-key">Open recipient’s public key</button>
+                <p class="hint mt-2 mb-0 text-break" id="public-key-label">No public key loaded.</p>
+                <div class="hint mt-2" id="public-key-check" hidden>
+                  Confirm this fingerprint with the recipient over a trusted channel.
+                  <code class="fingerprint" id="public-fingerprint"></code>
+                </div>
+              </details>
+              <p class="hint mt-2 mb-0" id="make-own-keys">Create your own key pair in My keys to receive notes.</p>
             </div>
+            <div id="private-key-slot">
             <div id="recipient-decrypt" hidden>
               <input type="file" id="private-key-file" hidden accept=".txt,text/plain">
               <div class="d-flex gap-2 flex-wrap">
@@ -212,14 +242,16 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
                 <div class="d-flex gap-2 flex-wrap">
                   <button class="btn btn-paper btn-sm" type="button" id="save-private-with-passkey" hidden>Save private key with passkey</button>
                   <button class="btn btn-paper btn-sm" type="button" id="download-private-key">Save protected private key</button>
-                  <button class="btn btn-paper btn-sm" type="button" id="download-public-key">Download public key</button>
+                  <button class="btn btn-paper btn-sm" type="button" id="download-public-key" disabled>Download public key</button>
                 </div>
-                <p class="hint mt-2 mb-0">Save the private key before sharing the public key.</p>
+                <p class="hint mt-2 mb-0" id="public-release-hint">Save the private key before sharing the public key.</p>
               </div>
               <p class="hint mt-2 mb-0">Anyone who obtains a usable copy of your private key can read past and future messages encrypted to it.</p>
             </div>
+            </div>
           </div>
 
+          <div id="vault-slot">
           <details class="mt-3" id="browser-keys" hidden>
             <summary>Keys in this browser</summary>
             <p id="vault-unavailable" class="hint mt-2 mb-0">Passkey storage works on a trusted HTTPS site or localhost with a compatible passkey provider.</p>
@@ -229,14 +261,15 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
               <div class="d-flex flex-wrap gap-2 mt-2">
                 <button type="button" class="btn btn-paper btn-sm" id="open-vault-key" disabled>Open with passkey</button>
                 <button type="button" class="btn btn-paper btn-sm" id="save-vault-key" disabled>Save loaded key with passkey</button>
-                <button type="button" class="btn btn-paper btn-sm" id="lock-vault-key" hidden>Lock loaded key</button>
                 <button type="button" class="btn btn-paper btn-sm" id="remove-vault-key" disabled>Remove saved copy</button>
               </div>
               <p class="hint mt-2 mb-0" id="vault-help">Saved keys stay in this browser profile. Clearing site data removes them. Keep a protected backup.</p>
               <p class="hint mt-2 mb-0" role="status" id="vault-detail"></p>
             </div>
+            <button type="button" class="btn btn-paper btn-sm mt-2" id="lock-vault-key" hidden>Lock loaded key</button>
           </details>
-          <button class="btn btn-paper btn-sm mt-2" type="button" id="reset-preferred-passkey" hidden>Use another passkey for future saves</button>
+          </div>
+          <div id="reset-passkey-slot"><button class="btn btn-paper btn-sm mt-2" type="button" id="reset-preferred-passkey" hidden>Use another passkey for future saves</button></div>
           <p class="hint mt-2 mb-0" id="shared-secret-hint">Share the passphrase or shared key file separately over a trusted channel.</p>
           <button type="button" id="run" class="btn btn-action w-100 mt-3">Encrypt message</button>
           <p id="status" role="status" aria-live="polite"></p>
@@ -245,6 +278,7 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
         <section class="panel" id="send" aria-labelledby="send-title">
           <h2 id="send-title"><label for="package-out">Encrypted text for email</label></h2>
           <textarea id="package-out" class="form-control armor" spellcheck="false" readonly placeholder="The encrypted text appears here."></textarea>
+          <p id="previous-output" class="hint mt-2 mb-0" role="status" hidden>Previous encrypted output. Encrypt again to apply the current settings.</p>
           <div class="d-flex flex-wrap gap-2 mt-2">
             <button type="button" class="btn btn-paper btn-sm" id="copy" disabled>Copy encrypted text</button>
             <button type="button" class="btn btn-paper btn-sm" id="download" disabled>Download encrypted file</button>
@@ -255,9 +289,80 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
         <section class="panel" id="opened" aria-labelledby="opened-title" hidden>
           <h2 id="opened-title">Decrypted message</h2>
           <div class="rendered" id="rendered" aria-live="polite">Your message will appear here.</div>
+          <div id="reply-actions" class="mt-2" hidden>
+            <button type="button" class="btn btn-paper btn-sm" id="write-reply">Write a reply</button>
+            <p class="hint mt-2 mb-0">Choose the recipient when you reply. Confirm the sender separately.</p>
+          </div>
         </section>
       </div>
     </div>
+    <section class="panel" id="my-keys-view" aria-labelledby="my-keys-title" hidden>
+      <h2 id="my-keys-title">My keys</h2>
+      <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Key type">
+        <button class="btn btn-mode btn-paper btn-sm" type="button" id="manage-private-keys" aria-pressed="true">Recipient key pairs</button>
+        <button class="btn btn-mode btn-paper btn-sm" type="button" id="manage-shared-keys" aria-pressed="false">Shared keys</button>
+      </div>
+      <p id="my-keys-availability" class="hint"></p>
+      <div id="managed-key-controls"></div>
+      <p class="workspace-status" id="my-keys-status" role="status"></p>
+    </section>
+
+    <section class="row g-3" id="contacts-view" aria-labelledby="contacts-title" hidden>
+      <div class="col-lg-5">
+        <div class="panel">
+          <h2 id="contacts-title">Contacts</h2>
+          <p class="hint" id="contacts-storage" role="status"></p>
+          <div class="d-flex gap-2 align-items-end mb-2">
+            <div class="flex-grow-1">
+              <label class="form-label mb-1" for="contacts-search">Search by name or email</label>
+              <input class="form-control form-control-sm" type="search" id="contacts-search" autocomplete="off">
+            </div>
+            <button class="btn btn-paper btn-sm text-nowrap" type="button" id="new-contact">Add contact</button>
+          </div>
+          <div id="contacts-list" class="d-grid gap-2" aria-label="Saved contacts"></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="panel">
+          <h2 id="contact-editor-title">Add contact</h2>
+          <div class="row g-2 mb-3">
+            <div class="col-sm-6">
+              <label class="form-label mb-1" for="contact-name">Name</label>
+              <input class="form-control" id="contact-name" maxlength="100" autocomplete="off">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label mb-1" for="contact-email">Email</label>
+              <input class="form-control" id="contact-email" type="email" maxlength="254" autocomplete="off">
+            </div>
+          </div>
+          <div class="key-summary mb-3" id="contact-active-key" hidden>
+            <strong id="contact-active-label">Public key</strong>
+            <code class="fingerprint" id="contact-active-fingerprint"></code>
+            <p class="hint mt-2 mb-2" id="contact-verification-hint">Compare the fingerprint with your contact over a trusted channel.</p>
+            <button class="btn btn-paper btn-sm" type="button" id="verify-contact">Mark fingerprint verified</button>
+          </div>
+          <div class="key-summary mb-3" id="contact-pending-key" hidden>
+            <strong>Replacement public key</strong>
+            <code class="fingerprint" id="contact-pending-fingerprint"></code>
+            <p class="hint mt-2 mb-2">Compare this fingerprint with your contact before switching keys.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-paper btn-sm" type="button" id="approve-contact-key">Use verified replacement</button>
+              <button class="btn btn-paper btn-sm" type="button" id="discard-contact-key">Discard replacement</button>
+            </div>
+          </div>
+          <label class="form-label mb-1" for="contact-key-text" id="contact-key-label">Public key</label>
+          <textarea class="form-control armor" id="contact-key-text" spellcheck="false" maxlength="4096" placeholder="Paste a Sealed Note public key"></textarea>
+          <input type="file" id="contact-key-file" hidden accept=".txt,text/plain">
+          <button class="btn btn-paper btn-sm mt-2" type="button" id="open-contact-key-file">Open public key file</button>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <button class="btn btn-action" type="button" id="save-contact">Save contact</button>
+            <button class="btn btn-paper" type="button" id="write-contact" hidden>Write to contact</button>
+            <button class="btn btn-paper" type="button" id="remove-contact" hidden>Remove contact</button>
+          </div>
+          <p class="workspace-status" id="contact-status" role="status"></p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <dialog class="panel key-dialog" id="key-pass-dialog" aria-labelledby="key-pass-title" aria-describedby="key-pass-hint">
@@ -265,7 +370,8 @@ footer summary { width: fit-content; cursor: pointer; color: var(--green); font-
     <label class="form-label mb-1" for="key-passphrase">Passphrase</label>
     <div class="input-group">
       <input id="key-passphrase" type="password" class="form-control" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1024">
-      <button class="btn btn-paper" type="button" id="toggle-key-passphrase" aria-controls="key-passphrase">Show</button>
+      <textarea id="key-passphrase-words" class="form-control passphrase-words" aria-label="Generated key file passphrase" rows="3" readonly hidden></textarea>
+      <button class="btn btn-paper" type="button" id="toggle-key-passphrase" aria-controls="key-passphrase key-passphrase-words">Show</button>
     </div>
     <button class="btn btn-paper btn-sm mt-2" type="button" id="generate-key-passphrase">Generate six random words</button>
     <p id="key-pass-hint" class="hint mt-2 mb-0"></p>
@@ -346,19 +452,30 @@ const rendered = byId("rendered");
 const keyPassDialog = byId("key-pass-dialog");
 const keyPassphrase = byId("key-passphrase");
 const keyPassContinue = byId("key-pass-continue");
+const embedded = Boolean(globalThis.top && globalThis.top !== globalThis.self);
 const webAuthn = globalThis.navigator?.credentials;
 const vaultLocation = globalThis.location;
-const vaultAvailable = Boolean(subtle && globalThis.isSecureContext &&
-  (vaultLocation?.protocol === "https:" || (vaultLocation?.protocol === "http:" && vaultLocation.hostname === "localhost")) &&
-  typeof webAuthn?.create === "function" && typeof webAuthn?.get === "function" && globalThis.indexedDB);
+const passkeyOrigin = vaultLocation?.protocol === "https:" ||
+  (vaultLocation?.protocol === "http:" && vaultLocation.hostname === "localhost");
+const vaultAvailable = Boolean(!embedded && subtle && globalThis.isSecureContext && passkeyOrigin &&
+  typeof webAuthn?.create === "function" && typeof webAuthn?.get === "function" && "indexedDB" in globalThis);
 const vaultVersion = 1;
 const vaultInfo = encoder.encode("Sealed Note browser vault v1 AES-256-GCM");
 let vaultDatabase;
 let vaultRecords = [];
 let vaultStorageReady = false;
+let vaultStorageFailed = false;
 let methodChosen = false;
 let skippedPasskeySetup = false;
 let setupPublicKey;
+let workspace = "message";
+let managedKeyKind = recipientMode;
+let contacts = [];
+let contactDatabase;
+let contactsStorage = passkeyOrigin && "indexedDB" in globalThis ? "loading" : "session";
+let contactsReady;
+let editedContact;
+let selectedContactId = "";
 
 let decrypting = false;
 let sharedKey;
@@ -602,6 +719,13 @@ const ignoredTags = new Set([
   "NOSCRIPT", "FORM", "INPUT", "BUTTON", "TEXTAREA", "SELECT", "VIDEO", "AUDIO",
 ]);
 
+function validImagePayload(payload) {
+  if (!payload || payload.length > maxEncodedImage || !/^[A-Za-z0-9+/]+={0,2}$/.test(payload)) return false;
+  const padding = payload.endsWith("==") ? 2 : Number(payload.endsWith("="));
+  const remainder = payload.length % 4;
+  return remainder !== 1 && !(padding && remainder) && Math.floor((payload.length - padding) * 3 / 4) <= maxImageBytes;
+}
+
 function appendClean(source, target, depth = 0) {
   if (depth > 64) return;
   for (const child of source.childNodes) {
@@ -618,7 +742,7 @@ function appendClean(source, target, depth = 0) {
       const comma = src.indexOf(",");
       const payload = src.slice(comma + 1);
       if (!/^data:image\/(png|jpeg|webp|gif);base64$/i.test(src.slice(0, comma)) ||
-          payload.length > maxEncodedImage || !payload || /[^A-Za-z0-9+/=]/.test(payload)) {
+          !validImagePayload(payload)) {
         continue;
       }
       const image = document.createElement("img");
@@ -662,19 +786,25 @@ function hasContent(element) {
 }
 
 function status(message = "", isError = false) {
-  const element = byId("status");
+  const element = byId(workspace === "keys" ? "my-keys-status" : workspace === "contacts" ? "contact-status" : "status");
   element.dataset.error = String(isError);
   element.textContent = message;
 }
 
 function clearEncryptedOutput() {
   packageOutput.value = "";
+  byId("previous-output").hidden = true;
   byId("copy").disabled = true;
   byId("download").disabled = true;
 }
 
+function markPreviousOutput() {
+  byId("previous-output").hidden = !packageOutput.value;
+}
+
 function clearDecryptedOutput() {
   rendered.textContent = "Your message will appear here.";
+  byId("reply-actions").hidden = true;
 }
 
 function clearResult() {
@@ -692,17 +822,62 @@ function credentialChanged() {
 function setMode(opening) {
   if (busy || decrypting === opening) return;
   decrypting = opening;
-  byId("mode-encrypt").setAttribute("aria-pressed", String(!opening));
-  byId("mode-decrypt").setAttribute("aria-pressed", String(opening));
   byId("compose").hidden = opening;
   byId("receive").hidden = !opening;
   byId("send").hidden = opening;
   byId("opened").hidden = !opening;
-  byId("new-key").hidden = opening;
+  syncWorkspaceNavigation();
   syncCredentialFields();
-  passphrase.type = "password";
-  byId("toggle-passphrase").textContent = "Show";
+  clearPassphrase(passphrase, byId("toggle-passphrase"));
+  markPreviousOutput();
   clearDecryptedOutput();
+  status();
+}
+
+function syncWorkspaceNavigation() {
+  byId("mode-encrypt").setAttribute("aria-pressed", String(workspace === "message" && !decrypting));
+  byId("mode-decrypt").setAttribute("aria-pressed", String(workspace === "message" && decrypting));
+  byId("show-my-keys").setAttribute("aria-pressed", String(workspace === "keys"));
+  byId("show-contacts").setAttribute("aria-pressed", String(workspace === "contacts"));
+}
+
+function showWorkspace(view) {
+  if (busy || workspace === view) return;
+  if (workspace === "message") {
+    clearPassphrase(passphrase, byId("toggle-passphrase"));
+    markPreviousOutput();
+  }
+  workspace = view;
+  const managing = workspace === "keys";
+  const controls = [
+    ["key-fields", "shared-key-slot"],
+    ["recipient-decrypt", "private-key-slot"],
+    ["browser-keys", "vault-slot"],
+    ["reset-preferred-passkey", "reset-passkey-slot"],
+  ];
+  for (const [id, originalSlot] of controls) {
+    byId(managing ? "managed-key-controls" : originalSlot).append(byId(id));
+  }
+  if (managing) byId("browser-keys").open = true;
+  byId("message-workspace").hidden = workspace !== "message";
+  byId("my-keys-view").hidden = !managing;
+  byId("contacts-view").hidden = workspace !== "contacts";
+  syncWorkspaceNavigation();
+  syncCredentialFields();
+  status();
+  if (view === "contacts") void refreshContactList().catch((error) => status(error.message, true));
+}
+
+function showMessage(opening) {
+  showWorkspace("message");
+  setMode(opening);
+}
+
+function manageKeyKind(kind) {
+  managedKeyKind = kind;
+  byId("manage-private-keys").setAttribute("aria-pressed", String(kind === recipientMode));
+  byId("manage-shared-keys").setAttribute("aria-pressed", String(kind === keyFileMode));
+  syncCredentialFields();
   status();
 }
 
@@ -716,7 +891,7 @@ function savedRecipientKeys(suite) {
 }
 
 function needsPasskeySetup() {
-  return !decrypting && byId("mode-recipient").checked && passkeyModeAvailable() &&
+  return workspace === "message" && !decrypting && byId("mode-recipient").checked && passkeyModeAvailable() &&
     !skippedPasskeySetup && savedRecipientKeys(hybridKem).length === 0;
 }
 
@@ -727,11 +902,17 @@ function syncCredentialFields() {
   }
   const keyMode = byId("mode-key").checked;
   const recipientSelected = byId("mode-recipient").checked;
-  byId("key-fields").hidden = !keyMode;
+  const managing = workspace === "keys";
+  byId("key-fields").hidden = managing ? managedKeyKind !== keyFileMode : !keyMode;
+  byId("new-key").hidden = decrypting && !managing;
   byId("passphrase-fields").hidden = keyMode || recipientSelected;
   byId("shared-secret-hint").hidden = recipientSelected;
   byId("recipient-fields").hidden = !recipientSelected;
   byId("generate-passphrase").hidden = decrypting;
+  byId("secret-title").textContent = decrypting ? "Decryption method" : "Encryption method";
+  byId("secret-legend").textContent = decrypting
+    ? "Choose the method used to encrypt this message."
+    : "Choose how the message will be opened.";
   const hybridSupported = supportedKems.has(hybridKem.name);
   const canUseRecipientMode = hybridSupported || (decrypting && supportedKems.has(legacyKem.name));
   const support = byId("recipient-support");
@@ -740,11 +921,38 @@ function syncCredentialFields() {
     : canUseRecipientMode ? "This browser can open older recipient messages. Use current Chrome for X-Wing."
     : "Recipient key pairs need native Web Crypto support. Try current Chrome.";
   byId("recipient-encrypt").hidden = decrypting || !canUseRecipientMode;
-  byId("recipient-decrypt").hidden = !decrypting || !canUseRecipientMode;
+  const canOpenRecipient = hybridSupported || supportedKems.has(legacyKem.name);
+  byId("recipient-decrypt").hidden = managing
+    ? managedKeyKind !== recipientMode || !canOpenRecipient
+    : !decrypting || !canOpenRecipient;
+  byId("my-keys-availability").textContent = managing && managedKeyKind === recipientMode && !canOpenRecipient
+    ? "Recipient keys need native Web Crypto support. Try current Chrome."
+    : "";
   byId("generate-recipient").hidden = !hybridSupported;
+  syncPasskeyAvailability();
   syncPasskeyWorkflow();
   runButton.disabled = busy || !subtle || (recipientSelected && !canUseRecipientMode);
   syncVaultControls();
+}
+
+function syncPasskeyAvailability() {
+  const hint = byId("passkey-availability");
+  let message = "";
+  if (!passkeyOrigin) {
+    message = vaultLocation?.protocol === "file:"
+      ? "You opened the HTML directly from disk. For passkeys, serve this file at localhost or a trusted HTTPS address."
+      : "For passkeys, open Sealed Note at localhost or a trusted HTTPS address.";
+  } else if (!vaultAvailable) {
+    message = "Passkey setup needs WebAuthn and browser storage in a secure browser tab.";
+  } else if (vaultStorageFailed) {
+    message = "Passkey setup needs browser storage. This page could not open it.";
+  } else if (!vaultStorageReady || checkingKems) {
+    message = "Checking passkey and recipient key support…";
+  } else if (!passkeyModeAvailable()) {
+    message = "Passkey setup for recipient keys needs X-Wing support. Try current Chrome.";
+  }
+  if (hint.textContent !== message) hint.textContent = message;
+  hint.hidden = !message;
 }
 
 function syncPasskeyWorkflow() {
@@ -760,9 +968,10 @@ function syncPasskeyWorkflow() {
 function setCredentialMode() {
   methodChosen = true;
   syncCredentialFields();
-  passphrase.type = "password";
-  byId("toggle-passphrase").textContent = "Show";
-  credentialChanged();
+  revealPassphrase(passphrase, byId("toggle-passphrase"), false);
+  markPreviousOutput();
+  clearDecryptedOutput();
+  status();
 }
 
 function saveText(text, name) {
@@ -782,9 +991,7 @@ function promptForKeyPassphrase(protecting) {
     ? "Keep this passphrase separately from the file. You’ll need both to open the key."
     : "Enter the passphrase that was used to protect this key file.";
   byId("generate-key-passphrase").hidden = !protecting;
-  keyPassphrase.type = "password";
-  keyPassphrase.value = "";
-  byId("toggle-key-passphrase").textContent = "Show";
+  clearPassphrase(keyPassphrase, byId("toggle-key-passphrase"));
   keyPassContinue.textContent = protecting ? "Download protected key" : "Unlock key";
   keyPassContinue.disabled = true;
   const result = new Promise((resolve) => {
@@ -800,12 +1007,32 @@ function closeKeyPassphrase() {
     acceptKeyPassphrase(null);
     acceptKeyPassphrase = undefined;
   }
-  keyPassphrase.value = "";
+  clearPassphrase(keyPassphrase, byId("toggle-key-passphrase"));
 }
 
 function revealPassphrase(input, button, reveal) {
+  const words = byId(`${input.id}-words`);
+  const showWords = reveal && input.dataset.generated === "true";
+  words.value = showWords ? input.value : "";
+  words.hidden = !showWords;
+  input.hidden = showWords;
   input.type = reveal ? "text" : "password";
   button.textContent = reveal ? "Hide" : "Show";
+  return showWords ? words : input;
+}
+
+function clearPassphrase(input, button) {
+  input.value = "";
+  delete input.dataset.generated;
+  revealPassphrase(input, button, false);
+}
+
+function fillGeneratedPassphrase(input, button) {
+  input.value = generatePassphrase();
+  input.dataset.generated = "true";
+  const words = revealPassphrase(input, button, true);
+  words.focus();
+  words.select();
 }
 
 async function generateKey() {
@@ -814,12 +1041,17 @@ async function generateKey() {
   const key = randomBytes(keyFileBytes);
   const suffix = [...randomBytes(4)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
   const name = `sealed-note-${suffix}.key`;
-  saveText(await protectKey(key, keyFileMode, phrase), name);
-  useSharedKey(key, name);
+  try {
+    saveText(await protectKey(key, keyFileMode, phrase), name);
+    useSharedKey(key, name);
+  } finally {
+    if (key !== sharedKey) key.fill(0);
+  }
   status("Protected key download started.");
 }
 
 async function loadKey(file) {
+  clearSharedKeyBeforeWriting();
   if (file.size > 256) throw new Error("This file is too large to be a Sealed Note key.");
   const text = await file.text();
   const protectedFile = text.trimStart().startsWith(`-----BEGIN ${protectedKeyArmor}-----`);
@@ -832,16 +1064,35 @@ async function loadKey(file) {
   } else {
     key = unarmor(keyArmor, text);
   }
-  if (key.length !== keyFileBytes) throw new Error("This key file has an invalid length.");
+  if (key.length !== keyFileBytes) {
+    key.fill(0);
+    throw new Error("This key file has an invalid length.");
+  }
   useSharedKey(key, file.name);
   status(protectedFile ? "Protected key loaded." : "Older, unencrypted key file loaded.");
 }
 
 function useSharedKey(bytes, name, savedId) {
+  if (sharedKey !== bytes) sharedKey?.fill(0);
   sharedKey = bytes;
   sharedKeyName = name;
   sharedKeySavedId = savedId;
   byId("key-label").textContent = `Loaded ${name}`;
+  credentialChanged();
+  syncVaultControls();
+}
+
+function clearSharedKey() {
+  sharedKey?.fill(0);
+  sharedKey = undefined;
+  sharedKeyName = undefined;
+  sharedKeySavedId = undefined;
+  byId("key-label").textContent = "No key file loaded.";
+}
+
+function clearSharedKeyBeforeWriting() {
+  if (workspace !== "message" || decrypting || !sharedKey) return;
+  clearSharedKey();
   credentialChanged();
   syncVaultControls();
 }
@@ -873,12 +1124,18 @@ async function createRecipientPair() {
     subtle.exportKey("raw-public", pair.publicKey),
     subtle.exportKey("raw-seed", pair.privateKey),
   ]);
-  if (publicBytes.byteLength !== hybridKem.publicLength || privateBytes.byteLength !== hybridKem.privateLength) {
-    throw new Error("This browser returned an unexpected X-Wing key format.");
+  const seed = new Uint8Array(privateBytes);
+  try {
+    if (publicBytes.byteLength !== hybridKem.publicLength || seed.byteLength !== hybridKem.privateLength) {
+      throw new Error("This browser returned an unexpected X-Wing key format.");
+    }
+    const fingerprint = await publicKeyFingerprint(publicBytes);
+    const name = `sealed-note-${fingerprint.slice(0, 8)}`;
+    return { key: pair.privateKey, publicBytes, privateBytes: seed, name, fingerprint };
+  } catch (error) {
+    seed.fill(0);
+    throw error;
   }
-  const fingerprint = await publicKeyFingerprint(publicBytes);
-  const name = `sealed-note-${fingerprint.slice(0, 8)}`;
-  return { key: pair.privateKey, publicBytes, privateBytes, name, fingerprint };
 }
 
 async function generateRecipientPair() {
@@ -887,18 +1144,30 @@ async function generateRecipientPair() {
   status("X-Wing key pair generated. Save the private key first.");
 }
 
-function usePrivateKey(key, suite, seed, publicBytes, name, fingerprint, savedId) {
-  const keyBytes = ArrayBuffer.isView(seed) ? seed : new Uint8Array(seed);
+function clearPrivateKeyBuffers(keep) {
+  if (privateKeySeed !== keep) privateKeySeed?.fill(0);
+  const portableSeed = generatedPair?.privateBytes;
+  if (portableSeed !== keep && portableSeed !== privateKeySeed) portableSeed?.fill(0);
+}
+
+function usePrivateKey(key, suite, seed, publicBytes, name, fingerprint, savedId, backupAvailable = false) {
+  clearPrivateKeyBuffers(seed);
   recipientPrivateKey = { key, suite };
-  privateKeySeed = vaultAvailable ? keyBytes : undefined;
+  privateKeySeed = vaultAvailable ? seed : undefined;
   privateKeyName = name;
   privateKeySavedId = savedId;
-  generatedPair = suite === hybridKem && publicBytes ? { name, publicBytes, privateBytes: keyBytes } : undefined;
+  generatedPair = suite === hybridKem && publicBytes
+    ? { name, publicBytes, privateBytes: seed, backupAvailable }
+    : undefined;
   showRecipientKey("private", `Loaded ${name}`, fingerprint);
   byId("recipient-downloads").hidden = !generatedPair;
   clearDecryptedOutput();
   status();
   syncVaultControls();
+}
+
+function canDownloadPublicKey() {
+  return Boolean(generatedPair && (generatedPair.backupAvailable || privateKeySavedId));
 }
 
 async function downloadRecipientKey(isPrivate) {
@@ -908,65 +1177,65 @@ async function downloadRecipientKey(isPrivate) {
     const phrase = await promptForKeyPassphrase(true);
     if (phrase === null) return;
     saveText(await protectKey(privateBytes, recipientMode, phrase), `${name}-private.txt`);
+    generatedPair.backupAvailable = true;
+    syncVaultControls();
     status("Protected private key download started.");
   } else {
+    if (!canDownloadPublicKey()) throw new Error("Save the private key before sharing the public key.");
     saveText(armor(hybridPublicArmor, new Uint8Array(publicBytes)), `${name}-public.txt`);
   }
 }
 
 async function loadRecipientKey(file, isPrivate) {
-  const kind = isPrivate ? "private" : "public";
   if (!isPrivate) {
-    // A failed replacement must not leave the previous recipient selected.
+    selectedContactId = "";
     recipientPublicKey = undefined;
     showRecipientKey("public", "No public key loaded.", "");
+    syncContactPicker();
+    credentialChanged();
+    if (file.size > 4096) throw new Error("This public key is too large.");
+    const bytes = readPublicKey(await file.text());
+    recipientPublicKey = { key: await importContactPublicKey(bytes), suite: hybridKem,
+      publicText: armor(hybridPublicArmor, bytes) };
+    showRecipientKey("public", `Loaded ${file.name}`, await publicKeyFingerprint(bytes));
+    status("X-Wing public key loaded.");
+    return;
   }
-  credentialChanged();
   if (file.size > 4096) throw new Error("This file is too large to be a Sealed Note recipient key.");
+  credentialChanged();
   const text = await file.text();
   const protectedFile = text.trimStart().startsWith(`-----BEGIN ${protectedKeyArmor}-----`);
-  const suite = isPrivate && !protectedFile ? legacyKem : hybridKem;
+  const suite = protectedFile ? hybridKem : legacyKem;
   if (!supportedKems.has(suite.name)) throw new Error(`This key needs a browser with ${suite.name} support.`);
   let bytes;
-  if (isPrivate && protectedFile) {
+  if (protectedFile) {
     const packet = readProtectedKey(text, recipientMode, suite.privateLength);
     const phrase = await promptForKeyPassphrase(false);
     if (phrase === null) return;
     bytes = await unlockKey(packet, phrase);
   } else {
-    if (!isPrivate && text.trimStart().startsWith("-----BEGIN SEALED NOTE ML-KEM-768 PUBLIC KEY-----")) {
-      throw new Error("This is an older public key. Ask the recipient for a new X-Wing public key.");
-    }
-    bytes = unarmor(isPrivate ? legacyPrivateArmor : hybridPublicArmor, text);
+    bytes = unarmor(legacyPrivateArmor, text);
   }
-  if (bytes.length !== (isPrivate ? suite.privateLength : suite.publicLength)) {
-    throw new Error(`This ${kind} key has an invalid length.`);
-  }
-  const key = await subtle.importKey(
-    isPrivate ? "raw-seed" : "raw-public",
-    bytes, suite.name, false,
-    isPrivate ? ["decapsulateBits"] : ["encapsulateBits"],
-  );
-  if (isPrivate) {
-    await importPrivateKey(key, bytes, suite, file.name);
-    status(protectedFile ? "Protected private key loaded." : "Older, unencrypted private key loaded.");
-  } else {
-    recipientPublicKey = { key, suite };
-    showRecipientKey("public", `Loaded ${file.name}`, await publicKeyFingerprint(bytes));
-    status("X-Wing public key loaded.");
-  }
+  await importPrivateKey(bytes, suite, file.name, undefined, true);
+  status(protectedFile ? "Protected private key loaded." : "Older, unencrypted private key loaded.");
 }
 
-async function importPrivateKey(key, bytes, suite, name, savedId) {
-  let publicBytes;
-  let fingerprint = "";
-  if (typeof subtle.getPublicKey === "function") {
-    const publicKey = await subtle.getPublicKey(key, ["encapsulateBits"]);
-    publicBytes = await subtle.exportKey("raw-public", publicKey);
-    fingerprint = await publicKeyFingerprint(publicBytes);
+async function importPrivateKey(bytes, suite, name, savedId, backupAvailable = false) {
+  try {
+    if (bytes.length !== suite.privateLength) throw new Error("This private key has an invalid length.");
+    const key = await subtle.importKey("raw-seed", bytes, suite.name, false, ["decapsulateBits"]);
+    let publicBytes;
+    let fingerprint = "";
+    if (typeof subtle.getPublicKey === "function") {
+      const publicKey = await subtle.getPublicKey(key, ["encapsulateBits"]);
+      publicBytes = await subtle.exportKey("raw-public", publicKey);
+      fingerprint = await publicKeyFingerprint(publicBytes);
+    }
+    const baseName = name.replace(/(?:-private)?\.txt$/i, "");
+    usePrivateKey(key, suite, bytes, publicBytes, baseName, fingerprint, savedId, backupAvailable);
+  } finally {
+    if (bytes !== privateKeySeed && bytes !== generatedPair?.privateBytes) bytes.fill(0);
   }
-  const baseName = name.replace(/(?:-private)?\.txt$/i, "");
-  usePrivateKey(key, suite, bytes, publicBytes, baseName, fingerprint, savedId);
 }
 
 function openVaultDatabase() {
@@ -988,6 +1257,10 @@ function openVaultDatabase() {
 
 async function vaultTransaction(stores, mode, operation) {
   const database = await openVaultDatabase();
+  return databaseTransaction(database, stores, mode, operation);
+}
+
+function databaseTransaction(database, stores, mode, operation) {
   return new Promise((resolve, reject) => {
     const transaction = database.transaction(stores, mode);
     const request = operation(transaction);
@@ -1001,6 +1274,7 @@ function vaultRequest(store, mode, operation) {
 }
 
 function vaultKind() {
+  if (workspace === "keys") return managedKeyKind;
   if (byId("mode-key").checked) return keyFileMode;
   if (decrypting && byId("mode-recipient").checked) return recipientMode;
   return undefined;
@@ -1011,9 +1285,16 @@ function syncVaultControls() {
   byId("browser-keys").hidden = kind === undefined;
   byId("vault-controls").hidden = !vaultAvailable;
   byId("vault-unavailable").hidden = vaultAvailable;
-  byId("new-browser-key").hidden = !vaultAvailable || decrypting;
+  byId("new-browser-key").hidden = !vaultAvailable || (decrypting && workspace !== "keys");
   byId("save-shared-backup").hidden = !sharedKey;
   byId("save-private-with-passkey").hidden = !vaultAvailable || !privateKeySeed || Boolean(privateKeySavedId);
+  byId("lock-vault-key").hidden = kind === undefined ||
+    !(kind === keyFileMode ? sharedKey : recipientPrivateKey);
+  const publicReady = canDownloadPublicKey();
+  byId("download-public-key").disabled = !publicReady;
+  byId("public-release-hint").textContent = publicReady
+    ? "Keep your protected private key copy accessible before sharing the public key."
+    : "Save the private key before sharing the public key.";
   if (!vaultAvailable || kind === undefined) return;
 
   const list = byId("vault-list");
@@ -1033,7 +1314,6 @@ function syncVaultControls() {
   byId("save-vault-key").disabled = busy || (kind === keyFileMode
     ? !sharedKey || Boolean(sharedKeySavedId)
     : !privateKeySeed || Boolean(privateKeySavedId));
-  byId("lock-vault-key").hidden = !(kind === keyFileMode ? sharedKeySavedId : privateKeySavedId);
   updateVaultSelection();
 }
 
@@ -1046,11 +1326,19 @@ function updateVaultSelection() {
 async function refreshVaultRecords(selectId) {
   vaultRecords = await vaultRequest("keys", "readonly", (store) => store.getAll());
   vaultStorageReady = true;
+  vaultStorageFailed = false;
   syncCredentialFields();
   if (selectId) {
     byId("vault-list").value = selectId;
     updateVaultSelection();
   }
+}
+
+function reportVaultReadError(error) {
+  byId("vault-detail").textContent = error.message;
+  vaultStorageFailed = true;
+  vaultStorageReady = false;
+  syncCredentialFields();
 }
 
 function prfInput(salt) {
@@ -1175,11 +1463,15 @@ async function saveVaultKey(bytes, kind, suite, name) {
 async function generateBrowserSharedKey() {
   const bytes = randomBytes(keyFileBytes);
   const name = `sealed-note-${Array.from(randomBytes(4), (byte) => byte.toString(16).padStart(2, "0")).join("")}.key`;
-  const record = await saveVaultKey(bytes, keyFileMode, undefined, name);
-  useSharedKey(bytes, name, record.id);
-  byId("browser-keys").open = true;
-  await refreshVaultRecords(record.id);
-  status("Shared key saved in this browser.");
+  try {
+    const record = await saveVaultKey(bytes, keyFileMode, undefined, name);
+    useSharedKey(bytes, name, record.id);
+    byId("browser-keys").open = true;
+    await refreshVaultRecords(record.id);
+    status("Shared key saved in this browser.");
+  } finally {
+    if (bytes !== sharedKey) bytes.fill(0);
+  }
 }
 
 async function saveLoadedVaultKey() {
@@ -1212,15 +1504,18 @@ async function readSavedVaultKey(id, kind) {
     }
   }
   const bytes = await unwrapVaultKey(record, await requestPasskeySecret(record.credentialId, record.salt));
-  if (bytes.length !== (suite?.privateLength ?? keyFileBytes)) throw new Error("The saved key has an invalid length.");
+  if (bytes.length !== (suite?.privateLength ?? keyFileBytes)) {
+    bytes.fill(0);
+    throw new Error("The saved key has an invalid length.");
+  }
   return { record, suite, bytes };
 }
 
 async function openSavedVaultKey(id = byId("vault-list").value, kind = vaultKind()) {
+  if (kind === keyFileMode) clearSharedKeyBeforeWriting();
   const { record, suite, bytes } = await readSavedVaultKey(id, kind);
   if (suite) {
-    const key = await subtle.importKey("raw-seed", bytes, suite.name, false, ["decapsulateBits"]);
-    await importPrivateKey(key, bytes, suite, record.name, record.id);
+    await importPrivateKey(bytes, suite, record.name, record.id);
   } else {
     useSharedKey(bytes, record.name, record.id);
   }
@@ -1233,14 +1528,21 @@ async function setupRecipientPasskey() {
   const pair = generatedPair && recipientPrivateKey?.suite === hybridKem
     ? { ...generatedPair, key: recipientPrivateKey.key, fingerprint: byId("private-fingerprint").textContent }
     : await createRecipientPair();
-  const record = await saveVaultKey(pair.privateBytes, recipientMode, hybridKem, pair.name);
-  setupPublicKey = { id: record.id, name: pair.name, bytes: pair.publicBytes };
-  if (decrypting) {
-    usePrivateKey(pair.key, hybridKem, pair.privateBytes, pair.publicBytes, pair.name, pair.fingerprint, record.id);
-  } else if (recipientPrivateKey?.key === pair.key) {
-    privateKeySavedId = record.id;
+  try {
+    const record = await saveVaultKey(pair.privateBytes, recipientMode, hybridKem, pair.name);
+    setupPublicKey = { id: record.id, name: pair.name, bytes: pair.publicBytes };
+    if (decrypting || workspace === "keys") {
+      usePrivateKey(pair.key, hybridKem, pair.privateBytes, pair.publicBytes, pair.name, pair.fingerprint,
+        record.id, pair.backupAvailable);
+    } else if (recipientPrivateKey?.key === pair.key) {
+      privateKeySavedId = record.id;
+    }
+    await refreshVaultRecords(record.id);
+  } finally {
+    if (pair.privateBytes !== privateKeySeed && pair.privateBytes !== generatedPair?.privateBytes) {
+      pair.privateBytes.fill(0);
+    }
   }
-  await refreshVaultRecords(record.id);
 }
 
 async function downloadOwnPublicKey() {
@@ -1291,14 +1593,10 @@ async function removeSavedVaultKey() {
 
 function lockSavedVaultKey() {
   if (vaultKind() === keyFileMode) {
-    sharedKey?.fill(0);
-    sharedKey = undefined;
-    sharedKeyName = undefined;
-    sharedKeySavedId = undefined;
-    byId("key-label").textContent = "No key file loaded.";
+    clearSharedKey();
   } else {
     recipientPrivateKey = undefined;
-    privateKeySeed?.fill(0);
+    clearPrivateKeyBuffers();
     privateKeySeed = undefined;
     privateKeyName = undefined;
     privateKeySavedId = undefined;
@@ -1388,7 +1686,7 @@ async function reportErrors(action) {
 }
 
 async function withBusy(trigger, action) {
-  if (busy) return;
+  if (embedded || busy) return;
   busy = true;
   runButton.disabled = true;
   main.inert = true;
@@ -1406,19 +1704,25 @@ async function withBusy(trigger, action) {
 
 async function run() {
   await withBusy(runButton, async () => {
-    clearResult();
     if (decrypting) {
+      clearDecryptedOutput();
       status("Decrypting…");
       if (!packageInput.value.trim()) throw new Error("Paste or open an encrypted message first.");
       const html = await openMessage(packageInput.value, credential(), unlockRecipientForMessage);
       rendered.replaceChildren(cleanHtml(html));
+      byId("reply-actions").hidden = false;
       status("Message decrypted.");
     } else {
+      markPreviousOutput();
+      if (selectedContactId && byId("mode-recipient").checked &&
+          !contacts.find((contact) => contact.id === selectedContactId)?.verified) {
+        throw new Error("Verify this contact’s fingerprint before sending.");
+      }
       if (needsPasskeySetup()) {
         status("Setting up passkey…");
         await setupRecipientPasskey();
-        if (!recipientPublicKey) {
-          status("Passkey is ready. Open the recipient’s public key to send a note.");
+        if (!recipientPublicKey && !selectedContactId) {
+          status("Passkey is ready. Choose a contact or open the recipient’s public key.");
           return;
         }
         if (!hasContent(editor)) {
@@ -1432,7 +1736,8 @@ async function run() {
       }
       const clean = cleanHtml(editor.innerHTML);
       if (!hasContent(clean)) throw new Error("Write a message or add an image first.");
-      packageOutput.value = await sealMessage(clean.innerHTML, credential());
+      packageOutput.value = await sealMessage(clean.innerHTML, await outgoingCredential());
+      byId("previous-output").hidden = true;
       byId("copy").disabled = false;
       byId("download").disabled = false;
       status("Encrypted text is ready to copy or download.");
@@ -1471,13 +1776,17 @@ editor.addEventListener("drop", (event) => {
   if (file) void reportErrors(() => insertImage(file));
 });
 
-byId("mode-encrypt").addEventListener("click", () => setMode(false));
-byId("mode-decrypt").addEventListener("click", () => setMode(true));
+byId("mode-encrypt").addEventListener("click", () => showMessage(false));
+byId("mode-decrypt").addEventListener("click", () => showMessage(true));
+byId("show-my-keys").addEventListener("click", () => showWorkspace("keys"));
+byId("show-contacts").addEventListener("click", () => showWorkspace("contacts"));
+byId("manage-private-keys").addEventListener("click", () => manageKeyKind(recipientMode));
+byId("manage-shared-keys").addEventListener("click", () => manageKeyKind(keyFileMode));
 byId("skip-passkey-setup").addEventListener("click", () => {
   skippedPasskeySetup = true;
   syncPasskeyWorkflow();
   status();
-  byId("open-public-key").focus();
+  byId("recipient-contact").focus();
 });
 byId("setup-receive-passkey").addEventListener("click", (event) => {
   void withBusy(event.currentTarget, async () => {
@@ -1491,43 +1800,45 @@ byId("download-own-public-key").addEventListener("click", (event) => {
 document.querySelectorAll("[name=credential]").forEach((radio) => {
   radio.addEventListener("change", setCredentialMode);
 });
-passphrase.addEventListener("input", credentialChanged);
-passphrase.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && !event.isComposing) runButton.click();
+passphrase.addEventListener("input", () => {
+  delete passphrase.dataset.generated;
+  credentialChanged();
 });
+for (const field of [passphrase, byId("passphrase-words")]) {
+  field.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.isComposing) runButton.click();
+  });
+}
 packageInput.addEventListener("input", clearResult);
 byId("toggle-passphrase").addEventListener("click", (event) => {
   revealPassphrase(passphrase, event.currentTarget, passphrase.type === "password");
 });
 byId("generate-passphrase").addEventListener("click", () => {
-  passphrase.value = generatePassphrase();
-  revealPassphrase(passphrase, byId("toggle-passphrase"), true);
+  fillGeneratedPassphrase(passphrase, byId("toggle-passphrase"));
   credentialChanged();
-  passphrase.focus();
-  passphrase.select();
 });
 byId("toggle-key-passphrase").addEventListener("click", (event) => {
   revealPassphrase(keyPassphrase, event.currentTarget, keyPassphrase.type === "password");
 });
 byId("generate-key-passphrase").addEventListener("click", () => {
-  keyPassphrase.value = generatePassphrase();
+  fillGeneratedPassphrase(keyPassphrase, byId("toggle-key-passphrase"));
   keyPassContinue.disabled = false;
-  revealPassphrase(keyPassphrase, byId("toggle-key-passphrase"), true);
-  keyPassphrase.focus();
-  keyPassphrase.select();
 });
 keyPassphrase.addEventListener("input", () => {
+  delete keyPassphrase.dataset.generated;
   keyPassContinue.disabled = !keyPassphrase.value.trim();
 });
-keyPassphrase.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && !event.isComposing) keyPassContinue.click();
-});
+for (const field of [keyPassphrase, byId("key-passphrase-words")]) {
+  field.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.isComposing) keyPassContinue.click();
+  });
+}
 keyPassContinue.addEventListener("click", () => {
   if (!acceptKeyPassphrase || !keyPassphrase.value.trim()) return;
   const resolve = acceptKeyPassphrase;
   const phrase = keyPassphrase.value;
   acceptKeyPassphrase = undefined;
-  keyPassphrase.value = "";
+  clearPassphrase(keyPassphrase, byId("toggle-key-passphrase"));
   keyPassDialog.close();
   resolve(phrase);
 });
@@ -1552,9 +1863,7 @@ byId("remove-vault-key").addEventListener("click", (event) => void withBusy(even
 byId("reset-preferred-passkey").addEventListener("click", (event) => void withBusy(event.currentTarget, resetPreferredPasskey));
 byId("browser-keys").addEventListener("toggle", (event) => {
   if (!event.currentTarget.open || !vaultAvailable || busy) return;
-  void refreshVaultRecords().catch((error) => {
-    byId("vault-detail").textContent = error.message;
-  });
+  void refreshVaultRecords().catch(reportVaultReadError);
 });
 runButton.addEventListener("click", () => void run());
 byId("copy").addEventListener("click", async () => {
@@ -1595,29 +1904,338 @@ async function detectRecipientSuites() {
   syncCredentialFields();
 }
 
-if (["https:", "http:"].includes(globalThis.location?.protocol)) {
-  const link = byId("download-app");
-  link.href = location.pathname + location.search;
-  link.hidden = false;
-  byId("download-app-separator").hidden = false;
-  byId("local-copy-instruction").textContent = "open the downloaded copy to work offline.";
-} else if (globalThis.location?.protocol === "file:") {
-  byId("local-copy-instruction").textContent = "This saved copy runs offline.";
-}
-syncCredentialFields();
-if (!subtle) {
-  byId("new-key").disabled = true;
-  byId("open-key").disabled = true;
-  byId("generate-passphrase").disabled = true;
-  status("Web Crypto is unavailable here. Open the downloaded HTML in a current browser or use HTTPS or localhost.", true);
+if (embedded) {
+  main.hidden = true;
+  modePicker.hidden = true;
+  checkingKems = false;
+  byId("embedded-message").hidden = false;
+  byId("open-top-level").href = vaultLocation.href;
 } else {
-  void detectRecipientSuites();
+  main.hidden = false;
+  modePicker.hidden = false;
+  if (["https:", "http:"].includes(vaultLocation?.protocol)) {
+    const path = vaultLocation.pathname;
+    const htmlPath = /\.html?$/i.test(path) ? path : `${path.replace(/\/$/, "")}/index.html`;
+    const link = byId("download-app");
+    link.href = htmlPath;
+    link.hidden = false;
+    byId("download-checksum").href = `${htmlPath.slice(0, htmlPath.lastIndexOf("/") + 1)}SHA256SUMS`;
+    byId("download-app-separator").hidden = false;
+    byId("local-copy-instruction").textContent = "open the downloaded copy to work offline.";
+  } else if (vaultLocation?.protocol === "file:") {
+    byId("local-copy-instruction").textContent = "This saved copy runs offline.";
+  }
+  syncCredentialFields();
+  if (!subtle) {
+    byId("new-key").disabled = true;
+    byId("open-key").disabled = true;
+    byId("generate-passphrase").disabled = true;
+    status("Web Crypto is unavailable here. Open the downloaded HTML in a current browser or use HTTPS or localhost.", true);
+  } else {
+    void detectRecipientSuites();
+  }
+  if (vaultAvailable) void refreshVaultRecords().catch(reportVaultReadError);
+  contactsReady = initContacts();
 }
-if (vaultAvailable) {
-  void refreshVaultRecords().catch((error) => {
-    byId("vault-detail").textContent = error.message;
+function readPublicKey(text) {
+  if (text.length > 4096) throw new Error("This public key is too large.");
+  if (text.trimStart().startsWith("-----BEGIN SEALED NOTE ML-KEM-768 PUBLIC KEY-----")) {
+    throw new Error("This is an older public key. Ask the recipient for a new X-Wing public key.");
+  }
+  const bytes = unarmor(hybridPublicArmor, text);
+  if (bytes.length !== hybridKem.publicLength) throw new Error("This public key has an invalid length.");
+  return bytes;
+}
+
+function importContactPublicKey(bytes) {
+  if (!supportedKems.has(hybridKem.name)) throw new Error("This public key needs X-Wing support. Try current Chrome.");
+  return subtle.importKey("raw-public", bytes, hybridKem.name, false, ["encapsulateBits"]);
+}
+
+function openContactDatabase() {
+  if (!contactDatabase) {
+    contactDatabase = new Promise((resolve, reject) => {
+      const request = indexedDB.open("sealed-note-contacts", 1);
+      request.onupgradeneeded = () => request.result.createObjectStore("contacts", { keyPath: "id" });
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+  return contactDatabase;
+}
+
+async function readContacts(operation) {
+  const database = await openContactDatabase();
+  return databaseTransaction(database, "contacts", "readonly", (transaction) =>
+    operation(transaction.objectStore("contacts")));
+}
+
+function contactLabel(contact) {
+  return contact.name && contact.email ? `${contact.name} (${contact.email})` : contact.name || contact.email;
+}
+
+function compareContacts(a, b) {
+  return contactLabel(a).localeCompare(contactLabel(b));
+}
+
+function renderContacts() {
+  const list = byId("contacts-list");
+  const query = byId("contacts-search").value.trim().toLowerCase();
+  const matches = contacts.filter((contact) => contactLabel(contact).toLowerCase().includes(query));
+  if (!matches.length) {
+    const message = document.createElement("p");
+    message.className = "hint mb-0";
+    message.textContent = contacts.length ? "No matching contacts." : "Add a contact to reuse their public key.";
+    list.replaceChildren(message);
+  } else {
+    list.replaceChildren(...matches.sort(compareContacts).map((contact) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn btn-paper btn-sm text-start text-break";
+      button.textContent = contactLabel(contact);
+      button.setAttribute("aria-pressed", String(editedContact?.id === contact.id));
+      button.addEventListener("click", () => editContact(contact));
+      return button;
+    }));
+  }
+  syncContactPicker();
+}
+
+function syncContactPicker() {
+  const picker = byId("recipient-contact");
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = contacts.length ? "Choose a contact" : "No contacts saved";
+  picker.replaceChildren(placeholder, ...[...contacts].sort(compareContacts).map((contact) => {
+    const option = document.createElement("option");
+    option.value = contact.id;
+    option.textContent = contactLabel(contact) + (contact.verified ? "" : " · Verify key");
+    return option;
+  }));
+  const selected = contacts.find((contact) => contact.id === selectedContactId);
+  if (!selected) selectedContactId = "";
+  picker.value = selectedContactId;
+  byId("review-write-contact").hidden = !selected;
+  byId("write-contact-status").textContent = selected
+    ? selected.verified
+      ? selected.pending ? "Using the verified key. A replacement is awaiting review." : "Using this contact’s verified fingerprint."
+      : "Open this contact and verify the fingerprint before sending."
+    : "";
+}
+
+async function initContacts() {
+  if (contactsStorage === "loading") {
+    try {
+      contacts = await readContacts((store) => store.getAll());
+      contactsStorage = "persistent";
+    } catch {
+      contactsStorage = "session";
+    }
+  }
+  byId("contacts-storage").textContent = contactsStorage === "persistent"
+    ? "Names, email addresses, and public keys are saved in this browser profile."
+    : "Contacts are kept for this tab. Use localhost or trusted HTTPS with browser storage to keep them after closing.";
+  renderContacts();
+}
+
+async function refreshContactList() {
+  await contactsReady;
+  if (contactsStorage === "persistent") contacts = await readContacts((store) => store.getAll());
+  renderContacts();
+}
+
+function editContact(contact) {
+  editedContact = contact;
+  byId("contact-editor-title").textContent = contact ? "Edit contact" : "Add contact";
+  byId("contact-name").value = contact?.name || "";
+  byId("contact-email").value = contact?.email || "";
+  byId("contact-key-text").value = "";
+  byId("contact-key-label").textContent = contact ? "Add a replacement public key" : "Public key";
+  byId("contact-active-key").hidden = !contact;
+  byId("contact-active-label").textContent = contact?.verified ? "Verified public key" : "Public key awaiting verification";
+  byId("contact-active-fingerprint").textContent = contact?.key.fingerprint || "";
+  byId("contact-verification-hint").hidden = Boolean(contact?.verified);
+  byId("verify-contact").hidden = Boolean(contact?.verified);
+  byId("contact-pending-key").hidden = !contact?.pending;
+  byId("contact-pending-fingerprint").textContent = contact?.pending?.fingerprint || "";
+  byId("write-contact").hidden = !contact?.verified;
+  byId("remove-contact").hidden = !contact;
+  renderContacts();
+  status();
+}
+
+function checkContactMutation(records, prior, next) {
+  const current = records.find((contact) => contact.id === (next ?? prior).id);
+  if (current?.revision !== prior?.revision) {
+    throw new Error("This contact changed in another tab. Reopen it before saving.");
+  }
+  if (next?.email && records.some((contact) => contact.id !== next.id &&
+    contact.email.toLowerCase() === next.email.toLowerCase())) {
+    throw new Error("A contact already uses this email. Open that contact to update the key.");
+  }
+}
+
+async function saveContactRecord(prior, next) {
+  await contactsReady;
+  if (next) next.revision = (prior?.revision ?? 0) + 1;
+  if (contactsStorage === "session") {
+    checkContactMutation(contacts, prior, next);
+    contacts = contacts.filter((contact) => contact.id !== prior?.id);
+    if (next) contacts.push(next);
+    return;
+  }
+
+  const database = await openContactDatabase();
+  await new Promise((resolve, reject) => {
+    const transaction = database.transaction("contacts", "readwrite");
+    const store = transaction.objectStore("contacts");
+    const request = store.getAll();
+    let failure;
+    request.onsuccess = () => {
+      try {
+        checkContactMutation(request.result, prior, next);
+        if (next) store.put(next);
+        else store.delete(prior.id);
+      } catch (error) {
+        failure = error;
+        transaction.abort();
+      }
+    };
+    transaction.oncomplete = resolve;
+    transaction.onabort = () => reject(failure || transaction.error || new Error("Could not save the contact."));
   });
+  await refreshContactList();
 }
+
+async function saveContact() {
+  const name = byId("contact-name").value.trim();
+  const email = byId("contact-email").value.trim();
+  const text = byId("contact-key-text").value.trim();
+  const prior = editedContact;
+  if (!name && !email) throw new Error("Enter a name or an email address.");
+  if (name.length > 100 || email.length > 254) throw new Error("Use a shorter contact name or email address.");
+  if (email && !/^[^\s@]+@[^\s@]+$/.test(email)) throw new Error("Enter a valid email address.");
+  if (!prior && !text) throw new Error("Paste the contact’s public key or open their key file.");
+
+  const sameIdentity = prior && (prior.email || email
+    ? prior.email.toLowerCase() === email.toLowerCase()
+    : prior.name.toLowerCase() === name.toLowerCase());
+  const next = {
+    id: prior?.id ?? encodeBase64(randomBytes(16)),
+    name,
+    email,
+    key: prior?.key,
+    verified: Boolean(prior?.verified && sameIdentity),
+    pending: prior?.pending,
+  };
+  if (text) {
+    const bytes = readPublicKey(text);
+    await importContactPublicKey(bytes);
+    const key = { data: encodeBase64(bytes), fingerprint: await publicKeyFingerprint(bytes) };
+    if (!prior) next.key = key;
+    else if (key.data !== prior.key.data) next.pending = key;
+  }
+  await saveContactRecord(prior, next);
+  editContact(next);
+  if (selectedContactId === next.id && !next.verified) clearEncryptedOutput();
+  status(next.pending ? "Replacement saved for review. The current key stays active."
+    : next.verified ? "Contact updated." : "Contact saved. Compare the fingerprint before using this key.");
+}
+
+async function changeContactKey(action) {
+  const prior = editedContact;
+  if (!prior || (action !== "verify" && !prior.pending)) return;
+  const next = { ...prior };
+  if (action === "approve") next.key = prior.pending;
+  if (action !== "discard") next.verified = true;
+  if (action !== "verify") next.pending = undefined;
+  await saveContactRecord(prior, next);
+  editContact(next);
+  if (selectedContactId === next.id) clearEncryptedOutput();
+  status(action === "discard" ? "Replacement discarded." : action === "approve"
+    ? "Verified replacement is now in use." : "Fingerprint marked verified.");
+}
+
+async function removeContact() {
+  const prior = editedContact;
+  if (!prior || !globalThis.confirm(`Remove ${contactLabel(prior)} from your contacts?`)) return;
+  const wasSelected = selectedContactId === prior.id;
+  await saveContactRecord(prior);
+  if (wasSelected) {
+    selectedContactId = "";
+    clearEncryptedOutput();
+  }
+  editContact(undefined);
+  status("Contact removed.");
+}
+
+function chooseOutgoingContact(id) {
+  selectedContactId = id;
+  recipientPublicKey = undefined;
+  byId("direct-recipient").open = false;
+  showRecipientKey("public", "No public key loaded.", "");
+  syncContactPicker();
+  credentialChanged();
+}
+
+async function outgoingCredential() {
+  if (!byId("mode-recipient").checked || !selectedContactId) return credential();
+  const id = selectedContactId;
+  const displayed = contacts.find((contact) => contact.id === id);
+  const contact = contactsStorage === "persistent" ? await readContacts((store) => store.get(id)) : displayed;
+  if (!contact || contact.key.data !== displayed?.key.data) {
+    await refreshContactList();
+    chooseOutgoingContact("");
+    throw new Error("The saved recipient changed. Review the contact before sending.");
+  }
+  if (!contact.verified) throw new Error("Verify this contact’s fingerprint before sending.");
+  const bytes = decodeBase64(contact.key.data);
+  if (await publicKeyFingerprint(bytes) !== contact.key.fingerprint) {
+    throw new Error("This contact’s saved key does not match its fingerprint.");
+  }
+  return { mode: recipientMode, suite: hybridKem, key: await importContactPublicKey(bytes) };
+}
+
+function writeWithContact(contact) {
+  showMessage(false);
+  byId("mode-passphrase").checked = false;
+  byId("mode-key").checked = false;
+  byId("mode-recipient").checked = true;
+  setCredentialMode();
+  chooseOutgoingContact(contact?.id ?? "");
+  byId(contact ? "editor" : "recipient-contact").focus();
+}
+
+function openContactWorkspace(contact) {
+  showWorkspace("contacts");
+  editContact(contact);
+  byId("contact-name").focus();
+}
+
+byId("contacts-search").addEventListener("input", renderContacts);
+byId("new-contact").addEventListener("click", () => openContactWorkspace());
+byId("add-write-contact").addEventListener("click", () => {
+  openContactWorkspace();
+  byId("contact-key-text").value = recipientPublicKey?.publicText ?? "";
+});
+byId("review-write-contact").addEventListener("click", () =>
+  openContactWorkspace(contacts.find((contact) => contact.id === selectedContactId)));
+byId("recipient-contact").addEventListener("change", (event) => chooseOutgoingContact(event.currentTarget.value));
+byId("write-contact").addEventListener("click", () => writeWithContact(editedContact));
+byId("write-reply").addEventListener("click", () => writeWithContact());
+byId("save-contact").addEventListener("click", (event) => void withBusy(event.currentTarget, saveContact));
+byId("remove-contact").addEventListener("click", (event) => void withBusy(event.currentTarget, removeContact));
+for (const [id, action] of [["verify-contact", "verify"], ["approve-contact-key", "approve"], ["discard-contact-key", "discard"]]) {
+  byId(id).addEventListener("click", (event) => void withBusy(event.currentTarget, () => changeContactKey(action)));
+}
+filePicker("open-contact-key-file", "contact-key-file", (file) => withBusy(byId("open-contact-key-file"), async () => {
+  if (file.size > 4096) throw new Error("This public key is too large.");
+  const text = await file.text();
+  const bytes = readPublicKey(text);
+  byId("contact-key-text").value = text;
+  status(`Key loaded. Save the contact to review this fingerprint. ${await publicKeyFingerprint(bytes)}`);
+}));
+
 </script>
 </body>
 </html>
