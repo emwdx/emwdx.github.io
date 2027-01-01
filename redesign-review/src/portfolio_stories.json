@@ -91,5 +91,40 @@
       "https://lnkd.in/dC9RSRZD",
       "https://podcasts.apple.com/de/podcast/changemaker-ai-evan-weinberg/id1864724184?i=1000767340548"
     ]
+  },
+  "changemaker-studio": {
+    "body": "<p>We needed a tool to help students manage independent projects in the final eight weeks of our <a href=\"https://eweinberg-nido.github.io/changemakers-course/\">Changemakers course</a>.</p>\n<p>We’d used Trello, Google Slides, Schoology, and an interactive version of Alex Budak’s Changemakers canvas in previous years, but each had limitations. Our team mapped an ideal platform with task cards, a clear pathway through the design thinking process, and simple ways to assess and track progress for students who could be anywhere in it.</p>\n<p>All teachers needed to be able to build the pathway and add or edit cards.</p>\n{media0}\n\n<p>We can add cards mid-project and have them appear for every student. We always add supports along the way and don’t know in advance what each group will need, so every group gets an updated pathway in real time.</p>\n<p>Students view one task at a time to reduce visual overload. Completing a card unlocks what comes next.</p>\n{media1}\n{media2}\n<p>Students could ask for AI feedback on individual cards. Some overused it or used it in ways we didn’t intend, but we managed it, as always, through conversation on an individual basis.</p>\n{media3}\n\n<p>The class-wide view let us review a full class at once. Who was making progress? Who added superficial text and clicked “complete,” and who put in the time to develop strong responses? This was the hardest feature to get right, and we didn’t get it in the end. We needed clear red, yellow, and green guidelines and kept revising them as students progressed in their work.</p>\n{media4}\n<p>This is the most complex project I’ve built with AI. Testing with 120 simultaneous users and hearing brutally honest feedback from students is not for the faint of heart.</p>\n<p>But building a platform from scratch to meet our needs made it possible to do the work we wanted as a team.</p>\n<p>The bigger challenge was having limited time to decide exactly what we wanted to build. But this has always been the hardest part.</p>",
+    "media": [
+      {
+        "file": "cm-studio-1.jpeg",
+        "alt": "Building a pathway and choosing which tasks unlock the next card.",
+        "width": 2048,
+        "height": 1117
+      },
+      {
+        "file": "cm-studio-2.jpeg",
+        "alt": "One group’s progress through the project pathway.",
+        "width": 2048,
+        "height": 1118
+      },
+      {
+        "file": "cm-studio-3.jpeg",
+        "alt": "A task card where students record their response and sources.",
+        "width": 2048,
+        "height": 1018
+      },
+      {
+        "file": "cm-studio-4.jpeg",
+        "alt": "AI feedback on an individual card.",
+        "width": 2048,
+        "height": 1371
+      },
+      {
+        "file": "cm-studio-5.jpeg",
+        "alt": "The class-wide view with completion counts and review indicators.",
+        "width": 2048,
+        "height": 1119
+      }
+    ]
   }
 }

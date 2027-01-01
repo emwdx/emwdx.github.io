@@ -38,7 +38,7 @@ def nav(home, portfolio):
            (BLOG,'Blog archive'),('about.html','About'),('index.html#contact','Contact')]
     if portfolio:
         pairs=[('projects.html','Projects'),('learning.html','Professional learning'),
-               ('index.html#values','Values'),(BLOG,'Blog archive'),('about.html','About'),('index.html#contact','Contact')]
+               ('index.html#values','Values'),('index.html#podcasts','Podcasts'),(BLOG,'Blog archive'),('about.html','About'),('index.html#contact','Contact')]
     return '<header><div class="wrap mast">'+link('index.html','Evan Weinberg','brand')+'<nav aria-label="Main">'+''.join(link(p,t) for p,t in pairs)+'</nav></div></header>'
 def page(name,title,content):
     home=name=='index'
@@ -164,6 +164,12 @@ def connected():
 </div></div>
 <dl class="home-lens">{lens}</dl><p class="lens-return">New capability can change the purpose.</p>
 <h2>Questions I’ve explored</h2><div class="cases portfolio-cases">{''.join(features)}</div></section>
+<section class="block split" id="podcasts">
+<h2>Podcasts</h2>
+<div class="focus">
+<p><strong>{link('https://open.spotify.com/show/48sITNH33SN2NfLS8gXcfI','Opposite of Neutral')}</strong><br>I’ve hosted this podcast with my friend Chris Wolf since 2023.</p>
+<p><strong>{story('changemaker-ai-on-the-synergy-podcast','Changemaker AI on Synergy In Education')}</strong><br>Dom Verwey, Kathryn Berkman, and I talk about how our values shape the way we use AI in education.</p>
+</div></section>
 <section class="block" id="values"><span id="ideas"></span><h2>What I value</h2>
 <div class="big-ideas">{''.join(cards)}</div>
 <div class="idea-note" id="expertise"><p>{EXPERTISE}</p>
@@ -306,7 +312,8 @@ def detail(p, portfolio=False):
     for pic in p['media']:
         path='../assets/'+pic['file']
         alt=escape(pic['alt'])
-        item=link(path,'View the repair (animated GIF)') if path.endswith('.gif') else f'<a href="{path}"><img loading="lazy" src="{path}" alt="{alt}"></a>'
+        dimensions = f' width="{pic["width"]}" height="{pic["height"]}"' if 'width' in pic else ''
+        item=link(path,'View the repair (animated GIF)') if path.endswith('.gif') else f'<a href="{path}"><img loading="lazy" src="{path}" alt="{alt}"{dimensions}></a>'
         media.append(f'<figure>{item}<figcaption>{alt}</figcaption></figure>')
     body=p['body'].format(**{'media'+str(i):m for i,m in enumerate(media)})
     if k in LEADS:
@@ -395,6 +402,10 @@ for key,render in zip(VERSIONS,[concrete,framework,connected]):
     if portfolio:
         for slug, changes in data('portfolio_stories').items():
             stories[slug] = {**stories.get(slug, {}), **changes, 'id': slug}
+            if slug == 'changemaker-studio':
+                for shot in changes['media']:
+                    file = shot['file']
+                    copyfile(ROOT.parent/'new_site'/file, SITE/'assets'/file)
         for old in PORTFOLIO_REDIRECTS:
             stories.pop(old)
     aliases=''.join(f'<p class="alias" id="{k}">{story(k,cls="go")}</p>' for k in stories)
