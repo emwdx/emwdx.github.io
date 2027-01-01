@@ -1,0 +1,95 @@
+{
+  "building-with-teachers": {
+    "short": "At Universidad del Desarrollo, I asked English language teachers to think ambitiously about what they wanted students to be able to do. We used AI to turn a classroom idea into something we could try and revise. A word sort went from drag and drop to tapping as well, and teachers could choose their own words and categories. Then participants built their own: a shopping list challenge for practicing food words, a writing coach for Spanish-speaking English learners, and a grammar notebook based on everyday situations.",
+    "body": "<p>I wanted the teachers to start by thinking ambitiously about what they’d like their students to be able to do. What would you try in class if you could make the activity work the way you pictured it?</p>\n<p>We used AI to make a first version we could try and revise. Working on something concrete gave us a way to ask who could use it, how students might interact with it, and what a teacher would want to change for a different class.</p>\n<p>One of my workshop demos started as a <a href=\"https://evanweinberg.com/udd-eal/word_sort_initial.html\">parts of speech word sort</a>. <a href=\"https://evanweinberg.com/udd-eal/word_sort_fix.html\">The next version</a> let students tap as well as drag. By <a href=\"https://evanweinberg.com/udd-eal/word_sort_part3.html\">the third version</a>, teachers could sort whatever words or concepts they wanted into categories of their own.</p><h2>What participants built</h2><ul class=\"connections\"><li><a href=\"https://evanweinberg.com/udd-eal/carolina.html\">Carolina’s Shopping List Challenge</a><p>Help Emma and Leo plan a supermarket trip while practicing food words, countable and uncountable nouns, some/any, and how much/how many (A1–A2). Built from the SPARK Shopping List example.</p></li><li><a href=\"https://evanweinberg.com/udd-eal/maria-cristina.html\">Christina’s Writing Garden</a><p>A Socratic AI writing coach for Spanish-speaking English learners, with a student studio and a teacher view. Needs your own AI API key.</p></li><li><a href=\"https://evanweinberg.com/udd-eal/trinidad.html\">Trinidad’s English Grammar Notebook</a><p>Practice the simple present through everyday situations: build sentences, write from memory, then make your own.</p></li></ul><p>I always enjoy my time working with the team at Universidad del Desarrollo, and my workshop with English as an Additional Language teachers was no exception.</p><p>From a teacher in a bilingual third grade classroom to another supporting pilots in the Chilean Air Force, this was an impressive group.</p><h2>More from the workshop</h2><p>See what the participants built in the <a href=\"https://evanweinberg.com/udd-eal/\">UDD EAL workshop</a> and the <a href=\"https://evanweinberg.com/edem-udd/\">EdEm workshop</a>. Here’s the <a href=\"https://evanweinberg.com/go-udd/\">toolkit</a>.</p><p>Rob Stauffer and I do this together in <em>Stop Talking and Build It</em>. Watch <a href=\"https://www.youtube.com/watch?v=69evrh49JIQ\">Planning for Pairs</a> or <a href=\"https://www.youtube.com/watch?v=1FDxRyWsCEs\">Tweaking Turn and Talk</a>.</p><p><a href=\"https://educacion.udd.cl/noticias/2026/10/educacion-udd-reunio-a-expertos-para-pensar-el-futuro-de-la-ensenanza-del-ingles-en-la-era-de-la-ia/\">Universidad del Desarrollo’s account of the October 2026 workshop</a></p>"
+  },
+  "a-tennis-ball-and-a-basketball": {
+    "short": "Maxwell Phillips and I wanted more hands-on experiences that would stick with his first-year IB Physics students. Over three lessons, they looked at the energy a basketball lost with each bounce, then analyzed what happened when we dropped it with a tennis ball on top. They struggled with whether the balls formed an isolated system and how to account for the energy. Just minutes before the bell, the energy missing from the two-ball system (about 20%) matched what the basketball lost when it bounced on its own."
+  },
+  "math-pathways": {
+    "short": "Our school leaders were curious about the paths students take through our math courses. We had ideas about those paths, but we didn't have a good way to see them. I brought information together from different systems and made a visualization that we could look at as a team. Getting the data together was by far the most difficult part. Building the visualization turned out to be the easy part. It led to conversations about our math program that we hadn't been able to have before."
+  },
+  "live-translation": {
+    "body": "<p>PowerPoint has a subtitle and translation option, but to switch languages you have to stop the presentation, open settings, change the language, and start again. This tool loads a Google Slides presentation, gives real-time transcription and translation, and lets us save the text for later.</p>\n<p>Meeting the needs of multilingual communities with technology is now easier than ever, particularly given that we can build the tools we need. We used this tool for a meeting and it made a big difference in ensuring that more people could access the information in real time.</p>\n\n<p><a href=\"https://evanweinberg.com/live_translation/translator.html\">Live Translator</a> requires a Google Cloud key.</p>"
+  },
+  "what-i-havent-put-down-in-words": {
+    "title": "Values first, AI second",
+    "label": "Values first, AI second"
+  },
+  "remember-you-ate-beets": {
+    "title": "Remember You Ate Beets",
+    "original": "Remember You Ate Beets",
+    "label": "Remember You Ate Beets",
+    "category": "Technology + making",
+    "short": "I kept forgetting I’d eaten beets. I built an iOS app with a one-tap reminder and a way to adjust when it would notify me. Years after teaching iOS development, I’d published my first app.",
+    "body": "<p>I kept forgetting I’d eaten beets. I built an iOS app with a one-tap reminder and a way to adjust when it would notify me. Years after teaching iOS development, I’d published my first app.</p><p><a href=\"https://apps.apple.com/us/app/ate-beets/id6829225053\">Remember You Ate Beets on the App Store</a></p>{media0}",
+    "date": null,
+    "status": "Published iOS app",
+    "credits": null,
+    "media": [
+      {
+        "file": "ate-beets.jpeg",
+        "alt": "Remember You Ate Beets on an iPhone."
+      }
+    ],
+    "sources": [
+      "https://github.com/emwdx/nesso-timer",
+      "https://apps.apple.com/us/app/ate-beets/id6829225053"
+    ],
+    "values": {
+      "curiosity": "A very particular reminder became my first published iOS app."
+    },
+    "practices": []
+  },
+  "nessotimer": {
+    "title": "NessoTimer",
+    "original": "NessoTimer",
+    "label": "NessoTimer",
+    "category": "Technology + making",
+    "short": "An Arduino timer that starts when you stand it on its edge.",
+    "body": "<p>I was able to build an Arduino version of those <a href=\"https://github.com/emwdx/nesso-timer\">flippable timers</a> in less than thirty minutes. Stand it on its edge and it starts.</p>\n{media0}",
+    "date": null,
+    "status": "Timer prototype",
+    "credits": null,
+    "media": [
+      {
+        "file": "nesso.jpeg",
+        "alt": "Turning the small timer on its side to start the countdown."
+      }
+    ],
+    "sources": [
+      "https://github.com/emwdx/nesso-timer",
+      "https://apps.apple.com/us/app/ate-beets/id6829225053"
+    ],
+    "values": {
+      "curiosity": "A very particular reminder became my first published iOS app."
+    },
+    "practices": []
+  },
+  "curriculum-nacional": {
+    "title": "Currículum Nacional",
+    "original": "Currículum Nacional",
+    "label": "Curriculum search",
+    "category": "Education + technology",
+    "short": "Looking up Chilean learning objectives across subjects.",
+    "body": "<p>A mis contactos chilenos y chilenas… esto es para ustedes.</p>\n<p>The Chilean curriculum is excellent, detailed, and thoughtful…and also contained in PDFs hundreds of pages long.</p>\n<p>I asked Claude to extract all of the learning objectives from the PDFs and the national curriculum website. It created a searchable database of the information. Then it created <a href=\"https://eweinberg-nido.github.io/mineduc-scape/\">a website</a> that you can use to navigate through the different bits of information.</p>\n<p>I asked ChatGPT Work to find issues and make a plan to improve the site. I’m not an expert, and I wouldn’t know what to look for. I passed its recommendations back to Claude.</p>\n<p>This may not solve every challenge related to our Chilean curriculum, but it is a step towards having the information closer to where it is needed and used to make decisions.</p>",
+    "date": null,
+    "status": "Prototype",
+    "credits": null,
+    "media": [],
+    "sources": [
+      "https://eweinberg-nido.github.io/mineduc-scape/"
+    ],
+    "values": {
+      "friction": "Finding an objective in a PDF is a different task from deciding how to teach it."
+    },
+    "practices": []
+  },
+  "changemaker-ai-on-the-synergy-podcast": {
+    "body": "<p>This conversation with Dom Verwey and Kathryn Berkman about the current state of AI in education was a lot of fun.</p>\n<p>Among many other things, we talk about strategic and deliberate use of AI in education and how our values inform how we manage the trade-offs of AI use in what we do.</p>\n<p><a href=\"https://lnkd.in/dC9RSRZD\">Listen on Spotify</a> · <a href=\"https://podcasts.apple.com/de/podcast/changemaker-ai-evan-weinberg/id1864724184?i=1000767340548\">Apple Podcasts</a></p>",
+    "sources": [
+      "https://lnkd.in/dC9RSRZD",
+      "https://podcasts.apple.com/de/podcast/changemaker-ai-evan-weinberg/id1864724184?i=1000767340548"
+    ]
+  }
+}

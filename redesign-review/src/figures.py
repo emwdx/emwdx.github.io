@@ -1,5 +1,5 @@
 """Original, illustrative artifacts. No school records."""
-from content import UDD, MATH, UNIT
+from content import UDD, MATH, UNIT, BALL
 
 def text(x,y,s,size=17,ink='#161715',anchor='middle'):
     return f'<text x="{x}" y="{y}" fill="{ink}" text-anchor="{anchor}" font-size="{size}">{s}</text>'
@@ -29,7 +29,15 @@ def draw():
         unit+=text(108,y,t,size,color,'start')
     unit+='<path d="M108 60H404M108 199H404" stroke="#171715" stroke-width="2"/><path d="M350 152h45v-60zM372 152h23v-30z" fill="none" stroke="#206762" stroke-width="3"/>'
     unit+=text(256,224,'FICTIONAL UNIT DRAFT',14)
-    return {UDD:('word-sort','Illustrative word sort with “jump” moving into the verb column.',words),
+    balls=f'''<g fill="none" stroke="{ink}" stroke-width="3">
+    <path d="M256 17v27m-6-6 6 6 6-6" stroke="{red}"/>
+    <circle cx="256" cy="76" r="25" fill="{paper}"/>
+    <path d="M236 61q22 12 18 39m9-47q-5 26 15 36" stroke="{sea}"/>
+    <circle cx="256" cy="160" r="56" fill="{paper}"/>
+    <path d="M200 160h112m-56-56v112m-45-90q50 32 24 86m66-86q-50 32-24 86"/>
+    <path d="M158 219h196" stroke-width="2"/></g>'''
+    return {BALL:('two-ball-drop','A tennis ball above a basketball in the two-ball drop.',balls),
+            UDD:('word-sort','Illustrative word sort with “jump” moving into the verb column.',words),
             MATH:('paths','Fictional course paths from grade 8 to IB, with branches and crossings.',paths),
             UNIT:('unit','Fictional one-page unit on ratios and scale, asking how to check a floor plan.',unit)}
 

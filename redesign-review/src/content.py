@@ -106,3 +106,90 @@ PORTFOLIO_FEATURES = [
     (MATH, 'Which paths do students take through our math program?'),
     (UNIT, 'Could we start talking about a unit before we finish documenting it?'),
 ]
+
+# C's homepage picks and cross-links are independent of the framework notes.
+AI_ESSAY = 'what-i-havent-put-down-in-words'
+BEETS_C = 'remember-you-ate-beets'
+PORTFOLIO_FEATURES = [
+    (UDD, 'What did teachers want their English learners to be able to do?', 'build', UDD),
+    (BALL, 'What happens when you drop a tennis ball on top of a basketball?', 'friction', BALL),
+    (UNIT, 'Could we start talking about a unit before we finish documenting it?', 'expertise', UNIT),
+    (BEETS_C, 'What comes from taking a silly idea all the way to a finished product?', 'curiosity', 'ate-beets'),
+]
+PORTFOLIO_LEARNING = {
+    'aideated': 'A two-day AI design workshop with educators at Nido.',
+    MATH: 'Bringing data from separate school systems together to talk about the paths students take.',
+    CIRCUIT: 'A self-guided workshop using the sensors and boards already in our maker space.',
+}
+VALUE_ANCHORS = {'build':'build','friction':'friction','decisions':'decisions','curiosity':'silly-ideas','expertise':'expertise'}
+VALUE_EXAMPLES = {
+    'build': (UDD,'changemaker-studio'),
+    'friction': (BALL,MATH),
+    'decisions': ('whats-next','changemaker-studio'),
+    'curiosity': (BEETS_C,'a-qr-code-with-two-messages')
+}
+PORTFOLIO_VALUES = {
+    **dict.fromkeys((UDD,'changemaker-studio','collabor8','aideated','build-it-or-buy-it','cinderella-clock','learning-dispositions','do-you-know-blue'),'build'),
+    **dict.fromkeys((BALL,MATH,CIRCUIT,'moat-editor','curriculum-nacional','live-translation'),'friction'),
+    **dict.fromkeys(('whats-next','grade-9-and-ai'),'decisions'),
+    **dict.fromkeys((BEETS_C,'nessotimer','a-qr-code-with-two-messages','from-code-to-pen','bobs-shop-of-pointless-repairs'),'curiosity'),
+    UNIT:'expertise'
+}
+PORTFOLIO_RELATED = {
+    'systems':(AI_ESSAY,), AI_ESSAY:('systems',UNIT), UNIT:(AI_ESSAY,'systems'),
+    'changemaker-studio':(UDD,'whats-next')
+}
+PORTFOLIO_REDIRECTS = {BEETS:BEETS_C, 'currículum-nacional':'curriculum-nacional'}
+HOME_LENS = {
+    'Purpose': QUESTIONS['Purpose'][0],
+    'Friction': 'Which difficulties develop understanding, and which just get in the way?',
+    'Design': 'What small version could we try with a question, a prototype, a constraint, or a tool?',
+    'Capability': 'What can the person now do, understand, or decide for themselves?'
+}
+OVERLAP_NOTES = {
+    'Education + technology': 'Choose tools in relation to what learners need to understand, including when to leave the tools aside.',
+    'Technology + making': 'Prototype tools and explore ideas that were previously difficult to pursue.',
+    'Education + making': 'Create experiences in which people try something, inspect evidence, and revise their thinking.',
+    'Where all three meet': 'Design experiences and tools with people that expand what they can do, understand, or decide.'
+}
+INDEX_DESCRIPTIONS = {
+    UDD:'English language teachers built activities around what they wanted students to be able to do.',
+    BALL:'A three-lesson IB Physics sequence on momentum and energy with Maxwell Phillips.',
+    UNIT:'A unit one-pager gave middle school math teachers a starting point for talking about what they teach.',
+    BEETS_C:'A one-tap reminder about eating beets became my first published iOS app.',
+    MATH:'A visualization of how students move through the math program.',
+    CIRCUIT:'A workshop built around the sensors and microcontrollers we already had.',
+    'aideated':'A two-day workshop where educators explored what they could design with AI.',
+    'systems':'What happens when people rely on individual memory and workarounds in place of a shared system?',
+}
+EXTERNAL_DESCRIPTIONS = {
+    'Classroom teaching':'An overview of what I teach and where I’ve taught.',
+    'First Year Seminar':'Course materials for First Year Seminar.',
+    'Sustainable Design course navigator':'A way to browse the Sustainable Design course.',
+    'FYS Habit Apps Gallery':'Apps ninth graders designed after interviewing classmates about habits.',
+    'The F.Y.S. Arcade':'Games from First Year Seminar.',
+    'Nido Docathon 2026':'Films from the 2026 Nido Docathon.',
+    'Changemakers Perspectives on Products, 2025':'Changemakers course work on perspectives on products.',
+    'Can You Make It Work?':'A physics provocation.',
+    'Chaos Sketch':'Teams draw to prompts on random timers.',
+    'Daily Math Review':'A tool for spaced math review.',
+    'Assert Yourself':'A live audio tool.',
+    'Privacy-First Student Grouper':'A tool for grouping students.',
+    'Understory':'A tool for documenting student work.',
+    'Rob Stauffer’s Ready Group Go':'A collection of classroom tools.',
+    'Turn and Talk':'A tool for setting up partner discussions.',
+    'Ten as a Unit':'A Universal Design for Learning planning guide.',
+    'Changemakers Presentation Rubric':'A rubric for Changemakers final presentations.',
+    'FYS PSA Gradebook':'A grading tool for First Year Seminar public service announcements.',
+    'Lemonade Stand Simulator · English':'An English-language lemonade stand simulation.',
+    'Lemonade Stand Simulator · Spanish':'A Spanish-language lemonade stand simulation.',
+    'SWOT Boards':'Boards for organizing a SWOT analysis.',
+    'Minimal Pairs Listening Lab':'Listening practice for distinguishing similar English sounds.',
+    'Nido Hackathon 2026':'The event site for the 2026 Nido Hackathon.',
+    'Kermess Menus':'Menus for the Kermess school event.',
+    'Black Line Converter':'A tool for converting images into line drawings.',
+    'Storyboard Studio':'A tool for planning a story in frames.',
+    'Mothership character terminal':'A character creation tool for the Mothership role-playing game.',
+    'Sealed Note':'A tool for encrypting a message.',
+    'Secure File Shuffler':'A tool for shuffling files.'
+}

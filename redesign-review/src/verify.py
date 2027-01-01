@@ -30,7 +30,7 @@ for page in sorted(site.glob('*/*.html')):
     assert pages[page].headings.count('h1')==1,page
     assert 'mailto:' not in page.read_text()
     assert '{media' not in page.read_text()
-assert len(pages)==3*(len(stories)+13),len(pages)
+assert len(pages)==3*(len(stories)+13)+3,len(pages)
 rows=[]
 for page,audit in pages.items():
     for url,alt in audit.urls:
