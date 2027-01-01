@@ -375,3 +375,16 @@ details dd{margin:3px 0 19px}
  .home-lens,.cases.portfolio-cases{grid-template-columns:1fr}
 }
 
+
+/* Let interface screenshots use the available width and their native proportions. */
+.reading .studio-screenshot{
+ width:min(1080px,calc(100vw - 2 * var(--gutter)));
+ max-width:none;
+ margin:clamp(26px,4vw,48px) 0;
+ position:relative;
+ left:50%;
+ transform:translateX(-50%);
+}
+.studio-screenshot>a{display:block}
+.reading .studio-screenshot img{width:100%;height:auto;max-height:none}
+

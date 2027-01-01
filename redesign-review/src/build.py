@@ -2,6 +2,7 @@
 from pathlib import Path
 from shutil import copyfile
 from html import escape
+from hashlib import sha256
 import json, re
 from content import *
 import figures
@@ -9,6 +10,7 @@ import toolkit as kit
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT/'preview'
+STYLESHEET_VERSION = sha256((SITE/'assets/style.css').read_bytes()).hexdigest()[:12]
 def data(name):
     return json.loads((ROOT/'src'/(name+'.json')).read_text())
 stories={s['id']:s for s in data('stories')}
@@ -42,6 +44,9 @@ def nav(home, portfolio):
     return '<header><div class="wrap mast">'+link('index.html','Evan Weinberg','brand')+'<nav aria-label="Main">'+''.join(link(p,t) for p,t in pairs)+'</nav></div></header>'
 def page(name,title,content):
     home=name=='index'
+    stylesheet = '../assets/style.css'
+    if name=='changemaker-studio' and folder.name=='connected':
+        stylesheet += '?v='+STYLESHEET_VERSION
     title=TITLE if home else title+' | '+TITLE
     markup=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -51,7 +56,7 @@ def page(name,title,content):
 <meta name="description" content="{INTRO}">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{INTRO}">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="{stylesheet}">
 <script defer src="../assets/site.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 {nav(home, folder.name=='connected')}
@@ -314,7 +319,8 @@ def detail(p, portfolio=False):
         alt=escape(pic['alt'])
         dimensions = f' width="{pic["width"]}" height="{pic["height"]}"' if 'width' in pic else ''
         item=link(path,'View the repair (animated GIF)') if path.endswith('.gif') else f'<a href="{path}"><img loading="lazy" src="{path}" alt="{alt}"{dimensions}></a>'
-        media.append(f'<figure>{item}<figcaption>{alt}</figcaption></figure>')
+        figure_class = ' class="studio-screenshot"' if k == 'changemaker-studio' else ''
+        media.append(f'<figure{figure_class}>{item}<figcaption>{alt}</figcaption></figure>')
     body=p['body'].format(**{'media'+str(i):m for i,m in enumerate(media)})
     if k in LEADS:
         body=artifact(k)+body
