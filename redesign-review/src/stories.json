@@ -5,7 +5,7 @@
     "original": "From working documents to curriculum",
     "label": "Curriculum mapping",
     "category": "Where all three meet",
-    "short": "Teachers spend a considerable amount of time documenting curriculum before they can sit down and discuss it. For a meeting with middle school math teachers, I generated a unit one-pager from materials they were already working with. The idea behind the curriculum engine is that we can start with something teachers can read, question and revise, rather than wait for another round of documentation before talking about what we teach.",
+    "short": "Teachers spend a considerable amount of time documenting curriculum before they can sit down and discuss it. For a meeting with middle school math teachers, I generated a unit one-pager from materials they were already working with. The idea behind the curriculum engine is that we can start with something teachers can read, question, and revise, rather than wait for another round of documentation before talking about what we teach.",
     "body": "<p>For a meeting with middle school math teachers, I generated a unit one-pager from the materials they were already working with. What would we keep? What was missing? Which parts of the unit were worth talking about together?</p>\n<p>I’m certain that most teachers, me included, hate using centralized websites or Google Docs for documenting curriculum. The process isn’t fun, the resources often aren’t used, and completing them definitely takes more time than teachers have to spare at any time of the year, let alone in the final days.</p>\n<p>How do we build useful curriculum documents from the working documents a teacher or a team creates during the year?</p>\n\n<p>One weekend I decided to see whether something useful could come from a Google Slides deck exported as plain text and fed to a local model (Gemma‑4‑12B) on a Mac mini. I used Gemini to build a script that reads the file in chunks and builds a connected wiki, bit by bit. I wanted to see if it could also piece together a coherent scope and sequence, pacing, and assessments. Could it infer the small pedagogical choices embedded in the slides?</p>\n<p>Running locally gave me control, privacy, and visibility into the process. The logs tell you how the sausage is made. In around two hours, it mapped the unit’s knowledge, linked documents, and produced a detailed pacing guide.</p>\n<p><strong><a href=\"https://devpost.com/software/curriculoctopus\">Curriculoctopus</a></strong> and the <strong>curriculum engine</strong> are two parts of this same problem. I built Curriculoctopus for OpenAI Build Week. It looks at a teacher’s materials from nine perspectives and drafts notes the teacher can review and edit.</p>\n<p>The curriculum engine is still a prototype. The idea is that a team can trace each part of a unit plan back to the materials it came from, see what’s missing, and review it field by field. The prototypes produce unit overviews and Understanding by Design planners.</p>",
     "date": null,
     "status": "Prototype in development",
@@ -14,9 +14,13 @@
     "sources": [
       "https://devpost.com/software/curriculoctopus"
     ],
-    "ideas": {
-      "build": "A draft gives the team something specific to question about the unit."
-    }
+    "values": {
+      "build": "A draft gives the team something specific to question about the unit.",
+      "friction": "A draft can save time on documentation. Teachers still need to decide whether it represents what they teach."
+    },
+    "practices": [
+      "teachers"
+    ]
   },
   {
     "id": "changemaker-studio",
@@ -33,9 +37,10 @@
     "sources": [
       "https://eweinberg-nido.github.io/changemakers-course/"
     ],
-    "ideas": {
+    "values": {
       "build": "We kept changing what a task card needed to show as we used it."
-    }
+    },
+    "practices": []
   },
   {
     "id": "collabor8",
@@ -52,9 +57,10 @@
     "sources": [
       "https://github.com/emwdx/collabor8"
     ],
-    "ideas": {
+    "values": {
       "build": "Trying to sign up for a second workshop exposed a problem in the first version."
-    }
+    },
+    "practices": []
   },
   {
     "id": "building-with-teachers",
@@ -79,9 +85,13 @@
       "https://www.youtube.com/watch?v=1FDxRyWsCEs",
       "https://educacion.udd.cl/noticias/2026/10/educacion-udd-reunio-a-expertos-para-pensar-el-futuro-de-la-ensenanza-del-ingles-en-la-era-de-la-ia/"
     ],
-    "ideas": {
-      "build": "Once there were words to move around, we could talk about who could move them and how."
-    }
+    "values": {
+      "build": "Once there were words to move around, we could talk about who could move them and how.",
+      "friction": "Was dragging a word across a screen part of what we wanted students to learn? We added a way to tap instead."
+    },
+    "practices": [
+      "teachers"
+    ]
   },
   {
     "id": "aideated",
@@ -98,9 +108,12 @@
     "sources": [
       "https://hackathon.nido.cl/aideated/"
     ],
-    "ideas": {
+    "values": {
       "friction": "We spent time on the dilemmas before asking anyone to try building with AI."
-    }
+    },
+    "practices": [
+      "ai"
+    ]
   },
   {
     "id": "whats-next",
@@ -115,9 +128,12 @@
     "credits": null,
     "media": [],
     "sources": [],
-    "ideas": {
+    "values": {
       "decisions": "Can a student identify what would count as the next piece of evidence?"
-    }
+    },
+    "practices": [
+      "next"
+    ]
   },
   {
     "id": "grade-9-and-ai",
@@ -132,9 +148,10 @@
     "credits": "Nido high school counseling team",
     "media": [],
     "sources": [],
-    "ideas": {
+    "values": {
       "friction": "Students described both what they wanted help with and what they worried about losing."
-    }
+    },
+    "practices": []
   },
   {
     "id": "systems",
@@ -149,9 +166,10 @@
     "credits": null,
     "media": [],
     "sources": [],
-    "ideas": {
+    "values": {
       "friction": "Which parts of the work really need to depend on one person remembering what to do?"
-    }
+    },
+    "practices": []
   },
   {
     "id": "a-tennis-ball-and-a-basketball",
@@ -166,10 +184,11 @@
     "credits": "Maxwell Phillips",
     "media": [],
     "sources": [],
-    "ideas": {
+    "values": {
       "decisions": "Students had to choose evidence for what happened when the balls hit each other.",
       "build": "Max and I used a demonstration to connect three lessons."
-    }
+    },
+    "practices": []
   },
   {
     "id": "connect-it-change-it-rebuild-it",
@@ -186,17 +205,20 @@
     "sources": [
       "https://eweinberg-nido.github.io/nido-labs/electronics-workshop/"
     ],
-    "ideas": {
+    "values": {
       "friction": "Trying a sensor gave people a reason to find out how it worked.",
       "decisions": "A hint can leave the next experiment up to the person holding the board."
-    }
+    },
+    "practices": [
+      "timing"
+    ]
   },
   {
     "id": "a-qr-code-with-two-messages",
     "title": "A QR code with two messages",
     "original": "A QR code with two messages",
     "label": "QR code design",
-    "category": "Creativity, design, making",
+    "category": "Creativity, design, and making",
     "short": "Can a code say one thing to a person and something else to a phone?",
     "body": "<p>Vacation time is random project time, and I love having the time and space to explore creative ideas.</p>\n<p>My QR code generator came from wondering whether you could make a QR code that says one thing to a person looking at it and something entirely different to a device scanning it.</p>\n<p>Give the image below a scan to try it out.</p>\n{media0}\n<p>My favorite things to build are tools for creating things, in part because building them tends to give me ideas for things I hadn’t considered making before.</p>\n<p>Every weird, questionable, impractical, or not-worth-pursuing idea tells you something about what you notice, what interests you, and what questions you have about the world. Not every idea needs to become a project, but there’s value in following some of them far enough to see where they go.</p>\n<p>At a time when we have such easy access to tools that can generate ideas for us, developing an interest in our own ideas is especially important. I’ll continue to push for this in conversations about what we do in schools.</p>",
     "date": null,
@@ -209,16 +231,17 @@
       }
     ],
     "sources": [],
-    "ideas": {
+    "values": {
       "curiosity": "What if a phone and a person could read two different messages in one square?"
-    }
+    },
+    "practices": []
   },
   {
     "id": "from-code-to-pen",
     "title": "From code to pen",
     "original": "From code to pen",
     "label": "Pen plotting",
-    "category": "Creativity, design, making",
+    "category": "Creativity, design, and making",
     "short": "Drawing generative art with a pen plotter.",
     "body": "<p>The AxiDraw v3 lets you control a pen, pencil, or marker from a computer to draw on paper. Its software lives inside another program I don’t particularly like.</p>\n<p>With help from Claude, I took a concept from one of my <a href=\"https://evanweinberg.com/generative_art.html\">generative art projects</a>, built on jmpinit’s <a href=\"https://github.com/emwdx/p5.axidraw\">p5.axidraw library</a>, and made it possible to go directly from code to pen movement in one go.</p>\n<p>Being able to take something that exists on the screen and turn it into tangible art adds a new dimension to the generative art world I’ve been part of since 2021.</p>\n<p>We aren’t always forced to use the software that comes in the box. When the provided interface doesn’t meet our expectations, we can build our own.</p>\n<p>In a world full of e‑waste, having options to breathe new life into tools that still work is an opportunity we should take.</p>",
     "date": null,
@@ -229,9 +252,10 @@
       "https://evanweinberg.com/generative_art.html",
       "https://github.com/emwdx/p5.axidraw"
     ],
-    "ideas": {
+    "values": {
       "curiosity": "Getting a line off the screen and onto paper gave me a reason to write my own controls."
-    }
+    },
+    "practices": []
   },
   {
     "id": "cinderella-clock",
@@ -248,9 +272,10 @@
     "sources": [
       "https://eweinberg-nido.github.io/nido-labs/moon-clock-projection/"
     ],
-    "ideas": {
-      "build": "Once the clock was on the moon, we needed a way to change its shape and time."
-    }
+    "values": {
+      "build": "Seeing the clock on the set helped us work out what we wanted to control from the theater booth."
+    },
+    "practices": []
   },
   {
     "id": "bobs-shop-of-pointless-repairs",
@@ -270,9 +295,10 @@
       }
     ],
     "sources": [],
-    "ideas": {
+    "values": {
       "curiosity": "I wanted to know where the circuit broke."
-    }
+    },
+    "practices": []
   },
   {
     "id": "moat-editor",
@@ -289,9 +315,10 @@
     "sources": [
       "https://evanweinberg.com/moat-editor/"
     ],
-    "ideas": {
+    "values": {
       "friction": "What changes when staying offline is a condition of using the editor?"
-    }
+    },
+    "practices": []
   },
   {
     "id": "nessotimer-and-remember-you-ate-beets",
@@ -300,7 +327,7 @@
     "label": "Timers and reminders",
     "category": "Technology + making",
     "short": "A timer that starts when you turn it and a reminder about beets.",
-    "body": "<p>I was able to build an Arduino version of those <a href=\"https://github.com/emwdx/nesso-timer\">flippable timers</a> in less than thirty minutes. Stand it on its edge and it starts.</p>\n{media0}\n<p>My first iOS app, <a href=\"https://apps.apple.com/us/app/ate-beets/id6829225053\">Remember You Ate Beets</a>, reminds you that you ate beets.</p>\n{media1}",
+    "body": "<p>I was able to build an Arduino version of those <a href=\"https://github.com/emwdx/nesso-timer\">flippable timers</a> in less than thirty minutes. Stand it on its edge and it starts.</p>\n{media0}\n<p>My first iOS app, <a href=\"https://apps.apple.com/us/app/ate-beets/id6829225053\">Remember You Ate Beets</a>, reminds you that you ate beets.</p>\n<p>I kept forgetting I had eaten beets. I wondered if a simple reminder could prevent the unnecessary worry. I could set it with one tap and adjust when it would notify me. Years after teaching iOS development, I’d finally published my own app.</p>\n{media1}",
     "date": null,
     "status": "Timer prototype and published iOS app",
     "credits": null,
@@ -318,9 +345,10 @@
       "https://github.com/emwdx/nesso-timer",
       "https://apps.apple.com/us/app/ate-beets/id6829225053"
     ],
-    "ideas": {
+    "values": {
       "curiosity": "A very particular reminder became my first published iOS app."
-    }
+    },
+    "practices": []
   },
   {
     "id": "what-i-havent-put-down-in-words",
@@ -337,9 +365,10 @@
     "sources": [
       "https://www.linkedin.com/pulse/ai-can-build-your-pbl-program-cant-tell-you-why-need-thetrc-yw1hc/"
     ],
-    "ideas": {
+    "values": {
       "build": "Explaining a task to a tool made me put my own decisions into words."
-    }
+    },
+    "practices": []
   },
   {
     "id": "build-it-or-buy-it",
@@ -354,9 +383,12 @@
     "credits": null,
     "media": [],
     "sources": [],
-    "ideas": {
+    "values": {
       "build": "One teacher’s recurring problem can be specific enough to justify building a tool."
-    }
+    },
+    "practices": [
+      "teachers"
+    ]
   },
   {
     "id": "changemaker-ai-on-the-synergy-podcast",
@@ -374,9 +406,12 @@
       "https://lnkd.in/dC9RSRZD",
       "https://lnkd.in/d7hqWEqU"
     ],
-    "ideas": {
+    "values": {
       "friction": "Which parts of teaching do we want to keep doing ourselves?"
-    }
+    },
+    "practices": [
+      "ai"
+    ]
   },
   {
     "id": "math-pathways",
@@ -391,9 +426,10 @@
     "credits": null,
     "media": [],
     "sources": [],
-    "ideas": {
+    "values": {
       "build": "Seeing the paths gave us something we could discuss together."
-    }
+    },
+    "practices": []
   },
   {
     "id": "learning-dispositions",
@@ -408,9 +444,10 @@
     "credits": null,
     "media": [],
     "sources": [],
-    "ideas": {
+    "values": {
       "build": "A live view let teachers see how their choices fit together."
-    }
+    },
+    "practices": []
   },
   {
     "id": "currículum-nacional",
@@ -427,9 +464,10 @@
     "sources": [
       "https://eweinberg-nido.github.io/mineduc-scape/"
     ],
-    "ideas": {
+    "values": {
       "friction": "Finding an objective in a PDF is a different task from deciding how to teach it."
-    }
+    },
+    "practices": []
   },
   {
     "id": "live-translation",
@@ -446,9 +484,10 @@
     "sources": [
       "https://evanweinberg.com/live_translation/translator.html"
     ],
-    "ideas": {
+    "values": {
       "friction": "Following a presentation in a second language can get in the way of joining the discussion."
-    }
+    },
+    "practices": []
   },
   {
     "id": "do-you-know-blue",
@@ -465,8 +504,9 @@
     "sources": [
       "https://evanweinberg.com/do-you-know-blue/"
     ],
-    "ideas": {
+    "values": {
       "decisions": "The learner chooses a rule for blue and tests it against examples."
-    }
+    },
+    "practices": []
   }
 ]

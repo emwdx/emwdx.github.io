@@ -4,22 +4,22 @@ Open [the comparison page](index.html) directly in a browser. For first impressi
 
 | Version | Starting page | What comes after the introduction |
 | --- | --- | --- |
-| A | [Work first](preview/concrete/index.html) | The EAL word sort, math course paths and a unit draft, then professional learning, then the ideas. |
-| B | [Thinking first](preview/framework/index.html) | Four questions, the EAL example, then four convictions with evidence alongside them. |
-| C | [Ideas and projects](preview/connected/index.html) | Two adjacent routes through the work. Phones lead with featured projects and a jump to the ideas. |
+| A | [Concrete first](preview/concrete/index.html) | The EAL word sort, math course paths, and a unit draft. The values and framework follow the work. |
+| B | [Abstract first](preview/framework/index.html) | Four core values and Designing for Capability, with links to concrete examples. |
+| C | [Integrated](preview/connected/index.html) | A short account of how Evan works, then three questions explored with educators. Each project shows a value and the decision it helped shape. |
 
 These are ordinary HTML files with relative links. To preview over HTTP locally from this directory, run `python3 -m http.server 8000 --bind 127.0.0.1`, then open [the local review](http://127.0.0.1:8000/). No package installation is required. Internet access is only needed to follow external resources. Nothing has been deployed or selected. No change of hosting, domain or mail configuration is part of this comparison.
 
 ## What changed
 
-- A static mark, ordinary scrolling and a consistent opening replace the guided tour in these drafts. The three project illustrations contain no school materials. The full diagram is separate, with a text list for each overlap. Phones use the labeled overlaps and the complete text list.
-- A shared source generates all three navigation trees, including a professional-learning page, the four ideas, framework and writing notes, About, 24 complete stories, 29 other resources and a diagram with 36 links. The three copies of each detail page keep the visitor in the version they started with. Each story links back to one or two ideas.
+- The Venn centers “I tinker with things, sometimes productively.” [Evan’s portrait](../images/evan-weinberg-headshot.jpg) and greeting introduce the text alongside it. “Teaching & Learning” labels the opening diagram. The project catalogue retains “Education.” The three project illustrations contain no school materials. The full diagram is separate, with a text list for each overlap. Phones use the labeled overlaps and the complete text list.
+- A shared source generates all three navigation trees, including a professional-learning page, the four core values, Designing for Capability, a framework toolkit, writing notes, About, 24 complete stories, 29 other resources, and a diagram with 36 links. The three copies of each detail page keep the visitor in the version they started with. The story catalogue records links to values and practices. The build uses those associations to generate links from stories to values and from values back to stories.
 - The searchable index progressively enhances a complete HTML list. The only other script resolves old project fragments on the new homepages. Without scripting, a targeted link opens the story. The original site, article and gallery paths and historical prototype remain where they were. No new redirects or root-level changes.
-- The opening cards and professional-learning copy use the January brief. The notes use the signature document. The catalogue adapts the existing portfolio accounts. See [editorial review](review/editorial.md) for drafts and the media held for clearance.
+- The opening cards and professional-learning copy use the January brief. The web toolkit adapts the January Framework Toolkit with responsive tables, diagrams, and planning prompts. The writing framework has a separate page under What I explore. The catalogue adapts the existing portfolio accounts. See [editorial review](review/editorial.md) for drafts and the media held for clearance.
 
 ## Editing and checking
 
-Edit [the shared writing](src/content.py), [stories](src/stories.json), [resources](src/links.json), [templates](src/build.py), [illustrations](src/figures.py), [styles](preview/assets/style.css) or [progressive enhancements](preview/assets/site.js). Story bodies are trusted, curated HTML. Preserve stable IDs. The source files are independent of the historical prototype. The font and images in preview/assets are local inputs. Three SVG illustrations are generated. DIN Condensed is preferred, with Barlow Condensed Bold available locally under its [license](preview/assets/barlow-license.txt).
+Edit [the shared writing](src/content.py), [stories](src/stories.json), [resources](src/links.json), [templates](src/build.py), [framework resources](src/toolkit.py), [illustrations](src/figures.py), [styles](preview/assets/style.css) or [progressive enhancements](preview/assets/site.js). Story bodies are trusted, curated HTML. Preserve stable IDs. The source files are independent of the historical prototype. The font and images in preview/assets are local inputs. Three SVG illustrations are generated. DIN Condensed is preferred, with Barlow Condensed Bold available locally under its [license](preview/assets/barlow-license.txt).
 
 From this directory with Python 3.10 or later, run
 
@@ -29,7 +29,7 @@ python3 -B src/compare.py
 python3 -B src/verify.py
 ```
 
-The comparison page uses six saved browser screenshots in review/. Refresh them after visual changes at 1440 × 950 and 390 × 844, scrolled to the section after the introduction. The verifier checks built routes and fragments and refreshes [page references](review/links.csv) and [asset sizes](review/media.csv). [Legacy inventory](review/legacy.csv) lists pre-existing paths, article permalinks, story fragments, references and captions. [Test notes](review/tests.md) describe the browser checks and limitations.
+The build copies the original headshot from the repository into the shared assets folder. The comparison page links to [desktop](review/opening.jpg) and [phone](review/opening-phone.jpg) views of the shared opening and uses six saved browser screenshots in review/. Refresh them after visual changes at 1440 × 950 and 390 × 844, scrolled to the section after the introduction. The verifier checks built routes and fragments and refreshes [page references](review/links.csv) and [asset sizes](review/media.csv). [Legacy inventory](review/legacy.csv) lists pre-existing paths, article permalinks, story fragments, references and captions. [Test notes](review/tests.md) describe the browser checks and limitations.
 
 ## Review boundaries
 

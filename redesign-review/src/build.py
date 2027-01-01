@@ -1,9 +1,11 @@
 """Generate three local, progressively enhanced sites from one editorial source."""
 from pathlib import Path
+from shutil import copyfile
 from html import escape
 import json, re
 from content import *
 import figures
+import toolkit as kit
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT/'preview'
@@ -13,22 +15,26 @@ stories={s['id']:s for s in data('stories')}
 resources=data('links')
 illustrations=figures.draw()
 figures.save(SITE/'assets')
+portrait = 'evan-weinberg-headshot.jpg'
+copyfile(ROOT.parent/'images'/portrait, SITE/'assets'/portrait)
 TITLE='Evan Weinberg | Educator, maker and technology learning coach'
-VERSIONS={'concrete':'Work first','framework':'Thinking first','connected':'Ideas and projects'}
+VERSIONS={'concrete':'Concrete first','framework':'Abstract first','connected':'Integrated'}
 def url(k):
     return k+'.html'
 def link(path,label,cls=''):
     return f'<a class="{cls}" href="{escape(path)}">{label}</a>'
 def story(k,label=None,cls=''):
     return link(url(k),label or stories[k]['title'],cls)
+def value_title(k):
+    return VALUES[k][0].replace('and value.', '<em>and value</em>.')
 def idea(k,label=None):
-    return link('idea-'+url(k),label or IDEAS[k][0])
+    return link('idea-'+url(k),label or value_title(k))
 def artifact(k):
     name,alt,_=illustrations[k]
     return f'<img class="artifact" src="../assets/{name}.svg" alt="{alt}" width="512" height="256">'
 def nav(home):
     pairs=[('#learning' if home else 'learning.html','Professional learning'),
-           ('#ideas' if home else 'ideas.html','Ideas'),('projects.html','Projects'),
+           ('#ideas' if home else 'ideas.html','Values'),('toolkit.html','Toolkit'),('projects.html','Projects'),
            (BLOG,'Blog archive'),('about.html','About'),('index.html#contact','Contact')]
     return '<header><div class="wrap mast">'+link('index.html','Evan Weinberg','brand')+'<nav aria-label="Main">'+''.join(link(p,t) for p,t in pairs)+'</nav></div></header>'
 def page(name,title,content):
@@ -51,24 +57,32 @@ def page(name,title,content):
 </body></html>'''
     (folder/url(name)).write_text(markup+'\n')
 
-def rings():
-    return '''<svg viewBox="0 0 1000 900" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="9">
-    <circle cx="500" cy="320" r="308"/><circle cx="330" cy="578" r="308"/><circle cx="670" cy="578" r="308"/></svg>'''
+def rings(opening=False):
+    # Leave the project map geometry intact. The opening needs more room in the center.
+    radius,top,x,y = (318,327,337,570) if opening else (308,320,330,578)
+    return f'''<svg viewBox="0 0 1000 900" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="9">
+    <circle cx="500" cy="{top}" r="{radius}"/><circle cx="{x}" cy="{y}" r="{radius}"/><circle cx="{1000-x}" cy="{y}" r="{radius}"/></svg>'''
 
 def hero():
     return f'''<section class="hero">
-<div><p class="hello">Hi, I’m Evan.</p>
-<h1>{INTRO}</h1><p class="bio">{BIO}</p>
+<div class="introduction">
+<p class="hello"><img src="../assets/{portrait}" alt="Evan Weinberg" width="794" height="800">Hi, I’m Evan.</p>
+<div class="statement"><h1>{INTRO}</h1><p class="bio">{BIO}</p>
 <div class="actions">{link('#learning','Workshops &amp; professional learning','primary')}{link('projects.html','Explore my projects','go')}</div></div>
-<figure><div class="venn" role="img" aria-label="The overlap of education, creativity, design and making, and AI and technology.">{rings()}
-<b>AI &amp; technology</b><b>Education</b><b>Creativity,<br>design,<br>making</b></div>
-<figcaption>I tinker with things, sometimes productively.</figcaption></figure>
+</div>
+<figure class="venn">
+<div role="img" aria-label="The overlap of AI and technology, teaching and learning, and creativity, design, and making.">
+{rings(opening=True)}
+<b>AI &amp; technology</b><b>Teaching<br>&amp;<br>Learning</b><b>Creativity,<br>design, and<br>making</b>
+</div>
+<figcaption>I tinker with things, sometimes productively.</figcaption>
+</figure>
 </section>'''
 
-def case(k,compact=False):
+def case(k):
     p=stories[k]
     caption={UDD:'The EAL workshop',MATH:'Math Pathways',UNIT:'The curriculum work'}[k]
-    return f'''<article class="case{' compact' if compact else ''}">
+    return f'''<article class="case">
 {artifact(k)}<div><h3>{story(k)}</h3><p>{p['short']}</p>{story(k,caption,'go')}</div></article>'''
 
 def invitation(long=False):
@@ -80,59 +94,68 @@ def invitation(long=False):
 <div class="formats"><strong>Ways we might work together</strong><span>Hands-on workshops · Collaborative planning and design sessions · Talks and live builds · Longer-term professional learning</span></div>
 {link('learning.html','Professional learning formats and examples','go')}</section>'''
 
-def idea_list(teasers=False):
-    samples=[(MATH,'Seeing the paths through a math program'),(CIRCUIT,'Starting with a drawer full of sensors'),(BALL,'Was it a collision or an explosion?'),(BEETS,'An app to remind me I ate beets')]
-    result=''
-    for k,(slug,caption) in zip(IDEAS,samples):
-        sample=story(slug,caption,'example') if teasers else ''
-        result+=f'<li>{idea(k)}{sample}</li>'
-    return '<ul class="ideas">'+result+'</ul>'
-
 def concrete():
+    links=''.join(f'<li>{idea(k)}</li>' for k in VALUES)
     return f'''<section class="block"><h2>What this looks like in practice</h2>
 <div class="cases">{''.join(case(k) for k in LEADS)}</div></section>
 {invitation(True)}
-<section class="block split" id="ideas"><div><h2>Ideas I keep coming back to</h2>
+<section class="block split" id="ideas"><div><h2>What I value</h2>
 <p>These projects have given me a few ways of thinking about the things I design.</p>
-<p>Four questions help me work out where to start and what to pay attention to.</p>
-{link('approach.html','How I approach a question','go')}</div>{idea_list()}</section>'''
-
-def questions(full=False):
-    result=''
-    for title,(q,note) in QUESTIONS.items():
-        body=f'<p>{note}</p>' if full else ''
-        result+=f'<div id="{title.lower()}"><p class="eyebrow">{title}</p><p class="question">{q}</p>{body}</div>'
-    return f'<div class="questions">{result}</div>'
+<p>{EXPERTISE}</p>
+{link('ideas.html','Four core values and eight big ideas','go')}</div>
+<ul class="ideas">{links}</ul></section>
+<section class="block split"><div><h2>How I work</h2>
+<p>{PURPOSE}</p></div><div>
+<p>I use four questions to help me decide what to try with someone and what to look for afterwards.</p>
+{link('approach.html','Designing for Capability','go')}</div></section>'''
 
 def framework():
-    rows=''
-    for k,examples in [('build',''),('friction',story(CIRCUIT,'Physical computing workshop')),
-        ('decisions',story('whats-next','Ask students what’s next')+' · '+story(BALL,'IB Physics with Maxwell Phillips')),
-        ('curiosity',story(BEETS,'Remember You Ate Beets')+' · '+link(GALLERY,'Generative art'))]:
-        cases=f'<div class="twins">{case(MATH)}{case(UNIT)}</div>' if k=='build' else ''
-        rows+=f'<div class="conviction"><h3>{idea(k)}</h3><div><p>{IDEAS[k][1]}</p>{examples}</div></div>{cases}'
-    return f'''<section class="block" id="ideas"><h2>How I approach a question</h2>
-<p>I come back to these questions at different points in the work.</p>
-{questions()}
-<div class="application">{case(UDD,True)}</div>
-{link('approach.html','More about these questions','go')}</section>
-<section class="block"><h2>Ideas I keep coming back to</h2>{rows}</section>
+    examples={'build':(MATH,'Seeing the paths through a math program'),
+              'friction':(CIRCUIT,'Starting with the sensors in our drawers'),
+              'decisions':(BALL,'A collision or an explosion?'),
+              'curiosity':(BEETS,'Remember You Ate Beets')}
+    cards=''
+    for key,(_,summary,question,*_) in VALUES.items():
+        slug,label=examples[key]
+        assert key in stories[slug]['values']
+        cards+=f'''<article><h3>{idea(key)}</h3>
+<p>{summary}</p><div><strong>{question}</strong>{story(slug,label,'example')}</div></article>'''
+    return f'''<section class="block" id="ideas"><h2>Four core values</h2>
+<div class="values-grid">{cards}</div>
+{link('ideas.html','How these values shape my practice','go')}</section>
+<section class="block"><h2>Designing for Capability</h2>
+{kit.cycle()}
+{link('approach.html','Try the questions with a lesson or a workshop','go')}</section>
+<section class="block"><h2>What this looks like in practice</h2>
+<div class="cases">{''.join(case(k) for k in LEADS)}</div></section>
 {invitation()}'''
 
 def connected():
-    return f'''<section class="block"><h2>Explore an idea or a project</h2>
-<a class="mobile go" href="#ideas">Jump to the four ideas</a>
-<div class="paths"><div id="ideas"><h3 class="eyebrow">Ideas I keep coming back to</h3>
-{idea_list(True)}{link('approach.html','How I approach a question','go')}</div>
-<div id="featured"><h3 class="eyebrow">Featured projects</h3>
-{''.join(case(k,True) for k in LEADS)}</div></div></section>
+    features=''
+    focus={UDD:'friction',MATH:'build',UNIT:'build'}
+    for slug in LEADS:
+        value=focus[slug]
+        p=stories[slug]
+        features+=f'''<article class="inquiry">{artifact(slug)}
+<div><h3>{story(slug,TEAM_QUESTIONS[slug])}</h3><p>{p['short']}</p>
+{story(slug,p['original'],'go')}</div>
+<div class="reason">{idea(value)}<p>{p['values'][value]}</p></div></article>'''
+    cards=''.join(f'<article><h3>{idea(key)}</h3><p>{IDEA_INTROS[key]}</p></article>' for key in VALUES)
+    return f'''<section class="block integrated" id="featured">
+<div class="method"><h2>How I work</h2><div>
+<p class="intro">I start with what someone wants to do. Sometimes it helps to make a first version together. What can we see now that we couldn’t see before? What can the person do, understand, or decide for themselves?</p>
+{link('approach.html','Designing for Capability','go')}</div></div>
+<h2>Questions I’ve explored with educators</h2>{features}</section>
+<section class="block" id="ideas"><h2>What I value</h2>
+<div class="big-ideas">{cards}</div>
+<div class="idea-note"><p>{EXPERTISE}</p>
+{link('ideas.html','Four core values and eight big ideas','go')}</div></section>
 {invitation()}'''
 
-def explore(version):
-    pairs=[('projects.html','Search the project index'),('diagram.html','View the full Venn diagram'),(GALLERY,'Generative art gallery'),(BLOG,'Blog archive'),('explore.html','What I explore'),('approach.html','How I approach a question')]
-    if version != 'framework':
-        pairs.pop()
+def explore():
+    pairs=[('projects.html','Search the project index'),('diagram.html','View the full Venn diagram'),(GALLERY,'Generative art gallery'),(BLOG,'Blog archive'),('explore.html','What I explore'),('toolkit.html','Framework toolkit')]
     return '<section class="block split"><h2>Explore the projects</h2><div class="routes">'+''.join(link(p,t,'go') for p,t in pairs)+'</div></section>'
+
 
 def contact():
     return f'''<section id="contact" class="block split"><div>
@@ -151,45 +174,64 @@ def contact():
 def article(title,body,trail=''):
     return f'<article class="reading">{trail}<h1>{title}</h1>{body}</article>'
 
-def prompts(items):
-    return '<dl>'+''.join(f'<dt><strong>{label}</strong></dt><dd>{question}</dd>' for label,question in items.items())+'</dl>'
+def values_and_notes():
+    rows=[]
+    for k,(_,summary,question,lens,tool) in VALUES.items():
+        uses=[(code,title,description) for code,(parent,title,description) in PRACTICES.items() if parent==k]
+        applications=''.join(f'<h2 id="{code}">{title}</h2><p>{description}</p>' for code,title,description in uses)
+        links=''.join(f'<p>{link("idea-"+url(k)+"#"+code,title)}</p>' for code,title,_ in uses)
+        if k=='curiosity':
+            applications='<h2>What do I want to make?</h2><p>My favorite things to build are tools for creating things. Building them tends to give me ideas for things I hadn’t considered making before.</p>'
+            links='<p>What am I curious enough to try for myself?</p>'
+        rows.append([idea(k),links])
+        matches=[p for p in stories.values() if k in p['values']]
+        features={'build':[UDD,MATH,UNIT], 'friction':[CIRCUIT,'live-translation','aideated'],
+                  'decisions':['whats-next',BALL,CIRCUIT], 'curiosity':[BEETS,'a-qr-code-with-two-messages','from-code-to-pen']}[k]
+        matches.sort(key=lambda p: features.index(p['id']) if p['id'] in features else len(features))
+        cases=[f'<li>{story(p["id"])}<p>{p["values"][k]}</p></li>' for p in matches]
+        more=''
+        if len(cases)>3:
+            more='<details><summary>More projects</summary><ul class="connections">'+''.join(cases[3:])+'</ul></details>'
+        page('idea-'+k,VALUES[k][0],article(value_title(k),f'''<p class="intro">{IDEA_INTROS[k]}</p>
+{applications}
+<h2>Where this shows up</h2>
+<ul class="connections">{''.join(cases[:3])}</ul>{more}
+<h2>Try this with a team</h2><p>{question}</p>
+<p>{link('toolkit.html#'+tool,kit.TOOLS[tool][0],'go')}</p>
+<p>{link('approach.html#'+lens,'Designing for Capability · '+lens.capitalize())}</p>
+<p>{link('ideas.html','All four values')} · {link('projects.html','All projects')}</p>''',link('ideas.html','Core values','eyebrow')))
+    blocks=''.join(f'<article><h2>{idea(k)}</h2><p>{IDEA_INTROS[k]}</p></article>' for k in VALUES)
+    page('ideas','Core values',f'''<article class="resource"><h1>What I value</h1>
+<div class="big-ideas">{blocks}</div>
+{kit.table('Eight big ideas',['Core values','In practice'],rows)}
+<div class="idea-note"><p>{EXPERTISE}</p>{link('approach.html','Designing for Capability','go')}</div></article>''')
+    page('approach','Designing for Capability',kit.approach())
+    page('toolkit','Framework toolkit',kit.toolkit())
+    page('explore','What I explore',kit.writing())
 
-def ideas_and_notes():
-    page('ideas','Ideas',article('Ideas I keep coming back to',f'<p>{PURPOSE}</p>{idea_list(True)}<p>{link("approach.html","How I approach a question","go")}</p>'))
-    for k,(title,summary,extension,note,lens,examples) in IDEAS.items():
-        cases=''.join(f'<li>{story(slug)}<p>{stories[slug]["ideas"][k]}</p></li>' for slug in examples)
-        page('idea-'+k,title,article(title,f'''<p class="intro">{summary}</p>
-<h2>{extension}</h2><p>{note}</p><h2>Where this shows up</h2>
-<ul class="connections">{cases}</ul>
-<p>{link('approach.html#'+lens,'How I approach a question · '+lens.capitalize(),'go')}</p>
-<p>{link('ideas.html','All four ideas')} · {link('projects.html','All projects')}</p>''',link('ideas.html','All ideas','eyebrow')))
-    page('approach','How I approach a question',article('How I approach a question',f'''
-<p class="intro">{PURPOSE}</p><p>I can start with any of these questions. Once I discover I can do something, what I want to do often changes.</p>
-{questions(True)}
-<h2>What changed for the person?</h2>
-<p>A working app, a smoother lesson, or a finished artifact may be useful, but it does not by itself establish learning or increased agency. The final question asks what changed for the person and what evidence I have for that change.</p>
-<p>One form of capability is being able to complete an activity. Another is recognizing that a new kind of activity is within reach.</p>
-<h2>What I’m working toward</h2>
-<p>To help people become more capable of pursuing their own ideas, and to challenge the conditions that prevent them from doing so.</p>
-<p>{story(UDD,'How a word sort changed at a workshop','go')}</p>
-<h2>Ideas I keep coming back to</h2>{idea_list()}
-{link('explore.html','What I explore','go')}'''))
-    page('explore','What I explore',article('What I explore',f'''
-<p class="intro">Education is my primary source of experience, not the boundary of what I can write about. I can use an example from a classroom, a workshop or a personal project to explore ideas that also matter outside school.</p>
-<h2>Learning</h2><p>Understanding, practice, judgment, assessment, independence and how adults learn. {story('whats-next')}</p>
-<h2>Making</h2><p>Curiosity, prototypes, creative practice and tools for making other things, with or without code. {story('from-code-to-pen')}</p>
-<h2>Technology</h2><p>What we can do for ourselves, who owns our tools, digital literacy, privacy and how teams work together. {story('build-it-or-buy-it')}</p>
-<h2>Seven angles for one idea</h2>
-<p>A story can sit across all three broad topics and need not become writing at all.</p>
-{prompts(ANGLES)}
-<h2>What I noticed</h2>
-<p>When something catches my attention, these questions give me a place to put it. Not every question needs a complete answer, and an entry doesn’t need to become a post.</p>
-{prompts(CAPTURE)}
-<p>{link(BLOG+'2019/01/29/the-two-clocks/','The Two Clocks')} · {link(BLOG,'Blog archive')} · {link('ideas.html','All ideas')}</p>'''))
-    page('about','About',article('Hi, I’m Evan.', f'''<p class="intro">I’m a teacher, maker and learning coach for technology at The International School Nido de Aguilas in Santiago, Chile.</p>
-<p>{BIO}</p><p>One of the most enjoyable routines in my role as a learning coach for technology is to talk to people about their ambitions for learning.</p>
-<p>{PURPOSE}</p>
-<p>{link('approach.html','How I approach a question')} · {link('learning.html','Professional learning')} · {link('index.html#contact','Send me a note')}</p>'''))
+def about():
+    areas=[
+        ('Teaching and technology','Choose tools in relation to what learners need to understand, including when to leave the tools aside.'),
+        ('Making and technology','Prototype tools and explore ideas that were previously difficult to pursue.'),
+        ('Teaching and making','Create experiences in which people try something, inspect evidence, and revise their thinking.'),
+        ('All three together','Design experiences and tools with people that expand what they can do, understand, or decide.')]
+    key=''.join(f'<li><strong>{label}</strong><p>{copy}</p></li>' for label,copy in areas)
+    page('about','About',f'''<article class="resource">
+<h1>Hi, I’m Evan.</h1><p class="intro">I’m a teacher, maker, and learning coach for technology at The International School Nido de Aguilas in Santiago, Chile.</p><p>{BIO}</p>
+<section class="resource-section"><h2>What I bring</h2>
+<div class="split overlaps"><div class="venn">
+{rings(opening=True)}
+<b>AI &amp; technology</b><b>Teaching<br>&amp;<br>Learning</b><b>Creativity,<br>design, and<br>making</b>
+<div class="markers" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+</div><ol>{key}</ol></div></section>
+<div class="split resource-section"><div><h2>What I value</h2><p>{PURPOSE}</p>
+{link('ideas.html','My four core values','go')}</div>
+<div><h2>How I work</h2><p>I use four questions to help me decide what to try with someone and what to look for afterwards.</p>
+{link('approach.html','Designing for Capability','go')}</div></div>
+<div class="tool-links">{link('learning.html','Professional learning')}{link('index.html#contact','Send me a note')}</div></article>''')
+
+def learning():
+
     page('learning','Workshops & professional learning',article('Workshops &amp; professional learning',f'''
 <p class="intro">What does your team need time to think about together? That’s where I’d start.</p>
 <p>{INVITE}</p><p>{MORE}</p>
@@ -200,8 +242,9 @@ def ideas_and_notes():
 <p><b>Collaborative planning and design sessions.</b> Bring a unit or a question the team has been discussing. We can try a first draft together and decide what to look for when you use it.</p>
 <p><b>Talks and live builds.</b> We can make the design decisions visible as we go. Rob Stauffer and I work through one in {link('https://www.youtube.com/watch?v=69evrh49JIQ','Planning for Pairs')}.</p>
 <p><b>Longer-term professional learning.</b> A series over a term leaves room to try something between sessions and bring back what happened.</p>
+<p>{link('toolkit.html','Framework toolkit for teams','go')}</p>
 <h2>Examples</h2>
-<p>{story(UDD)} at Universidad del Desarrollo started with a word sort. By the third version teachers could choose the words and categories.</p>
+<p>{story(UDD)} at Universidad del Desarrollo started with a word sort. By the third version, teachers could choose the words and categories.</p>
 <p>For a {story(CIRCUIT,'physical computing workshop')}, we worked with the boards and sensors we already had in our drawers.</p>
 <p>Lisa Rial and I co-presented {link(AMISA,'Bridging Minds and Machines')} at AMISA in Panama City. We looked at ways teachers could use AI to make resources and accommodations for their students.</p>
 <p>More on {link('https://evanweinberg.com/coding_with_ai.html','building with educators')} and {link('https://evanweinberg.com/alongside.html','Alongside')}.</p>
@@ -218,17 +261,20 @@ def detail(p):
     body=p['body'].format(**{'media'+str(i):m for i,m in enumerate(media)})
     if k in LEADS:
         body=artifact(k)+body
-    items=''.join(f'<li>{idea(key)}<p>{note}</p></li>' for key,note in p['ideas'].items())
+    items=''.join(f'<li>{idea(key)}<p>{note}</p></li>' for key,note in p['values'].items())
     meta=' · '.join(x for x in (p['date'],p['status']) if x)
     trail=link('projects.html','All projects','eyebrow')+f'<p class="meta">{meta}</p>'
-    body+=f'<h2>Ideas this connects to</h2><ul class="connections">{items}</ul><p>{link("ideas.html","All ideas")} · {link("projects.html","All projects")}</p>'
+    practices=''.join(f'<p>{link("idea-"+url(PRACTICES[a][0])+"#"+a,PRACTICES[a][1])}</p>' for a in p['practices'])
+    if practices:
+        practices='<h2>In practice</h2>'+practices
+    body+=f'<h2>Core values in this project</h2><ul class="connections">{items}</ul>{practices}<p>{link("ideas.html","All values")} · {link("projects.html","All projects")}</p>'
     page(k,p['title'],article(p['title'],body,trail))
 
 def catalogue():
     groups={}
     for k,p in stories.items():
         match=' '.join([p['original'],p['label'],p['short'],p['credits'] or '',re.sub(r'<[^>]+>|\{media\d+\}', ' ', p['body'])])
-        groups.setdefault(p['category'],[]).append(f'<li data-match="{escape(match)}" id="{k}">{story(k)}</li>')
+        groups.setdefault(p['category'],[]).append(f'<li data-match="{escape(' '.join(match.split()))}" id="{k}">{story(k)}</li>')
     for cat,rows in resources.items():
         groups[cat]=[f'<li>{link(path,t)}</li>' for t,path in rows.items()]
     lists=''.join(f'<section class="collection"><h2>{escape(group)}</h2><ul>{"".join(items)}</ul></section>' for group,items in groups.items())
@@ -246,7 +292,7 @@ def catalogue():
         chips+=''.join(extra(cat))
         return f'<div style="left:{left}%;top:{top}%"><strong>{heading}</strong>{chips}</div>'
     regions=[('AI & technology',50,17,'AI &amp; technology'),('Education',17,70,'Education'),
-             ('Creativity, design, making',82,72,'Creativity,<br>design, making'),
+             ('Creativity, design, and making',82,72,'Creativity,<br>design, and<br>making'),
              ('Where all three meet',50,58),('Education + making',50,76),
              ('Technology + making',68.2,40),('Education + technology',31.7,40.1)]
     plain=''.join(f'<h2>{escape(t)}</h2><ul>'+''.join(f'<li>{story(k)}</li>' for k,p in stories.items() if p['category']==t)+''.join('<li>'+a+'</li>' for a in extra(t))+'</ul>' for t,*_ in regions)
@@ -259,8 +305,10 @@ for key,render in zip(VERSIONS,[concrete,framework,connected]):
     folder=SITE/key
     folder.mkdir(exist_ok=True)
     aliases=''.join(f'<p class="alias" id="{k}">{story(k,cls="go")}</p>' for k in stories)
-    page('index',TITLE,aliases+hero()+render()+explore(key)+contact())
-    ideas_and_notes()
+    page('index',TITLE,aliases+hero()+render()+explore()+contact())
+    values_and_notes()
+    about()
+    learning()
     catalogue()
     for p in stories.values():
         detail(p)
