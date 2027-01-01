@@ -47,6 +47,8 @@ nav a[aria-current]{color:var(--red)}
 .probe{width:100%;height:auto;display:block;overflow:visible}
 .greeting{top:504px;width:226px;pointer-events:none}
 .greeting h1{font:750 42px/.98 var(--headline);letter-spacing:-.022em;text-transform:uppercase;white-space:nowrap}
+.greeting h1{display:flex;justify-content:center}
+.greeting h1 span{flex:none}
 .greeting p{font-size:13.2px;font-weight:740;letter-spacing:-.034em;line-height:1.09}
 .greeting h2{font-size:9.2px;letter-spacing:-.013em;line-height:1.25;font-weight:650;text-transform:none;max-width:185px;margin:auto;text-wrap:balance}
 .greeting h2:before{display:block;content:'';margin:10px auto;width:22px;height:1.65px;background:var(--red)}
@@ -83,7 +85,7 @@ nav a[aria-current]{color:var(--red)}
 #motion{width:38px;color:var(--muted);font-size:10px}
 #back .arrow,.prev .arrow{transform:rotate(180deg)}
 #back:disabled{color:var(--rule);cursor:default}
-#reset{display:flex;align-items:baseline;gap:10px;text-align:left;line-height:1.2}
+#reset{display:flex;align-items:center;gap:10px;text-align:left;line-height:1.2}
 .label,.stephead,footer{font-size:clamp(12px,1vw,16px);letter-spacing:.05em;font-weight:750;text-transform:uppercase}
 .stephead,.count,.bar,.vt,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .navbtn,.close{display:grid;place-items:center;width:44px;height:44px;flex:none}
@@ -112,7 +114,23 @@ nav a[aria-current]{color:var(--red)}
  .focused #forward{display:none}
 }
 @media(max-height:675px){.perspective{gap:14px}.perspective p{font-size:14px}.perspective h2{margin-bottom:5px;font-size:13px}}
+@media(max-width:760px) and (max-height:735px),(max-height:425px),(max-height:560px) and (max-width:1000px){
+ .perspective p span{display:none}
+}
+@media(max-height:600px){
+ .perspective{gap:9px}
+}
+@media(max-width:374px){
+ .rail button{letter-spacing:.015em;font-size:9px}
+ #back,#ahead{width:27px}
+ .perspective p{font-size:13px}
+}
 @media(max-height:520px) and (orientation:landscape){
+ .greeting h2{font-size:10.4px;max-width:198px}
+ .greeting h2:before{margin-block:6px}
+ .greeting{top:496px}
+ .centermark{display:none}
+
  :root{--mast:43px;--rail:38px}
  .mast{flex-direction:row;align-items:center;justify-content:space-between}
  .brand{font-size:13px}.brand svg{display:none}
@@ -261,7 +279,7 @@ dialog::backdrop{background:#000b}
  </g>
  </svg></div>
     <div class="greeting">
-     <h1>Hi, I’m Evan.</h1>
+     <h1><span>Hi, I’m Evan.</span></h1>
      <p>I tinker with things,<br>sometimes productively.</p>
      <h2>I work with educators to design learning experiences and build the tools they need.</h2>
     </div>
@@ -295,11 +313,11 @@ dialog::backdrop{background:#000b}
    </div>
    <div class="perspective">
     <section><h2><a href="#education" data-stop="4">Education</a></h2>
-     <p>I’ve taught math, physics, design, and interdisciplinary courses for over 23 years. What do I want students to think about, explore, and design together in the room?</p></section>
+     <p>I’ve taught math, physics, design, and interdisciplinary courses for over 23 years.<span> What do I want students to think about, explore, and design together in the room?</span></p></section>
     <section><h2><a href="#making" data-stop="6">Creativity, design, making</a></h2>
-     <p>My favorite things to build are tools for creating things. Building them tends to give me ideas for things I hadn’t considered making before.</p></section>
+     <p>My favorite things to build are tools for creating things.<span> Building them tends to give me ideas for things I hadn’t considered making before.</span></p></section>
     <section><h2><a href="#technology" data-stop="8">AI &amp; technology</a></h2>
-     <p>Sometimes it helps to build a prototype of what we’ve been talking about. We leapfrog the “What does this look like?” phase and land in “How might we pull this off?”</p></section>
+     <p><span>Sometimes it helps to build a prototype of what we’ve been talking about. </span>Give space to the more ambitious version of your ideas. Let technology earn its place.</p></section>
    </div>
   </div>
   <div class="rail">
@@ -359,6 +377,10 @@ const names=$('.subjects'), thoughts=$('.perspective'), mark=$('.centermark'), h
 const screen=$('.screen'), rings=$('.rings'), motion=$('#motion'), mast=$('.mast');
 const preference=matchMedia('(prefers-reduced-motion: reduce)');
 const count=points.length+2;
+// Keep the greeting inside the overlap even without a condensed system font.
+const titleText=$('.greeting h1 span');
+function fitTitle(){titleText.style.transform='scaleX('+Math.min(1,161/titleText.offsetWidth)+')'}
+fitTitle();document.fonts.ready.then(fitTitle);
 let animate=!preference.matches, override=false, active=-1, requested=false;
 let last, flight, idle, pinned=null, rejoin;
 const clamp=x=>Math.min(1,Math.max(0,x)), ease=x=>x*x*(3-2*x), mix=(a,b,t)=>a+(b-a)*t;
@@ -373,6 +395,7 @@ function cameraFrame(i,w,h){
  if(i===0){
   cy=475;z=Math.min(w/243,h/320);
   if(w/h<.9)z=Math.min(w/241,h/306);
+  if(h<440&&w>h){cy=496;z=Math.min(w/247,h/203)}
  }else if(i===1){
   if(v){
    const available=Math.max(100,h-thoughts.offsetHeight-h*.05);
@@ -428,7 +451,7 @@ function paint(time=performance.now()){
  expose(hello,clamp(1.75*g-.75),i===0);
  expose(names,clamp(1.6*s-.6),i===1);
  expose(thoughts,clamp(2.4*p-1.4),i===1);
- mark.style.top=mix(498,391,g)+'px';
+ mark.style.top=mix(498,391,ease(clamp(2*g)))+'px';
  mark.style.width=mix(169,103,g)+'px';
  mark.style.opacity=m;
  points.forEach((el,j)=>{
@@ -464,16 +487,18 @@ function move(n){
  n=Math.max(0,n);
  const inMap=screen.getBoundingClientRect().top>=mast.offsetHeight-3;
  scrollTo({top:start()+n*stride(),behavior:'instant'});
- land(n,inMap?680:0.01);
+ land(n,inMap?630:0.01);
 }
 function handleScroll(){
  const r=progress();
  if(pinned!==null && Math.abs(r-pinned)<.004)return;
- if(pinned!==null&&last&&animate&&r>0&&r<count)rejoin={from:last,time:performance.now()};
+ if(pinned!==null&&last&&animate&&r>0&&r<count&&Math.abs(r-pinned)>.14)rejoin={from:last,time:performance.now()};
  flight=null;pinned=null;
  clearTimeout(idle);schedule();
  // Settle the camera, leaving the browser's scroll position untouched.
- if(r>0&&r<count&&animate)idle=setTimeout(()=>land(active,290),190);
+ if(r>0&&r<count&&animate)idle=setTimeout(()=>{
+  if(Math.abs(r-active)>.14 || (active===0&&r>.02))land(active,270);
+ },240);
 }
 function motionMode(){
  clearTimeout(idle);flight=rejoin=null;

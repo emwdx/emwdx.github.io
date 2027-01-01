@@ -1,0 +1,39 @@
+{
+  "Courses and student work": {
+    "Classroom teaching": "https://evanweinberg.com/teaching.html",
+    "First Year Seminar": "https://eweinberg-nido.github.io/first-year-seminar/",
+    "Sustainable Design course navigator": "https://evanweinberg.com/sustainable-design/",
+    "FYS Habit Apps Gallery": "https://eweinberg-nido.github.io/fys-habit-apps-2026/",
+    "The F.Y.S. Arcade": "https://eweinberg-nido.github.io/nido-labs/fys-arcade/",
+    "Nido Docathon 2026": "https://eweinberg-nido.github.io/docathon2026/",
+    "Changemakers Perspectives on Products, 2025": "https://eweinberg-nido.github.io/cm-collages-25/"
+  },
+  "Classroom tools and activities": {
+    "Can You Make It Work?": "https://eweinberg-nido.github.io/nido-labs/PhysicsProvocation/",
+    "Chaos Sketch": "https://evanweinberg.com/rgg2/tool_chaos_sketch/",
+    "Daily Math Review": "https://evanweinberg.com/coding_with_ai/spaced-recall/",
+    "Assert Yourself": "https://evanweinberg.com/live-audio/",
+    "Privacy-First Student Grouper": "https://evanweinberg.com/coding_with_ai/privacy_grouper/",
+    "Understory": "https://github.com/emwdx/evandince",
+    "Rob Stauffer’s Ready Group Go": "https://evanweinberg.com/rgg2/",
+    "Turn and Talk": "https://evanweinberg.com/rgg2/tool-turn_and_talk/turn_and_talk.html",
+    "Ten as a Unit": "https://claude.ai/artifact/RfrzJR7bPxZ2Mma3X3bs5a",
+    "Changemakers Presentation Rubric": "https://evanweinberg.com/cm-final-project/",
+    "FYS PSA Gradebook": "https://evanweinberg.com/coding_with_ai/fys/psa-grading.html"
+  },
+  "Workshops and events": {
+    "Lemonade Stand Simulator · English": "https://evanweinberg.com/edem-udd/lemonade.html",
+    "Lemonade Stand Simulator · Spanish": "https://evanweinberg.com/edem-udd/limonada.html",
+    "SWOT Boards": "https://evanweinberg.com/edem-udd/swot2.html",
+    "Minimal Pairs Listening Lab": "https://evanweinberg.com/udd-eal/pairlab.html",
+    "Nido Hackathon 2026": "https://hackathon.nido.cl/",
+    "Kermess Menus": "https://eweinberg-nido.github.io/nido-labs/kermess-menu/"
+  },
+  "More experiments": {
+    "Black Line Converter": "https://evanweinberg.com/coding_with_ai/black-line/",
+    "Storyboard Studio": "https://evanweinberg.com/storyboard-tool/",
+    "Mothership character terminal": "https://evanweinberg.com/mothership_character.html",
+    "Sealed Note": "https://evanweinberg.com/post-quantum/",
+    "Secure File Shuffler": "https://evanweinberg.com/secure-shuffler/"
+  }
+}

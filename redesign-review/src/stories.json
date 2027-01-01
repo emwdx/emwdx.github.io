@@ -1,0 +1,472 @@
+[
+  {
+    "id": "from-working-documents-to-curriculum",
+    "title": "Getting to the curriculum conversation sooner",
+    "original": "From working documents to curriculum",
+    "label": "Curriculum mapping",
+    "category": "Where all three meet",
+    "short": "Teachers spend a considerable amount of time documenting curriculum before they can sit down and discuss it. For a meeting with middle school math teachers, I generated a unit one-pager from materials they were already working with. The idea behind the curriculum engine is that we can start with something teachers can read, question and revise, rather than wait for another round of documentation before talking about what we teach.",
+    "body": "<p>For a meeting with middle school math teachers, I generated a unit one-pager from the materials they were already working with. What would we keep? What was missing? Which parts of the unit were worth talking about together?</p>\n<p>I’m certain that most teachers, me included, hate using centralized websites or Google Docs for documenting curriculum. The process isn’t fun, the resources often aren’t used, and completing them definitely takes more time than teachers have to spare at any time of the year, let alone in the final days.</p>\n<p>How do we build useful curriculum documents from the working documents a teacher or a team creates during the year?</p>\n\n<p>One weekend I decided to see whether something useful could come from a Google Slides deck exported as plain text and fed to a local model (Gemma‑4‑12B) on a Mac mini. I used Gemini to build a script that reads the file in chunks and builds a connected wiki, bit by bit. I wanted to see if it could also piece together a coherent scope and sequence, pacing, and assessments. Could it infer the small pedagogical choices embedded in the slides?</p>\n<p>Running locally gave me control, privacy, and visibility into the process. The logs tell you how the sausage is made. In around two hours, it mapped the unit’s knowledge, linked documents, and produced a detailed pacing guide.</p>\n<p><strong><a href=\"https://devpost.com/software/curriculoctopus\">Curriculoctopus</a></strong> and the <strong>curriculum engine</strong> are two parts of this same problem. I built Curriculoctopus for OpenAI Build Week. It looks at a teacher’s materials from nine perspectives and drafts notes the teacher can review and edit.</p>\n<p>The curriculum engine is still a prototype. The idea is that a team can trace each part of a unit plan back to the materials it came from, see what’s missing, and review it field by field. The prototypes produce unit overviews and Understanding by Design planners.</p>",
+    "date": null,
+    "status": "Prototype in development",
+    "credits": null,
+    "media": [],
+    "sources": [
+      "https://devpost.com/software/curriculoctopus"
+    ],
+    "ideas": {
+      "build": "A draft gives the team something specific to question about the unit."
+    }
+  },
+  {
+    "id": "changemaker-studio",
+    "title": "Changemaker Studio",
+    "original": "Changemaker Studio",
+    "label": "Student project planning",
+    "category": "Where all three meet",
+    "short": "How can we add support while a team is working on its project?",
+    "body": "<p>We needed a tool to help students manage independent projects in the final eight weeks of our <a href=\"https://eweinberg-nido.github.io/changemakers-course/\">Changemakers course</a>.</p>\n<p>We’d used Trello, Google Slides, Schoology, and an interactive version of Alex Budak’s Changemakers canvas in previous years, but each had limitations. Our team mapped an ideal platform with task cards, a clear pathway through the design thinking process, and simple ways to assess and track progress for students who could be anywhere in it.</p>\n<p>All teachers needed to be able to build the pathway and add or edit cards.</p>\n\n<p>We can add cards mid-project and have them appear for every student. We always add supports along the way and don’t know in advance what each group will need, so every group gets an updated pathway in real time.</p>\n<p>Students view one task at a time to reduce visual overload. Completing a card unlocks what comes next.</p>\n<p>Students could ask for AI feedback on individual cards. Some overused it or used it in ways we didn’t intend, but we managed it, as always, through conversation on an individual basis.</p>\n\n<p>The class-wide view let us review a full class at once. Who was making progress? Who added superficial text and clicked “complete,” and who put in the time to develop strong responses? This was the hardest feature to get right, and we didn’t get it in the end. We needed clear red, yellow, and green guidelines and kept revising them as students progressed in their work.</p>\n<p>This is the most complex project I’ve built with AI. Testing with 120 simultaneous users and hearing brutally honest feedback from students is not for the faint of heart.</p>\n<p>But building a platform from scratch to meet our needs made it possible to do the work we wanted as a team.</p>\n<p>The bigger challenge was having limited time to decide exactly what we wanted to build. But this has always been the hardest part.</p>",
+    "date": null,
+    "status": "Used in class",
+    "credits": null,
+    "media": [],
+    "sources": [
+      "https://eweinberg-nido.github.io/changemakers-course/"
+    ],
+    "ideas": {
+      "build": "We kept changing what a task card needed to show as we used it."
+    }
+  },
+  {
+    "id": "collabor8",
+    "title": "Collabor8",
+    "original": "Collabor8",
+    "label": "Workshop scheduling",
+    "category": "Where all three meet",
+    "short": "Signing up for workshops across two blocks at UDD.",
+    "body": "<p><a href=\"https://github.com/emwdx/collabor8\">Collabor8</a> started with peer feedback and group management for student projects. Then we needed a ticketing system at Universidad del Desarrollo.</p>\n<p>When you need to let 140 students sign up for fourteen workshops across two blocks, with a maximum of twenty students in each one… it’s vibe coding to the rescue.</p>\n<p>When our team realized we needed attendance rosters for each room, the ability to double-check student selections, and to move students around, we added that in, too.</p>\n<p>The first group of students that tried the site couldn’t sign up for more than one workshop at a time. Other students did not get their top choice because spots filled up. And I learned a lot more about the different ways lots of database requests in a short time can lead to issues. A big thank you to Universidad del Desarrollo for making this happen.</p>\n<p>If we schedule time for the conversations on what we could build, we don’t need someone to offer us a product from outside. We can create it together.</p>",
+    "date": null,
+    "status": "Used at UDD",
+    "credits": null,
+    "media": [],
+    "sources": [
+      "https://github.com/emwdx/collabor8"
+    ],
+    "ideas": {
+      "build": "Trying to sign up for a second workshop exposed a problem in the first version."
+    }
+  },
+  {
+    "id": "building-with-teachers",
+    "title": "Building with EAL teachers",
+    "original": "Building with teachers",
+    "label": "Teacher-built software",
+    "category": "Where all three meet",
+    "short": "At Universidad del Desarrollo, I worked with teachers who wanted to explore what they could build for their English learners. One of my demonstrations started as a word sort. We made it possible to tap as well as drag, and eventually to use any words or categories a teacher wanted. The workshop gave teachers time to work on their own ideas for their classes.",
+    "body": "<p>I always enjoy my time working with the team at Universidad del Desarrollo, and my workshop with English as an Additional Language teachers was no exception.</p>\n<p>From a teacher in a bilingual third grade classroom to another supporting pilots in the Chilean Air Force, this was an impressive group.</p>\n<p>My favorite part of running workshops like this is how quickly educators can make the jump from just using the various AI services as chatbots to building tools and resources that can make a difference to students in classrooms.</p>\n<p>It goes nowhere without a committed and caring teacher thinking first about the opportunities they want to offer their students, and then taking the time to learn to build with AI tools.</p>\n<p>One of my workshop demos started as a <a href=\"https://evanweinberg.com/udd-eal/word_sort_initial.html\">parts of speech word sort</a>. <a href=\"https://evanweinberg.com/udd-eal/word_sort_fix.html\">The next version</a> let students tap as well as drag. By <a href=\"https://evanweinberg.com/udd-eal/word_sort_part3.html\">the third version</a>, teachers could sort whatever words or concepts they wanted into categories of their own.</p>\n<p>See what the participants built in the <a href=\"https://evanweinberg.com/udd-eal/\">UDD EAL workshop</a> and the <a href=\"https://evanweinberg.com/edem-udd/\">EdEm workshop</a>. Here’s the <a href=\"https://evanweinberg.com/go-udd/\">toolkit</a>.</p>\n<p>Rob Stauffer and I do this together in <em>Stop Talking and Build It</em>. Watch <a href=\"https://www.youtube.com/watch?v=69evrh49JIQ\">Planning for Pairs</a> or <a href=\"https://www.youtube.com/watch?v=1FDxRyWsCEs\">Tweaking Turn and Talk</a>.</p><p><a href=\"https://educacion.udd.cl/noticias/2026/10/educacion-udd-reunio-a-expertos-para-pensar-el-futuro-de-la-ensenanza-del-ingles-en-la-era-de-la-ia/\">Universidad del Desarrollo’s account of the October 2026 workshop</a></p>",
+    "date": "October 2026",
+    "status": "Workshop",
+    "credits": "Rob Stauffer (live builds)",
+    "media": [],
+    "sources": [
+      "https://evanweinberg.com/udd-eal/word_sort_initial.html",
+      "https://evanweinberg.com/udd-eal/word_sort_fix.html",
+      "https://evanweinberg.com/udd-eal/word_sort_part3.html",
+      "https://evanweinberg.com/udd-eal/",
+      "https://evanweinberg.com/edem-udd/",
+      "https://evanweinberg.com/go-udd/",
+      "https://www.youtube.com/watch?v=69evrh49JIQ",
+      "https://www.youtube.com/watch?v=1FDxRyWsCEs",
+      "https://educacion.udd.cl/noticias/2026/10/educacion-udd-reunio-a-expertos-para-pensar-el-futuro-de-la-ensenanza-del-ingles-en-la-era-de-la-ia/"
+    ],
+    "ideas": {
+      "build": "Once there were words to move around, we could talk about who could move them and how."
+    }
+  },
+  {
+    "id": "aideated",
+    "title": "AIdeatED",
+    "original": "AIdeatED",
+    "label": "AI in schools",
+    "category": "Where all three meet",
+    "short": "Starting a conversation about AI with the dilemmas teachers face.",
+    "body": "<p>The best way to figure out what we’re going to do about AI in education is to get everyone in a room and build the next steps, together.</p>\n<p>That’s exactly what we did at the two-day <a href=\"https://hackathon.nido.cl/aideated/\">AIdeatED workshop</a> at Nido.</p>\n<p>Around twenty educators came together to discuss the dilemmas around AI, identify problems they faced in their work, and then use a range of AI platforms and tools to build their solutions. This included support for IB Art students generating project ideas, a task management tool, and a curriculum-mapping tool for a K-12 program.</p>\n<p>We had students present their own AI-powered hackathon and Changemakers projects. These students then eloquently fielded a range of questions about AI and their schoolwork.</p>\n<p>Some great feedback came from an admitted AI skeptic who appreciated how we addressed the dilemmas and challenges at the start. Addressing them up front made it possible to then think about using AI to solve problems.</p>\n<p>It was an honor to work with Patricia Podorsek and David Gran in building this from a spark of an idea to the event. I appreciated Dr. Sabba Quidwai pushing our planning and thinking to make the most of our limited time together.</p>\n<p>Let’s do it again soon!</p>",
+    "date": null,
+    "status": "Workshop",
+    "credits": "Patricia Podorsek, David Gran and Dr. Sabba Quidwai",
+    "media": [],
+    "sources": [
+      "https://hackathon.nido.cl/aideated/"
+    ],
+    "ideas": {
+      "friction": "We spent time on the dilemmas before asking anyone to try building with AI."
+    }
+  },
+  {
+    "id": "whats-next",
+    "title": "What’s next?",
+    "original": "What’s next?",
+    "label": "Assessment and AI",
+    "category": "Education",
+    "short": "What might a student do after handing something in?",
+    "body": "<p>A student turns something in, and the teacher suspects that AI was involved. The question we usually ask is “Did you do this?”</p>\n<p>What if, instead, we asked the student, “What’s next?”</p>\n<p>You’ve produced this thing, using whatever tools and whatever thinking went into it. Given the learning outcomes and the expectations of this course, what is your next step?</p>\n<p>Maybe it’s closing the laptop, pulling out a notebook, and making a mind map of where these ideas might go. Maybe it’s having a conversation with another student. Maybe it’s applying what’s been produced to a real, meaningful context within the course. What would it take to make these ideas your own?</p>\n<p>I’m not suggesting that we automatically accept whatever a student submits as evidence of their learning.</p>\n<p>And if these next steps are valuable learning experiences for students we suspect of using AI, why wouldn’t we design them into our assessments for all students?</p>\n<p>The activities we design and the evidence we collect say quite a bit about what we actually value in our courses.</p>",
+    "date": null,
+    "status": "Assessment proposal",
+    "credits": null,
+    "media": [],
+    "sources": [],
+    "ideas": {
+      "decisions": "Can a student identify what would count as the next piece of evidence?"
+    }
+  },
+  {
+    "id": "grade-9-and-ai",
+    "title": "Grade 9 and AI",
+    "original": "Grade 9 and AI",
+    "label": "Student views on AI",
+    "category": "Education",
+    "short": "What excites you about learning with AI? What concerns you?",
+    "body": "<p>Together with the high school counseling team at Nido, I spent time with the entire grade nine class talking about digital safety and their relationship with AI.</p>\n<p>At the end, we collected their thoughts on two questions.</p>\n<blockquote>\n<p>What excites you about learning with AI?</p>\n<p>What concerns you about learning with AI?</p>\n</blockquote>\n\n<p>The concerns slightly outnumbered the expressions of excitement. Our students are wrestling with all of the issues we want them to be considering.</p>\n<p>If you haven’t already, talk to your students about this early in the year. Partner with them and be honest with them about why this is a challenge. Don’t claim to know everything or know where this is going. This is a space where they need us more than ever.</p>",
+    "date": null,
+    "status": "Class discussion",
+    "credits": "Nido high school counseling team",
+    "media": [],
+    "sources": [],
+    "ideas": {
+      "friction": "Students described both what they wanted help with and what they worried about losing."
+    }
+  },
+  {
+    "id": "systems",
+    "title": "Systems",
+    "original": "Systems",
+    "label": "School systems",
+    "category": "Education",
+    "short": "What happens when the person who remembers how everything works is away?",
+    "body": "<p>I have a thing for Gordon Ramsay’s <em>Kitchen Nightmares</em>, and I’ve never really been able to explain why. Then I figured it out.</p>\n<p>Systems.</p>\n<p>The reason many of the restaurants he profiles are failing is that they don’t have systems in place to manage the complexity of running a restaurant. There are usually one or two characters who claim to be the reason the restaurant hasn’t gone under, and blame others for the shortcomings of the place.</p>\n<p>I think schools have a lot of the same problem.</p>\n<p>We rely heavily on individual teachers, counselors, administrators, and staff members figuring things out. Someone builds a spreadsheet. Someone remembers how something was done last year. Someone knows which person to ask. Someone stays late because they know that if they don’t do it, it probably won’t happen.</p>\n<p>And sometimes that works remarkably well. Schools are full of capable people who can make things work.</p>\n<p>But that can hide the absence of a system.</p>\n<p>A good system doesn’t replace the judgment or experience of the people doing the work.</p>\n<p>It makes it possible for that judgment and experience to be shared. It means the school doesn’t depend on one person remembering how something works, knowing where the information is, or being willing to do it themselves.</p>",
+    "date": null,
+    "status": "Reflection",
+    "credits": null,
+    "media": [],
+    "sources": [],
+    "ideas": {
+      "friction": "Which parts of the work really need to depend on one person remembering what to do?"
+    }
+  },
+  {
+    "id": "a-tennis-ball-and-a-basketball",
+    "title": "A tennis ball and a basketball",
+    "original": "A tennis ball and a basketball",
+    "label": "Collision physics",
+    "category": "Education + making",
+    "short": "What happened to the energy missing from a two-ball collision?",
+    "body": "<p>Being a physics teacher can sometimes feel isolating.</p>\n<p>You can find colleagues who are excited FOR you, but finding someone who’s excited WITH you is a different thing.</p>\n<p>I had that experience working with my colleague Maxwell Phillips and his first-year IB Physics students at Nido.</p>\n<p>Max and I set a goal of creating more hands-on experiences that would stick with students. We ended up spending an entire eighty-minute period working through the physics of dropping a tennis ball on top of a basketball. (If you’ve never tried this, do so! The result is surprising.)</p>\n<p>We settled on a three-lesson sequence.</p>\n<ol>\n<li>Students watched a video of a dropped basketball. Using video analysis software, they noticed that the ball lost a consistent proportion of its energy with each bounce. There was a connection to geometric sequences from math class.</li>\n<li>Students learned about momentum. At the end of class, we dropped the basketball with the tennis ball on top and asked students what surprised them.</li>\n<li>Students analyzed the full two-ball system. They had to verify that it was the same basketball from the first lesson, decide whether what they saw was a collision or an explosion, and use diagrams and calculations to support their reasoning.</li>\n</ol>\n\n\n<p>Students struggled with whether the balls formed an isolated system, where momentum was conserved, and how to account for the energy before and after the bounce.</p>\n<p>Just minutes before the bell, we reached a result that connected back to the first lesson. The proportion of energy missing from the two-ball system (about 20%) matched the energy lost when the basketball bounced on its own.</p>\n<p>Max wanted to make time for these lessons because a student had recently expressed surprise at seeing him solve a physics problem he’d never encountered before.</p>\n<p>As Max told the class, being able to do that IS the course. It’s about using the tools of physics to make sense of something you observe.</p>",
+    "date": null,
+    "status": "Three lessons",
+    "credits": "Maxwell Phillips",
+    "media": [],
+    "sources": [],
+    "ideas": {
+      "decisions": "Students had to choose evidence for what happened when the balls hit each other.",
+      "build": "Max and I used a demonstration to connect three lessons."
+    }
+  },
+  {
+    "id": "connect-it-change-it-rebuild-it",
+    "title": "Connect It. Change It. Rebuild It.",
+    "original": "Connect It. Change It. Rebuild It.",
+    "label": "Physical computing",
+    "category": "Education + making",
+    "short": "Starting with the sensors and microcontrollers already in our drawers.",
+    "body": "<p>Some colleagues were interested in getting some training on how to hook up the random sensors, servos, and other goodies in our drawers to microcontroller boards.</p>\n<p>I used ChatGPT voice mode to go back and forth about how I wanted to use my experience teaching electronics and CircuitPython. I know what they have sitting around. I know they want to get building and gain understanding from trial and error.</p>\n<p>The result was <a href=\"https://eweinberg-nido.github.io/nido-labs/electronics-workshop/\">a resource</a> organized around my approach to teaching these concepts, using the parts that we have in our maker space. I was able to sit next to my colleagues while they worked and give hints and explanations, but they were largely self-guided as they flashed LEDs and used sensors in ways they hadn’t seen before.</p>\n<p>You have to sit down and understand their experiences, goals, and approaches before you can give them something to do.</p>",
+    "date": null,
+    "status": "Workshop",
+    "credits": null,
+    "media": [],
+    "sources": [
+      "https://eweinberg-nido.github.io/nido-labs/electronics-workshop/"
+    ],
+    "ideas": {
+      "friction": "Trying a sensor gave people a reason to find out how it worked.",
+      "decisions": "A hint can leave the next experiment up to the person holding the board."
+    }
+  },
+  {
+    "id": "a-qr-code-with-two-messages",
+    "title": "A QR code with two messages",
+    "original": "A QR code with two messages",
+    "label": "QR code design",
+    "category": "Creativity, design, making",
+    "short": "Can a code say one thing to a person and something else to a phone?",
+    "body": "<p>Vacation time is random project time, and I love having the time and space to explore creative ideas.</p>\n<p>My QR code generator came from wondering whether you could make a QR code that says one thing to a person looking at it and something entirely different to a device scanning it.</p>\n<p>Give the image below a scan to try it out.</p>\n{media0}\n<p>My favorite things to build are tools for creating things, in part because building them tends to give me ideas for things I hadn’t considered making before.</p>\n<p>Every weird, questionable, impractical, or not-worth-pursuing idea tells you something about what you notice, what interests you, and what questions you have about the world. Not every idea needs to become a project, but there’s value in following some of them far enough to see where they go.</p>\n<p>At a time when we have such easy access to tools that can generate ideas for us, developing an interest in our own ideas is especially important. I’ll continue to push for this in conversations about what we do in schools.</p>",
+    "date": null,
+    "status": "Experiment",
+    "credits": null,
+    "media": [
+      {
+        "file": "qr-2.png",
+        "alt": "A QR code spelling “BEING CREATIVE MATTERS” in the pattern of squares."
+      }
+    ],
+    "sources": [],
+    "ideas": {
+      "curiosity": "What if a phone and a person could read two different messages in one square?"
+    }
+  },
+  {
+    "id": "from-code-to-pen",
+    "title": "From code to pen",
+    "original": "From code to pen",
+    "label": "Pen plotting",
+    "category": "Creativity, design, making",
+    "short": "Drawing generative art with a pen plotter.",
+    "body": "<p>The AxiDraw v3 lets you control a pen, pencil, or marker from a computer to draw on paper. Its software lives inside another program I don’t particularly like.</p>\n<p>With help from Claude, I took a concept from one of my <a href=\"https://evanweinberg.com/generative_art.html\">generative art projects</a>, built on jmpinit’s <a href=\"https://github.com/emwdx/p5.axidraw\">p5.axidraw library</a>, and made it possible to go directly from code to pen movement in one go.</p>\n<p>Being able to take something that exists on the screen and turn it into tangible art adds a new dimension to the generative art world I’ve been part of since 2021.</p>\n<p>We aren’t always forced to use the software that comes in the box. When the provided interface doesn’t meet our expectations, we can build our own.</p>\n<p>In a world full of e‑waste, having options to breathe new life into tools that still work is an opportunity we should take.</p>",
+    "date": null,
+    "status": "Experiment",
+    "credits": "jmpinit (p5.axidraw)",
+    "media": [],
+    "sources": [
+      "https://evanweinberg.com/generative_art.html",
+      "https://github.com/emwdx/p5.axidraw"
+    ],
+    "ideas": {
+      "curiosity": "Getting a line off the screen and onto paper gave me a reason to write my own controls."
+    }
+  },
+  {
+    "id": "cinderella-clock",
+    "title": "Cinderella Clock",
+    "original": "Cinderella Clock",
+    "label": "Projection mapping",
+    "category": "Technology + making",
+    "short": "Fitting an adjustable clock to the moon on a theater set.",
+    "body": "<p>The question we should be asking in any design-adjacent course is “What do we actually want to make?”</p>\n<p>I butted into a conversation about projecting an image of a clock onto a moon that was part of the set for our high school musical.</p>\n<p>We could project a static image of a clock. That would work.</p>\n<p>But what if the clock was animated? What if we could set the time and have the hands move? What if we could adjust the projection to fit the moon perfectly?</p>\n<p>With only a couple of prompts, we took an image of a clock and turned it into a <a href=\"https://eweinberg-nido.github.io/nido-labs/moon-clock-projection/\">working, interactive web app</a> that we could project full screen from the computer in our theater booth. We added keyboard controls to move the clock around, stretch it to fit the moon, and adjust the time to match what we needed for the show.</p>\n<p>Our students need to experience this.</p>\n<p>I want them to look at something they want to make, imagine how it could work, and realize that they might actually be able to build it.</p>",
+    "date": null,
+    "status": "Theater projection",
+    "credits": null,
+    "media": [],
+    "sources": [
+      "https://eweinberg-nido.github.io/nido-labs/moon-clock-projection/"
+    ],
+    "ideas": {
+      "build": "Once the clock was on the moon, we needed a way to change its shape and time."
+    }
+  },
+  {
+    "id": "bobs-shop-of-pointless-repairs",
+    "title": "Bob’s Shop of Pointless Repairs",
+    "original": "Bob’s Shop of Pointless Repairs",
+    "label": "Electronics repair",
+    "category": "Technology + making",
+    "short": "Following a broken connection through an e-bike tail light.",
+    "body": "<p>A long time ago, my dad, Robert Weinberg, got a shirt from Randy Carver with this embroidered on it.</p>\n<blockquote>\n<p>“Bob’s Shop of Pointless Repairs: We fix it because we can.”</p>\n</blockquote>\n<p>I don’t want to say it’s genetic, but I get it.</p>\n<p>I’d had a tail light out on my e-bike for a while. One day I opened it up.</p>\n<p>The obvious checks are to look for something burnt out or disconnected, and I did that. I used a multimeter to see how the parts tied together. I wasn’t finding what I needed.</p>\n<p>So I turned to ChatGPT, which helped me find the pinout of a chip on the board. The most useful thing it did was confirm that the things I thought most likely to be broken were not the problem. It also suggested checking specific pins that should be tied to power.</p>\n<p>During that test I found a break in the circuit board. I soldered a wire between two points on the board that this exploration led me to understand should be connected, and the light is good as new.</p>\n{media0}\n<p>Every choice we make is a trade-off. Throwing something away and buying a new one has a cost. So does choosing to bike instead of drive.</p>\n<p>So does using generative AI.</p>\n<p>If we feel capable of repairing something because we have a knowledgeable assistant nearby to help us troubleshoot, it is a way we can reduce our impact.</p>",
+    "date": null,
+    "status": "Repair",
+    "credits": null,
+    "media": [
+      {
+        "file": "bike-taillight.gif",
+        "alt": "The e-bike light with a wire bridging the break in the circuit board."
+      }
+    ],
+    "sources": [],
+    "ideas": {
+      "curiosity": "I wanted to know where the circuit broke."
+    }
+  },
+  {
+    "id": "moat-editor",
+    "title": "Moat Editor",
+    "original": "Moat Editor",
+    "label": "Offline writing",
+    "category": "Technology + making",
+    "short": "What if a writing tool only worked offline?",
+    "body": "<p>We all face the challenge of writing without interruption. Places that are truly free of distraction are rare, particularly with an online connection.</p>\n<p>That’s the concept of the <a href=\"https://evanweinberg.com/moat-editor/\">Moat Editor</a>. When Wi-Fi is turned off and the internet connection is severed, the editor opens up. The moat begins to fill with water as you write. The white dots indicate when you are putting down thoughts. When (or if) you go back online, the water flow stops. When you again disconnect, the water begins again.</p>\n<p>I shared this with students, and they resented it.</p>\n<p>I shared it with some English teachers, and they really liked it.</p>\n<p>There is something to this.</p>",
+    "date": null,
+    "status": "Experiment",
+    "credits": null,
+    "media": [],
+    "sources": [
+      "https://evanweinberg.com/moat-editor/"
+    ],
+    "ideas": {
+      "friction": "What changes when staying offline is a condition of using the editor?"
+    }
+  },
+  {
+    "id": "nessotimer-and-remember-you-ate-beets",
+    "title": "NessoTimer and Remember You Ate Beets",
+    "original": "NessoTimer and Remember You Ate Beets",
+    "label": "Timers and reminders",
+    "category": "Technology + making",
+    "short": "A timer that starts when you turn it and a reminder about beets.",
+    "body": "<p>I was able to build an Arduino version of those <a href=\"https://github.com/emwdx/nesso-timer\">flippable timers</a> in less than thirty minutes. Stand it on its edge and it starts.</p>\n{media0}\n<p>My first iOS app, <a href=\"https://apps.apple.com/us/app/ate-beets/id6829225053\">Remember You Ate Beets</a>, reminds you that you ate beets.</p>\n{media1}",
+    "date": null,
+    "status": "Timer prototype and published iOS app",
+    "credits": null,
+    "media": [
+      {
+        "file": "nesso.jpeg",
+        "alt": "Turning the small timer on its side to start the countdown."
+      },
+      {
+        "file": "ate-beets.jpeg",
+        "alt": "Remember You Ate Beets on an iPhone."
+      }
+    ],
+    "sources": [
+      "https://github.com/emwdx/nesso-timer",
+      "https://apps.apple.com/us/app/ate-beets/id6829225053"
+    ],
+    "ideas": {
+      "curiosity": "A very particular reminder became my first published iOS app."
+    }
+  },
+  {
+    "id": "what-i-havent-put-down-in-words",
+    "title": "What I haven’t put down in words",
+    "original": "What I haven’t put down in words",
+    "label": "Levels of AI automation",
+    "category": "AI & technology",
+    "short": "What do I have to explain before a tool can help me?",
+    "body": "<p>A colleague asked whether AI could create Tier 2 and 3 intervention resources to keep teachers from having to do it themselves.</p>\n<p>It got me thinking about the different levels of tasks that I work on with AI, and the range is wide. I ask for a formula on a spreadsheet I need to process. A Gemini gem restructures my emails for clarity. A Claude project turns a five-minute voice memo into a student-facing lesson resource that matches my proficiency scales and writing style. A skill file repo lets Claude Code generate unit materials in my voice because the system knows how I think.</p>\n<p>Each of those lives on a different rung of a ladder of abstraction. Each requires me to externalize a different layer of what I do each day. The formula was about my question. The email editor was about a task I kept repeating. The voice memo tool was about my standards for student materials. The skill file repo was about the principles underneath everything I do.</p>\n<p>The higher I climb, the less the work is about AI, and the more it becomes stating clearly what I know but haven’t put down in words. Each rung up requires me to define something about my thinking and writing that I would never have thought to define.</p>\n<p>Jay Goodman, Ed.D., and I wrote <a href=\"https://www.linkedin.com/pulse/ai-can-build-your-pbl-program-cant-tell-you-why-need-thetrc-yw1hc/\">companion pieces for TRC</a> on the institutional version of this argument. If you can’t smoothly bring a human into your PBL program, it’s going to be difficult to bring AI into it.</p>",
+    "date": null,
+    "status": "Reflection",
+    "credits": "Jay Goodman, Ed.D.",
+    "media": [],
+    "sources": [
+      "https://www.linkedin.com/pulse/ai-can-build-your-pbl-program-cant-tell-you-why-need-thetrc-yw1hc/"
+    ],
+    "ideas": {
+      "build": "Explaining a task to a tool made me put my own decisions into words."
+    }
+  },
+  {
+    "id": "build-it-or-buy-it",
+    "title": "Build it or buy it?",
+    "original": "Build it or buy it?",
+    "label": "Buying or building software",
+    "category": "AI & technology",
+    "short": "When does a school need its own software?",
+    "body": "<p>Schools need to get much better at knowing when not to buy software.</p>\n<p>I build a lot of tools, and people often ask why I don’t turn them into products.</p>\n<p>Part of the answer is that not every useful piece of software should become a product.</p>\n<p>Buying software makes sense when the problem is shared widely enough that scale makes it worth building. I have no interest in recreating the security, databases, permissions, backups, integrations, and reliability behind an SIS like PowerSchool.</p>\n<p>That same SIS holds a lot of useful information, but a teacher may have to click through screen after screen to get what they need.</p>\n<p>I built a small tool one weekend to document student work on the fly. I can capture something on my phone, connect it to a student and a topic, and later see what recurs across students or over time.</p>\n<p>Could that become a product? Probably. But another teacher could now build their own version with AI.</p>\n<p>Most teachers won’t do that tomorrow. It still takes skill to recognize the problem, scope it, shape the data, design the interface, and know when the AI is wrong.</p>\n<p>Schools still need to decide about privacy, security, maintenance, and which systems stay centrally managed.</p>\n<p>Some problems genuinely belong to thousands of schools. Buy good software for those.</p>\n<p>Some problems belong to your school. Some belong to six teachers. Some belong to one teacher who has a weirdly specific problem that is costing them twenty minutes every day.</p>\n<p>We used to treat that last category as too small to deserve software, but I don’t think it is anymore.</p>",
+    "date": null,
+    "status": "Reflection",
+    "credits": null,
+    "media": [],
+    "sources": [],
+    "ideas": {
+      "build": "One teacher’s recurring problem can be specific enough to justify building a tool."
+    }
+  },
+  {
+    "id": "changemaker-ai-on-the-synergy-podcast",
+    "title": "Changemaker AI on the Synergy podcast",
+    "original": "Changemaker AI on the Synergy podcast",
+    "label": "Teaching with AI",
+    "category": "AI & technology",
+    "short": "A conversation about the choices we make when we teach with AI.",
+    "body": "<p>This conversation with Dom Verwey and Kathryn Berkman about the current state of AI in education was a lot of fun.</p>\n<p>Among many other things, we talk about strategic and deliberate use of AI in education and how our values inform how we manage the trade-offs of AI use in what we do.</p>\n<p><a href=\"https://lnkd.in/dC9RSRZD\">Listen on Spotify</a> · <a href=\"https://lnkd.in/d7hqWEqU\">Apple Podcasts</a></p>",
+    "date": null,
+    "status": "Podcast",
+    "credits": "Dom Verwey and Kathryn Berkman",
+    "media": [],
+    "sources": [
+      "https://lnkd.in/dC9RSRZD",
+      "https://lnkd.in/d7hqWEqU"
+    ],
+    "ideas": {
+      "friction": "Which parts of teaching do we want to keep doing ourselves?"
+    }
+  },
+  {
+    "id": "math-pathways",
+    "title": "How students move through a math program",
+    "original": "Math Pathways",
+    "label": "Math course pathways",
+    "category": "Education + technology",
+    "short": "Our school leaders were curious about the paths students take through our math courses. We had ideas about those paths, but we didn't have a good way to see them. I brought information together from different systems and made a visualization that we could look at as a team. It led to conversations about our math program that we hadn't been able to have before.",
+    "body": "<p>It started with a question from school leaders about the stories of how students move through different courses in our program.</p>\n<p>We had guesses about what those pathways looked like, but answering the question required connecting datasets that nobody had previously thought to bring together.</p>\n<p>Getting that data together was by far the most difficult part.</p>\n<p>I had to figure out how to harvest information from different school systems, understand how the databases were structured, and identify which pieces of information would actually help us answer the question. One table I worked with had over 1,500 columns alone.</p>\n<p>This involved no AI at all. It was just difficult work making sense of how our school’s data was organized.</p>\n<p>Once I had the data, I used AI tools to help link different identifiers together into one massive dataset. This included running AI locally to fuzzy match names that weren’t consistent across the different sources.</p>\n<p>Then I used Claude Code to build a visualization from a pseudonymized dataset. That was the fastest part of the entire process.</p>\n\n\n<p>Now we can look at how students actually move through our program, rather than relying on what we think is happening. And that has led to conversations about our program that we weren’t able to have before.</p>\n<p>What interests me is that we had a question about our students that we couldn’t answer using any of our existing tools. And somewhat unexpectedly, building the visualization turned out to be the easy part.</p>",
+    "date": null,
+    "status": "School inquiry",
+    "credits": null,
+    "media": [],
+    "sources": [],
+    "ideas": {
+      "build": "Seeing the paths gave us something we could discuss together."
+    }
+  },
+  {
+    "id": "learning-dispositions",
+    "title": "Learning dispositions",
+    "original": "Learning dispositions",
+    "label": "Learning dispositions",
+    "category": "Education + technology",
+    "short": "Watching teachers’ choices appear as they make them.",
+    "body": "<p>An easy way to trigger me into a rant is to say “Can someone make a Google Form?” in a conversation about data.</p>\n<p>At Nido, teachers of each high school course were asked to select two of the five learning dispositions as a focus for learning.</p>\n<p>This could have been a Google Form. But one of our team members asked if we could do a live visualization of what teachers picked in real time on the screen. The hunch was that there would be a good spread across the five dispositions.</p>\n<p>It took five clicks per course. We placed a short description of each disposition next to the selector, so the choice was informed at the decision point. We also added an English/Spanish toggle.</p>\n\n<p>The results were fun to see evolve. We were able to collect data on over 120 courses within a short time and see them pop up, sorted, and displayed as bar graphs and bubble charts. It was engaging to see new bubbles appear as data came in.</p>\n<p>Keep the data capture unobtrusive. Build the processing and visualization in from the start. Reduce the cognitive load of exploring the data so people can make observations.</p>",
+    "date": null,
+    "status": "Team activity",
+    "credits": null,
+    "media": [],
+    "sources": [],
+    "ideas": {
+      "build": "A live view let teachers see how their choices fit together."
+    }
+  },
+  {
+    "id": "currículum-nacional",
+    "title": "Currículum Nacional",
+    "original": "Currículum Nacional",
+    "label": "Curriculum search",
+    "category": "Education + technology",
+    "short": "Looking up Chilean learning objectives across subjects.",
+    "body": "<p>A mis contactos chilenos y chilenas… esto es para ustedes.</p>\n<p>The Chilean curriculum is excellent, detailed, and thoughtful…and also contained in PDFs hundreds of pages long.</p>\n<p>I asked Claude to extract all of the learning objectives from the PDFs and the national curriculum website. It created a searchable database of the information. Then it created <a href=\"https://eweinberg-nido.github.io/mineduc-scape/\">a website</a> that you can use to navigate through the different bits of information.</p>\n<p>I asked ChatGPT Work to find issues and make a plan to improve the site. I’m not an expert, and I wouldn’t know what to look for. I passed its recommendations back to Claude.</p>\n<p>This may not solve every challenge related to our Chilean curriculum, but it is a step towards having the information closer to where it is needed and used to make decisions.</p>",
+    "date": null,
+    "status": "Prototype",
+    "credits": null,
+    "media": [],
+    "sources": [
+      "https://eweinberg-nido.github.io/mineduc-scape/"
+    ],
+    "ideas": {
+      "friction": "Finding an objective in a PDF is a different task from deciding how to teach it."
+    }
+  },
+  {
+    "id": "live-translation",
+    "title": "Live translation",
+    "original": "Live translation",
+    "label": "Live translation",
+    "category": "Education + technology",
+    "short": "Helping people follow a presentation in two languages.",
+    "body": "<p>Meeting the needs of multilingual communities with technology is now easier than ever, particularly given that we can build the tools we need. We used this tool for a meeting and it made a big difference in ensuring that more people could access the information in real time.</p>\n\n<p><a href=\"https://evanweinberg.com/live_translation/translator.html\">Live Translator</a> requires a Google Cloud key.</p>",
+    "date": null,
+    "status": "Used at a meeting",
+    "credits": null,
+    "media": [],
+    "sources": [
+      "https://evanweinberg.com/live_translation/translator.html"
+    ],
+    "ideas": {
+      "friction": "Following a presentation in a second language can get in the way of joining the discussion."
+    }
+  },
+  {
+    "id": "do-you-know-blue",
+    "title": "Do You Know Blue?",
+    "original": "Do You Know Blue?",
+    "label": "Machine learning in math",
+    "category": "Education + technology",
+    "short": "How would you teach a computer to recognize blue?",
+    "body": "<p>In 2013, Dan Meyer, Dave Major, and I worked to build a vision for the future of math textbooks through an activity called <a href=\"https://evanweinberg.com/do-you-know-blue/\">Do You Know Blue?</a>.</p>\n<p>It started as a math teaching experiment I did with my students as an early introduction to machine learning and how AI actually works.</p>\n<p>Dave did the software development, and Dan used his sharp eye for design and UI to build it into something great.</p>\n<p>I’ve had requests here and there to revisit or rebuild it, particularly as my own coding skills have grown. I always said it wasn’t the time.</p>\n<p>But we are in the future now.</p>\n<p>I used Codex to take Dave’s code from an Internet Archive copy of the original page and create a working version for 2026 and beyond.</p>\n<p>It doesn’t save new rules as the contest version did, but the rest of the experience is there.</p>\n<p>There was something striking about sitting with my daughter, watching her do the activity, enjoy it, and explain her mathematical thinking through something we created over 13 years ago.</p>",
+    "date": "2013",
+    "status": "Historical project, revisited in 2026",
+    "credits": "Dan Meyer and Dave Major",
+    "media": [],
+    "sources": [
+      "https://evanweinberg.com/do-you-know-blue/"
+    ],
+    "ideas": {
+      "decisions": "The learner chooses a rule for blue and tests it against examples."
+    }
+  }
+]
