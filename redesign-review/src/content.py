@@ -99,8 +99,10 @@ IDEA_INTROS = {
 }
 EXPERTISE = 'Expertise becomes more valuable when we can articulate it. This matters in coaching, collaborative design, and working with AI.'
 
-TEAM_QUESTIONS = {
-    UDD: 'How could teachers adapt a word sort for their own classes?',
-    MATH: 'Which paths do students take through our math program?',
-    UNIT: 'Could we start talking about a unit before we finish documenting it?'
-}
+# Version C features can be reordered or replaced independently of the values.
+# Each entry takes a story ID and an optional heading. Stories need no value tags.
+PORTFOLIO_FEATURES = [
+    (UDD, 'What did teachers want their English learners to be able to do?'),
+    (MATH, 'Which paths do students take through our math program?'),
+    (UNIT, 'Could we start talking about a unit before we finish documenting it?'),
+]

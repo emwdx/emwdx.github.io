@@ -32,10 +32,13 @@ def idea(k,label=None):
 def artifact(k):
     name,alt,_=illustrations[k]
     return f'<img class="artifact" src="../assets/{name}.svg" alt="{alt}" width="512" height="256">'
-def nav(home):
+def nav(home, portfolio):
     pairs=[('#learning' if home else 'learning.html','Professional learning'),
            ('#ideas' if home else 'ideas.html','Values'),('toolkit.html','Toolkit'),('projects.html','Projects'),
            (BLOG,'Blog archive'),('about.html','About'),('index.html#contact','Contact')]
+    if portfolio:
+        pairs=[('projects.html','Projects'),('#learning' if home else 'learning.html','Professional learning'),
+               ('index.html#ideas','Values'),(BLOG,'Blog archive'),('about.html','About'),('index.html#contact','Contact')]
     return '<header><div class="wrap mast">'+link('index.html','Evan Weinberg','brand')+'<nav aria-label="Main">'+''.join(link(p,t) for p,t in pairs)+'</nav></div></header>'
 def page(name,title,content):
     home=name=='index'
@@ -51,7 +54,7 @@ def page(name,title,content):
 <link rel="stylesheet" href="../assets/style.css">
 <script defer src="../assets/site.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
-{nav(home)}
+{nav(home, folder.name=='connected')}
 <main class="wrap" id="main">{content}</main>
 <footer class="wrap">{link('index.html','Evan Weinberg')}<div>{link(GALLERY,'Generative art')}{link(BLOG,'Blog archive')}{link('index.html#contact','Contact')}</div></footer>
 </body></html>'''
@@ -63,12 +66,16 @@ def rings(opening=False):
     return f'''<svg viewBox="0 0 1000 900" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="9">
     <circle cx="500" cy="{top}" r="{radius}"/><circle cx="{x}" cy="{y}" r="{radius}"/><circle cx="{1000-x}" cy="{y}" r="{radius}"/></svg>'''
 
-def hero():
+def hero(portfolio=False):
+    if portfolio:
+        actions=link('projects.html','Explore my projects','primary')+link('#learning','Professional learning','go')
+    else:
+        actions=link('#learning','Workshops &amp; professional learning','primary')+link('projects.html','Explore my projects','go')
     return f'''<section class="hero">
 <div class="introduction">
 <p class="hello"><img src="../assets/{portrait}" alt="Evan Weinberg" width="794" height="800">Hi, I’m Evan.</p>
 <div class="statement"><h1>{INTRO}</h1><p class="bio">{BIO}</p>
-<div class="actions">{link('#learning','Workshops &amp; professional learning','primary')}{link('projects.html','Explore my projects','go')}</div></div>
+<div class="actions">{actions}</div></div>
 </div>
 <figure class="venn">
 <div role="img" aria-label="The overlap of AI and technology, teaching and learning, and creativity, design, and making.">
@@ -117,7 +124,6 @@ def framework():
     cards=''
     for key,(_,summary,question,*_) in VALUES.items():
         slug,label=examples[key]
-        assert key in stories[slug]['values']
         cards+=f'''<article><h3>{idea(key)}</h3>
 <p>{summary}</p><div><strong>{question}</strong>{story(slug,label,'example')}</div></article>'''
     return f'''<section class="block" id="ideas"><h2>Four core values</h2>
@@ -131,36 +137,41 @@ def framework():
 {invitation()}'''
 
 def connected():
-    features=''
-    focus={UDD:'friction',MATH:'build',UNIT:'build'}
-    for slug in LEADS:
-        value=focus[slug]
+    features=[]
+    for slug, heading in PORTFOLIO_FEATURES:
         p=stories[slug]
-        features+=f'''<article class="inquiry">{artifact(slug)}
-<div><h3>{story(slug,TEAM_QUESTIONS[slug])}</h3><p>{p['short']}</p>
-{story(slug,p['original'],'go')}</div>
-<div class="reason">{idea(value)}<p>{p['values'][value]}</p></div></article>'''
-    cards=''.join(f'<article><h3>{idea(key)}</h3><p>{IDEA_INTROS[key]}</p></article>' for key in VALUES)
-    return f'''<section class="block integrated" id="featured">
+        image=artifact(slug) if slug in illustrations else ''
+        features.append(f"""<article class="portfolio-feature{' text-only' if not image else ''}">{image}
+<div><h3>{story(slug,heading)}</h3><p>{p['short']}</p>
+{story(slug,'Read the project','go')}</div></article>""")
+    cards=''.join(f'<article><h3>{value_title(key)}</h3><p>{IDEA_INTROS[key]}</p></article>' for key in VALUES)
+    return f"""<section class="block integrated" id="featured">
 <div class="method"><h2>How I work</h2><div>
-<p class="intro">I start with what someone wants to do. Sometimes it helps to make a first version together. What can we see now that we couldn’t see before? What can the person do, understand, or decide for themselves?</p>
-{link('approach.html','Designing for Capability','go')}</div></div>
-<h2>Questions I’ve explored with educators</h2>{features}</section>
+<p class="intro">When I sit down with a teacher or a team, I ask what they wish their students could do. Sometimes the tools we have make it hard to imagine anything beyond what’s already possible. If we can make a first version with AI, code, or materials we already have, we can try the idea and see what we want to change.</p>
+</div></div>
+<h2>Questions I’ve explored with educators</h2>{''.join(features)}</section>
 <section class="block" id="ideas"><h2>What I value</h2>
 <div class="big-ideas">{cards}</div>
-<div class="idea-note"><p>{EXPERTISE}</p>
-{link('ideas.html','Four core values and eight big ideas','go')}</div></section>
-{invitation()}'''
+<div class="idea-note"><p>{EXPERTISE}</p></div></section>
+<section class="block split" id="learning"><div><h2>Professional learning</h2>
+<p class="intro">I work with individual teachers and teams at Nido de Aguilas. That can mean thinking through a lesson with a teacher, working with a department to make sense of a question about its program, or running a workshop where colleagues try something they’ve been curious about.</p>
+{link('learning.html','See examples of this work','go')}</div>
+<div class="focus"><p>{story(UDD)} at Universidad del Desarrollo</p>
+<p>{story(BALL,'Planning three IB Physics lessons with Maxwell Phillips')}</p>
+<p>{story(CIRCUIT,'Exploring sensors and microcontrollers with colleagues')}</p></div></section>"""
 
-def explore():
+def explore(portfolio=False):
     pairs=[('projects.html','Search the project index'),('diagram.html','View the full Venn diagram'),(GALLERY,'Generative art gallery'),(BLOG,'Blog archive'),('explore.html','What I explore'),('toolkit.html','Framework toolkit')]
+    if portfolio:
+        pairs=pairs[:4]
     return '<section class="block split"><h2>Explore the projects</h2><div class="routes">'+''.join(link(p,t,'go') for p,t in pairs)+'</div></section>'
 
 
-def contact():
+def contact(portfolio=False):
+    intro = 'If something here connects with a question you’re working on, I’d enjoy hearing from you.' if portfolio else 'If you’re working on a question about learning with your team, planning professional learning for educators, or exploring an idea you haven’t quite figured out how to pursue, I’d enjoy hearing about it.'
     return f'''<section id="contact" class="block split"><div>
 <h2>What are you working on?</h2>
-<p class="intro">If you’re working on a question about learning with your team, planning professional learning for educators, or exploring an idea you haven’t quite figured out how to pursue, I’d enjoy hearing about it.</p>
+<p class="intro">{intro}</p>
 {link(LINKEDIN,'Message me on LinkedIn','go')}</div>
 <form aria-labelledby="note" aria-describedby="privacy" autocomplete="off" onsubmit="return false">
 <h3 id="note">Send me a note</h3>
@@ -184,7 +195,7 @@ def values_and_notes():
             applications='<h2>What do I want to make?</h2><p>My favorite things to build are tools for creating things. Building them tends to give me ideas for things I hadn’t considered making before.</p>'
             links='<p>What am I curious enough to try for myself?</p>'
         rows.append([idea(k),links])
-        matches=[p for p in stories.values() if k in p['values']]
+        matches=[p for p in stories.values() if k in p.get('values', {})]
         features={'build':[UDD,MATH,UNIT], 'friction':[CIRCUIT,'live-translation','aideated'],
                   'decisions':['whats-next',BALL,CIRCUIT], 'curiosity':[BEETS,'a-qr-code-with-two-messages','from-code-to-pen']}[k]
         matches.sort(key=lambda p: features.index(p['id']) if p['id'] in features else len(features))
@@ -209,7 +220,14 @@ def values_and_notes():
     page('toolkit','Framework toolkit',kit.toolkit())
     page('explore','What I explore',kit.writing())
 
-def about():
+def about(portfolio=False):
+    if portfolio:
+        page('about','About',article('Hi, I’m Evan.', f"""
+<p class="intro">I’m a teacher, maker, and learning coach for technology at The International School Nido de Aguilas in Santiago, Chile.</p>
+<p>{BIO}</p>
+<p>{PURPOSE}</p>
+<p>{link('projects.html','Explore my projects','go')} · {link('learning.html','Professional learning')}</p>"""))
+        return
     areas=[
         ('Teaching and technology','Choose tools in relation to what learners need to understand, including when to leave the tools aside.'),
         ('Making and technology','Prototype tools and explore ideas that were previously difficult to pursue.'),
@@ -230,7 +248,18 @@ def about():
 {link('approach.html','Designing for Capability','go')}</div></div>
 <div class="tool-links">{link('learning.html','Professional learning')}{link('index.html#contact','Send me a note')}</div></article>''')
 
-def learning():
+def learning(portfolio=False):
+    if portfolio:
+        page('learning','Professional learning',article('Professional learning',f"""
+<p class="intro">I work with teachers and teams on questions from their classrooms. We might plan a lesson, try a different way to see what students are doing, or build a tool around an idea a teacher wants to try.</p>
+<h2>Working with teachers</h2>
+<p>Maxwell Phillips and I planned three IB Physics lessons around a question about energy. We gave students time to compare what they saw with evidence from an earlier lesson. {story(BALL)}</p>
+<p>At Universidad del Desarrollo, I asked English language teachers to imagine what they wanted students to be able to do. We used AI to turn ideas into activities the teachers could try and change. {story(UDD)}</p>
+<h2>Working with teams</h2>
+<p>School leaders wanted to see how students move through our math program. I brought together information from different systems and built a visualization we could look at together. {story(MATH)}</p>
+<p>When colleagues wanted to use the sensors and boards we already had, I put together a resource and sat with them as they tried their ideas. {story(CIRCUIT,'Physical computing with colleagues')}</p>
+<p>{link('projects.html','Explore my projects','go')}</p>"""))
+        return
 
     page('learning','Workshops & professional learning',article('Workshops &amp; professional learning',f'''
 <p class="intro">What does your team need time to think about together? That’s where I’d start.</p>
@@ -250,7 +279,7 @@ def learning():
 <p>More on {link('https://evanweinberg.com/coding_with_ai.html','building with educators')} and {link('https://evanweinberg.com/alongside.html','Alongside')}.</p>
 <p>{link('index.html#contact','What are you working on?','go')}</p>'''))
 
-def detail(p):
+def detail(p, portfolio=False):
     k=p['id']
     media=[]
     for pic in p['media']:
@@ -261,13 +290,19 @@ def detail(p):
     body=p['body'].format(**{'media'+str(i):m for i,m in enumerate(media)})
     if k in LEADS:
         body=artifact(k)+body
-    items=''.join(f'<li>{idea(key)}<p>{note}</p></li>' for key,note in p['values'].items())
     meta=' · '.join(x for x in (p['date'],p['status']) if x)
     trail=link('projects.html','All projects','eyebrow')+f'<p class="meta">{meta}</p>'
-    practices=''.join(f'<p>{link("idea-"+url(PRACTICES[a][0])+"#"+a,PRACTICES[a][1])}</p>' for a in p['practices'])
-    if practices:
-        practices='<h2>In practice</h2>'+practices
-    body+=f'<h2>Core values in this project</h2><ul class="connections">{items}</ul>{practices}<p>{link("ideas.html","All values")} · {link("projects.html","All projects")}</p>'
+    if not portfolio:
+        items=''.join(f'<li>{idea(key)}<p>{note}</p></li>' for key,note in p.get('values', {}).items())
+        practices=''.join(f'<p>{link("idea-"+url(PRACTICES[a][0])+"#"+a,PRACTICES[a][1])}</p>' for a in p.get('practices', []))
+        if practices:
+            practices='<h2>In practice</h2>'+practices
+        if items:
+            body+=f'<h2>Core values in this project</h2><ul class="connections">{items}</ul>'
+        body+=practices
+        body+=f'<p>{link("ideas.html","All values")} · {link("projects.html","All projects")}</p>'
+    else:
+        body+=f'<p>{link("projects.html","All projects","go")}</p>'
     page(k,p['title'],article(p['title'],body,trail))
 
 def catalogue():
@@ -279,7 +314,7 @@ def catalogue():
         groups[cat]=[f'<li>{link(path,t)}</li>' for t,path in rows.items()]
     lists=''.join(f'<section class="collection"><h2>{escape(group)}</h2><ul>{"".join(items)}</ul></section>' for group,items in groups.items())
     page('projects','Project index',f'''<div class="listing"><h1>Project index</h1>
-<p>{link('diagram.html','Full Venn diagram')} · {link(GALLERY,'Generative art gallery')} · {link(BLOG,'Blog archive')} · {link('explore.html','What I explore')}</p>
+<p>{link('diagram.html','Full Venn diagram')} · {link(GALLERY,'Generative art gallery')} · {link(BLOG,'Blog archive')}</p>
 <label hidden id="filter">Find a project<input id="search" type="search" placeholder="Search by project, topic or collaborator"></label>
 <p id="feedback" role="status"></p>{lists}</div>''')
     destinations={t:u for g in resources.values() for t,u in g.items()}
@@ -305,11 +340,12 @@ for key,render in zip(VERSIONS,[concrete,framework,connected]):
     folder=SITE/key
     folder.mkdir(exist_ok=True)
     aliases=''.join(f'<p class="alias" id="{k}">{story(k,cls="go")}</p>' for k in stories)
-    page('index',TITLE,aliases+hero()+render()+explore()+contact())
+    portfolio=key=='connected'
+    page('index',TITLE,aliases+hero(portfolio)+render()+explore(portfolio)+contact(portfolio))
     values_and_notes()
-    about()
-    learning()
+    about(portfolio)
+    learning(portfolio)
     catalogue()
     for p in stories.values():
-        detail(p)
+        detail(p, portfolio)
 

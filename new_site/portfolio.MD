@@ -202,7 +202,7 @@ Max wanted to make time for these lessons because a student had recently express
 
 As Max told the class, being able to do that IS the course. It’s about using the tools of physics to make sense of something you observe.
 
-### Connect It. Change It. Rebuild It.
+### Just-in-time Electronics PD
 
 Some colleagues were interested in getting some training on how to hook up the random sensors, servos, and other goodies in our drawers to microcontroller boards.
 
@@ -308,7 +308,7 @@ My first iOS app, [Remember You Ate Beets](https://apps.apple.com/us/app/ate-bee
 
 ## AI & technology
 
-### What I haven’t put down in words
+### Values first, AI second
 
 A colleague asked whether AI could create Tier 2 and 3 intervention resources to keep teachers from having to do it themselves.
 
@@ -412,29 +412,26 @@ This may not solve every challenge related to our Chilean curriculum, but it is 
 
 Meeting the needs of multilingual communities with technology is now easier than ever, particularly given that we can build the tools we need. We used this tool for a meeting and it made a big difference in ensuring that more people could access the information in real time.
 
+AI-Powered Multilingual Presentation Transcription
+===
+
+[00:00:00] 
+
+Evan Weinberg: One of the challenges of presenting at an international school is meeting the needs of different languages when information needs to be shared, and this is especially the case when speakers are changing from one language to another. Now, PowerPoint does have a subtitle and translation option, but to switch languages, you have to stop the presentation, open settings, change the language, and then start the presentation again.
+
+The power of having AI tools is the freedom to think big and build exactly what you need. And so this application that's now hosted and that anybody can use at our school loads a Google Slides presentation, gives real-time transcription and translation, and allows us to save that text for later. This is the tool that we need, and we were able to build it with AI help, and that's a huge deal.
+
+I get that there are concerns out there about the technology, and I admittedly have my own concerns, [00:01:00] but I have to say that having the power to solve our own problems is a huge deal, and it's a major entry in that positive column that I don't think we can ignore
+
+
+
 ![A presentation with live English and Spanish text across the top of the screen](multilingual-translation.png)
 
 [Live Translator](https://evanweinberg.com/live_translation/translator.html) requires a Google Cloud key.
 
 ## More projects
 
-### Do You Know Blue?
 
-Dan Meyer, Dave Major, and I worked to build a vision for the future of math textbooks through an activity called [Do You Know Blue?](https://evanweinberg.com/do-you-know-blue/).
-
-It started as a math teaching experiment I did with my students as an early introduction to machine learning and how AI actually works.
-
-Dave did the software development, and Dan used his sharp eye for design and UI to build it into something great.
-
-I’ve had requests here and there to revisit or rebuild it, particularly as my own coding skills have grown. I always said it wasn’t the time.
-
-But we are in the future now.
-
-I used Codex to take Dave’s code from an Internet Archive copy of the original page and create a working version for 2026 and beyond.
-
-It doesn’t save new rules as the contest version did, but the rest of the experience is there.
-
-There was something striking about sitting with my daughter, watching her do the activity, enjoy it, and explain her mathematical thinking through something we created over 13 years ago.
 
 ### Courses and student work
 
@@ -446,7 +443,7 @@ Student work includes [FYS Habit Apps Gallery](https://eweinberg-nido.github.io/
 
 [Can You Make It Work?](https://eweinberg-nido.github.io/nido-labs/PhysicsProvocation/) · [Chaos Sketch](https://evanweinberg.com/rgg2/tool_chaos_sketch/) · [Daily Math Review](https://evanweinberg.com/coding_with_ai/spaced-recall/) · [Assert Yourself](https://evanweinberg.com/live-audio/) · [Privacy-First Student Grouper](https://evanweinberg.com/coding_with_ai/privacy_grouper/) · [Understory](https://github.com/emwdx/evandince)
 
-Rob Stauffer’s [Ready Group Go](https://evanweinberg.com/rgg2/) · [Turn and Talk](https://evanweinberg.com/rgg2/tool-turn_and_talk/turn_and_talk.html) · [Ten as a Unit](https://claude.ai/artifact/RfrzJR7bPxZ2Mma3X3bs5a) · [Changemakers Presentation Rubric](https://evanweinberg.com/cm-final-project/) · [FYS PSA Gradebook](https://evanweinberg.com/coding_with_ai/fys/psa-grading.html)
+ · [Ten as a Unit](https://claude.ai/artifact/RfrzJR7bPxZ2Mma3X3bs5a) · [Changemakers Presentation Rubric](https://evanweinberg.com/cm-final-project/) · [FYS PSA Gradebook](https://evanweinberg.com/coding_with_ai/fys/psa-grading.html)
 
 ### Workshops and events
 

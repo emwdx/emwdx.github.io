@@ -5,7 +5,7 @@ parts=[]
 for key,letter,title,hypothesis in [
  ('concrete','A','Concrete first','What can a reader infer about Evan’s approach from a word sort, a course map, and a unit draft?'),
  ('framework','B','Abstract first','Do the values and four questions help a reader imagine working with Evan?'),
- ('connected','C','Integrated','Can a reader see how a value shaped a design decision and follow it to other projects?')]:
+ ('connected','C','Integrated','Can a reader see what Evan does with educators and how technology helps them try their ideas?')]:
     parts.append(f'''<article><h2><small>{letter}</small>{title}</h2>
 <p>{hypothesis}</p><a class="primary" href="preview/{key}/index.html">Open version {letter} →</a>
 <a href="review/{key}.jpg"><img src="review/{key}.jpg" width="1440" height="950" alt="{title} on desktop, after the shared introduction"></a>
@@ -27,7 +27,7 @@ article div{{font-size:15px}}aside{{margin-top:36px;border-top:1px solid;padding
 <h1>Three ways into the work</h1>
 <p class="intro">All three versions share the same opening. See it on <a href="review/opening.jpg">desktop</a> or <a href="review/opening-phone.jpg">mobile</a>. The screenshots below show what comes next.</p>
 <section>{''.join(parts)}</section>
-<aside><strong>Shared resources</strong><p><a href="preview/connected/about.html">What I bring</a> · <a href="preview/connected/ideas.html">What I value</a> · <a href="preview/connected/approach.html">Designing for Capability</a> · <a href="preview/connected/toolkit.html">Framework toolkit</a></p></aside>
+<aside><strong>Shared resources</strong><p><a href="preview/connected/about.html">What I bring</a> · <a href="preview/connected/index.html#ideas">What I value in C</a> · <a href="preview/framework/approach.html">Designing for Capability</a> · <a href="preview/framework/toolkit.html">Framework toolkit</a></p></aside>
 <aside><strong>For a first impression</strong><p>Give each reader one homepage link before showing them this comparison. Ask what they think Evan does and what question they might bring him. Let them find an example and a way to get in touch. The note forms are previews and cannot send.</p></aside>
 </main></body></html>''')
 

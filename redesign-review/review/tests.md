@@ -1,5 +1,11 @@
 # Verification · January 2027
 
+## Version C portfolio iteration
+
+- Followed all internal links reachable from C’s homepage. The 29 reachable pages include projects, professional learning, About, and the project diagram. The framework and individual value pages are outside this navigation.
+- Tested six pages at widths of 320, 390, 768, 1024, and 1440 pixels in Chrome with JavaScript off. Checked the project action, EAL story, professional learning page, values anchor, and separate framework review route.
+- Rebuilt the previews and verified 2,850 link and asset references across 111 pages.
+
 ## Framework Toolkit iteration
 
 - Rebuilt and audited 111 pages, 2,962 link and asset references, and 61 inventoried external URLs. All local links and fragments resolved.
